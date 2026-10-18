@@ -1,0 +1,6 @@
+{
+  "name": "Mayura's Skin & Hair Clinic",
+  "description": "Boutique cosmetology and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura. Skin treatments, hair therapies, and in-house pathology lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

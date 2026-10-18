@@ -1,0 +1,695 @@
+/**
+ * Central Clinic Configuration for Mayura's Skin & Hair Clinic
+ * All clinic contact details, timings, treatments, tests, and reviews
+ * can be modified directly in this single configuration file.
+ */
+
+export interface TreatmentItem {
+  id: string;
+  name: string;
+  category: 'skin' | 'hair';
+  layer: 'epidermis' | 'dermis' | 'hypodermis' | 'follicle';
+  layerLabel: string;
+  summary: string;
+  clinicalNote?: string;
+}
+
+export interface LabTestItem {
+  id: string;
+  name: string;
+  category: 'hair' | 'hormonal' | 'metabolic' | 'allergy' | 'infection' | 'general';
+  categoryLabel: string;
+  checks: string;
+  fastingRequired: boolean;
+  sampleType: 'Blood' | 'Skin Scraping' | 'Tissue Biopsy' | 'Urine';
+  partnerLabNote?: string;
+}
+
+export interface ReviewItem {
+  id: string;
+  author: string;
+  comment: string;
+  rating: number;
+  highlight?: string;
+}
+
+export interface ClinicTiming {
+  day: string;
+  hours: string;
+  isOpen: boolean;
+}
+
+export const CLINIC_CONFIG = {
+  // Brand identity
+  name: "Mayura's Skin & Hair Clinic",
+  nameRegional: "मयूरा'स स्किन & हेयर क्लिनिक",
+  tagline: "Cosmetology, trichology, and in-house laboratory testing",
+  
+  // Practitioner
+  doctorName: "Dr. Mayura [SURNAME]",
+  doctorTitle: "Cosmetologist and Trichologist",
+  doctorQualifications: "[EDIT_QUALIFICATIONS: Fellowship in Cosmetology & Trichology]",
+  doctorIntroParagraphs: [
+    "Dr. Mayura provides care for skin concerns, hair therapies, and cosmetology. Every visit begins with a close examination to understand what is happening under the surface.",
+    "Our clinic has its own pathology lab. If blood tests or skin scrapings are needed, we collect samples right here so you get answers without delay.",
+    "Her approach is calm, honest, and attentive. She gives clear guidance and takes time to explain each step of your care."
+  ],
+
+  // Contact & Location
+  phoneDisplay: "090967 55387",
+  phoneRaw: "+919096755387",
+  phoneTel: "09096755387",
+  whatsappNumber: "919096755387",
+  email: "[CLIENT_EMAIL: appointments@mayuraclinic.com]", // Editable clinic email
+  address: {
+    shop: "Shop no 3, Nirman Square",
+    street: "Kamthe Nagar, Yewalewadi Rd, Yewalewadi",
+    locality: "Kondhwa Budruk",
+    city: "Pune",
+    state: "Maharashtra",
+    pincode: "411048",
+    full: "Shop no 3, Nirman Square, Kamthe Nagar, Yewalewadi Rd, Yewalewadi, Kondhwa Budruk, Pune, Maharashtra 411048"
+  },
+  
+  // Google Maps Integration
+  mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.6063510505193!2d73.89451157497175!3d18.448559082631502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eb9950a41d01%3A0xe9f54668ba5b00c3!2sNirman%20Square!5e0!3m2!1sen!2sin!4v1713000000000!5m2!1sen!2sin",
+  mapsDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Nirman+Square+Yewalewadi+Rd+Kondhwa+Budruk+Pune+411048",
+
+  // Ratings & Social proof
+  rating: 4.9,
+  reviewCount: 16,
+  ratingSource: "Google Reviews",
+
+  // Working Hours (Evening Clinic)
+  timingsNotice: "Evening clinic, from 5:30 pm",
+  timingsFormatted: "Monday to Saturday: 5:30 PM to 8:30 PM (Closed Sundays)",
+  timingsSchedule: [
+    { day: "Monday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Tuesday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Wednesday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Thursday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Friday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Saturday", hours: "5:30 PM to 8:30 PM", isOpen: true },
+    { day: "Sunday", hours: "Closed", isOpen: false }
+  ] as ClinicTiming[],
+
+  appointmentSlots: [
+    "5:30 PM",
+    "6:00 PM",
+    "6:30 PM",
+    "7:00 PM",
+    "7:30 PM",
+    "8:00 PM"
+  ],
+
+  // Web3Forms service key for serverless email dispatch
+  web3FormsAccessKey: "YOUR_KEY_HERE"
+};
+
+/**
+ * Treatments Data
+ * Directly derived from the clinic brochure (Skin Treatment, Hair Treatment, General Health Care)
+ */
+export const TREATMENTS_DATA: TreatmentItem[] = [
+  // ==========================================
+  // 1. SKIN TREATMENTS (From Clinic Brochure)
+  // ==========================================
+  {
+    id: "acne-face-back",
+    name: "Acne (Face & Back)",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Targeted medical care for active breakouts and cysts on both face and back."
+  },
+  {
+    id: "acne-spots",
+    name: "Acne Spots",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Gentle topical and clinic care to fade post-breakout dark marks and redness."
+  },
+  {
+    id: "acne-scar",
+    name: "Acne Scar",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Resurfacing and collagen stimulation for indented or uneven acne scars."
+  },
+  {
+    id: "dry-and-oily-skin",
+    name: "Dry And Oily Skin",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Barrier balancing care to regulate excess sebum or restore moisture to dry skin."
+  },
+  {
+    id: "melasma",
+    name: "Melasma",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Careful medical evaluation and pigment regulation for stubborn facial patches."
+  },
+  {
+    id: "dark-circles",
+    name: "Dark Circles",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Targeted care to improve under-eye tone, microcirculation, and tired skin."
+  },
+  {
+    id: "wrinkles",
+    name: "Wrinkles",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Gentle skin therapies that support firmness and soften visible fine lines."
+  },
+  {
+    id: "skin-brightening",
+    name: "Skin Brightening",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Antioxidant serums and gentle exfoliation to restore radiance to dull skin."
+  },
+  {
+    id: "skin-tightening",
+    name: "Skin Tightening",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Procedures to firm loose skin and improve elasticity along facial contours."
+  },
+  {
+    id: "chemical-peeling",
+    name: "Chemical Peeling",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Doctor-supervised gentle peels for acne control, sun spots, and fresh texture."
+  },
+  {
+    id: "microderma-abrasion",
+    name: "Microderma Abrasion",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Physical micro-exfoliation to remove dead surface cells and polish the skin."
+  },
+  {
+    id: "korean-glass",
+    name: "Korean Glass Skin",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Multi-step hydrating infusion for a smooth, pore-refined, and translucent finish."
+  },
+  {
+    id: "microbleeding",
+    name: "Microbleeding",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Fine cosmetic micro-pigmentation and delicate dermal definition care."
+  },
+  {
+    id: "micro-needling",
+    name: "Micro Needling",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Controlled micro-punctures to trigger natural collagen formation and smooth texture."
+  },
+  {
+    id: "vampire-facial",
+    name: "Vampire Facial",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Platelet-rich plasma combined with microneedling for natural skin renewal."
+  },
+  {
+    id: "hifu",
+    name: "HIFU",
+    category: "skin",
+    layer: "hypodermis",
+    layerLabel: "Lower tissue",
+    summary: "High-Intensity Focused Ultrasound for non-invasive deep tissue lifting and tightening."
+  },
+  {
+    id: "unwanted-facial-hair",
+    name: "Unwanted Facial Hair",
+    category: "skin",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Safe reduction of upper lip, chin, and facial hair tailored to Indian skin tones."
+  },
+  {
+    id: "laser-ipl",
+    name: "Laser Treatment: IPL",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Intense Pulsed Light sessions to reduce facial redness, uneven tone, and sun spots."
+  },
+  {
+    id: "laser-carbonpeel",
+    name: "Laser Treatment: Carbonpeel",
+    category: "skin",
+    layer: "epidermis",
+    layerLabel: "Outer skin layer",
+    summary: "Laser carbon facial that purifies pores, reduces oiliness, and brightens tone."
+  },
+  {
+    id: "laser-mnrf",
+    name: "Laser Treatment: MNRF",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Microneedling radiofrequency to remodel deeper acne scars and tighten skin."
+  },
+  {
+    id: "laser-tattoo-removal",
+    name: "Laser Treatment: Tattoo Removal",
+    category: "skin",
+    layer: "dermis",
+    layerLabel: "Deeper skin layer",
+    summary: "Precision laser sessions to safely break down and fade tattoo ink pigments."
+  },
+
+  // ==========================================
+  // 2. HAIR TREATMENTS (From Clinic Brochure)
+  // ==========================================
+  {
+    id: "hairfall",
+    name: "Hairfall",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Thorough root evaluation with blood tests to uncover causes of excess shedding."
+  },
+  {
+    id: "dandruff",
+    name: "Dandruff",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Medicated scalp routines and soothing washes to clear flakes and calm itching."
+  },
+  {
+    id: "alopecia-areata",
+    name: "Alopecia Areata",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Supportive localized treatment to calm inflammation and encourage hair regrowth in bald patches."
+  },
+  {
+    id: "prp",
+    name: "PRP",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Platelet-Rich Plasma prepared in our clinic to deliver natural healing growth factors to roots."
+  },
+  {
+    id: "gfc",
+    name: "GFC (Growth Factor Concentrate)",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Advanced concentrated growth factors extracted from blood to boost hair density and strength."
+  },
+  {
+    id: "meso-hair-therapy",
+    name: "Meso Hair Therapy",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Micro-infusion of essential vitamins, minerals, and peptides directly into the scalp."
+  },
+  {
+    id: "consulting-hair-transplant",
+    name: "Consulting About Hair Transplant",
+    category: "hair",
+    layer: "follicle",
+    layerLabel: "Hair root",
+    summary: "Honest in-person consultation to evaluate your donor hair, hairline, and surgical suitability."
+  }
+];
+
+/**
+ * In-House Pathology Lab Tests
+ * Grouped into diagnostic panels
+ */
+export const LAB_TESTS_DATA: LabTestItem[] = [
+  // Hair Fall Panel
+  {
+    id: "cbc",
+    name: "Complete Blood Count (CBC)",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Measures red cells, white cells, and platelets to check general health.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "hemoglobin",
+    name: "Hemoglobin",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Checks oxygen levels in your blood to rule out anemia, a common cause of hair shedding.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "ferritin",
+    name: "Serum Ferritin",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Measures iron stores that hair roots rely on for healthy growth.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "serum-iron",
+    name: "Serum Iron Profile",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Measures iron circulating in your blood.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "vitamin-d",
+    name: "Vitamin D (25-OH)",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Checks vitamin D levels needed for healthy hair roots and immunity.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "vitamin-b12",
+    name: "Vitamin B12",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Measures vitamin B12 levels essential for healthy blood cells and nerves.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "thyroid-profile",
+    name: "Thyroid Profile (TSH, T3, T4)",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Checks if an underactive or overactive thyroid is causing hair shedding or dry skin.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "serum-zinc",
+    name: "Serum Zinc",
+    category: "hair",
+    categoryLabel: "Hair Fall Panel",
+    checks: "Checks zinc levels that support scalp and skin healing.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+
+  // Hormonal Panel (PCOS, hair and acne related)
+  {
+    id: "total-testosterone",
+    name: "Total Testosterone",
+    category: "hormonal",
+    categoryLabel: "Hormonal Panel",
+    checks: "Checks androgen levels that can trigger jawline acne and hair thinning.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "dhea-s",
+    name: "DHEA-S",
+    category: "hormonal",
+    categoryLabel: "Hormonal Panel",
+    checks: "Evaluates adrenal hormones related to persistent acne or excess facial hair.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "prolactin",
+    name: "Serum Prolactin",
+    category: "hormonal",
+    categoryLabel: "Hormonal Panel",
+    checks: "Checks prolactin levels linked with irregular cycles and stubborn breakouts.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "lh-fsh",
+    name: "LH and FSH",
+    category: "hormonal",
+    categoryLabel: "Hormonal Panel",
+    checks: "Checks hormone balance commonly reviewed when assessing PCOS.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+
+  // Diabetes & Metabolic
+  {
+    id: "fasting-blood-sugar",
+    name: "Fasting Blood Sugar (FBS)",
+    category: "metabolic",
+    categoryLabel: "Diabetes and Metabolic",
+    checks: "Morning blood sugar reading to check how your body handles glucose.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "post-meal-blood-sugar",
+    name: "Post-Meal Blood Sugar (PPBS)",
+    category: "metabolic",
+    categoryLabel: "Diabetes and Metabolic",
+    checks: "Blood sugar reading 2 hours after a meal.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "hba1c",
+    name: "HbA1c",
+    category: "metabolic",
+    categoryLabel: "Diabetes and Metabolic",
+    checks: "Shows your average blood sugar over the last 3 months.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "lipid-profile",
+    name: "Lipid Profile",
+    category: "metabolic",
+    categoryLabel: "Diabetes and Metabolic",
+    checks: "Checks cholesterol and triglycerides before starting certain skin medicines.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+
+  // Allergy & Immunity
+  {
+    id: "total-ige",
+    name: "Total Serum IgE",
+    category: "allergy",
+    categoryLabel: "Allergy and Immunity",
+    checks: "Measures overall allergy markers for chronic hives and eczema.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "ana",
+    name: "Antinuclear Antibodies (ANA)",
+    category: "allergy",
+    categoryLabel: "Allergy and Immunity",
+    checks: "Screening test to check for autoimmune tendencies that affect skin or hair.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "aec",
+    name: "Absolute Eosinophil Count (AEC)",
+    category: "allergy",
+    categoryLabel: "Allergy and Immunity",
+    checks: "Counts allergy-related white blood cells in your system.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+
+  // Infection & Skin Tests
+  {
+    id: "koh-scraping",
+    name: "KOH Skin Scraping for Fungus",
+    category: "infection",
+    categoryLabel: "Infection and Skin Tests",
+    checks: "Gentle microscopic scrapings inspected in our lab to identify fungal infections.",
+    fastingRequired: false,
+    sampleType: "Skin Scraping"
+  },
+  {
+    id: "skin-biopsy",
+    name: "Skin Biopsy and Histopathology",
+    category: "infection",
+    categoryLabel: "Infection and Skin Tests",
+    checks: "Small sample collected in our clinic to clarify unusual rashes or lesions.",
+    fastingRequired: false,
+    sampleType: "Tissue Biopsy",
+    partnerLabNote: "Sample collected in our clinic; tested with an accredited partner lab."
+  },
+  {
+    id: "urine-routine",
+    name: "Urine Routine",
+    category: "infection",
+    categoryLabel: "Infection and Skin Tests",
+    checks: "Screens for signs of internal infection or metabolic imbalance.",
+    fastingRequired: false,
+    sampleType: "Urine"
+  },
+
+  // General Health
+  {
+    id: "lft",
+    name: "Liver Function Test (LFT)",
+    category: "general",
+    categoryLabel: "General Health Panel",
+    checks: "Checks liver health to ensure medicines can be taken safely.",
+    fastingRequired: true,
+    sampleType: "Blood"
+  },
+  {
+    id: "kft",
+    name: "Kidney Function Test (KFT)",
+    category: "general",
+    categoryLabel: "General Health Panel",
+    checks: "Checks kidney health and electrolyte balance.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "esr",
+    name: "Erythrocyte Sedimentation Rate (ESR)",
+    category: "general",
+    categoryLabel: "General Health Panel",
+    checks: "General measure of inflammation inside the body.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  },
+  {
+    id: "crp",
+    name: "C-Reactive Protein (CRP)",
+    category: "general",
+    categoryLabel: "General Health Panel",
+    checks: "Checks for active inflammation.",
+    fastingRequired: false,
+    sampleType: "Blood"
+  }
+];
+
+export const LAB_FAQS = [
+  {
+    q: "How soon are lab reports ready?",
+    a: "Routine blood counts, sugar, and rapid tests are usually ready within 24 hours. Hormone tests or biopsy samples take 2 to 4 working days."
+  },
+  {
+    q: "Do I need a prescription to get tested?",
+    a: "You can request basic tests directly. We usually suggest speaking with Dr. Mayura first so you only take tests that are relevant to your concern."
+  },
+  {
+    q: "Can I get lab tests done without a consultation?",
+    a: "Yes. You can walk in during collection hours. If you would like Dr. Mayura to review your results and suggest next steps, you can book a consultation."
+  },
+  {
+    q: "How will my reports be delivered?",
+    a: "Reports are sent directly to your WhatsApp number and email as a PDF. You can also collect a printed copy from the clinic."
+  }
+];
+
+/**
+ * Real Patient Reviews from Google
+ */
+export const REVIEWS_DATA: ReviewItem[] = [
+  {
+    id: "rev-1",
+    author: "Yogesh D.",
+    rating: 5,
+    highlight: "Understands the problem properly",
+    comment: "One of the best doctors I have consulted. Very kind, patient, and supportive. The doctor understands the problem properly and gives the best advice and treatment."
+  },
+  {
+    id: "rev-2",
+    author: "Tanzila S.",
+    rating: 5,
+    highlight: "Approachable and experienced",
+    comment: "Very happy with my experience at Dr. Mayura's Skin and Hair Clinic. The doctor is approachable and experienced, and the clinic maintains excellent hygiene standards. The entire team is courteous and attentive."
+  },
+  {
+    id: "rev-3",
+    author: "Rupa S.",
+    rating: 5,
+    highlight: "Healthier than before",
+    comment: "One of the best experiences. I am very happy with my hair and skin. My hair became so much softer, smoother, and healthier than before."
+  },
+  {
+    id: "rev-4",
+    author: "Sandeep B.",
+    rating: 5,
+    highlight: "Fast recovery",
+    comment: "Well diagnosed by the doctor, fast recovery."
+  },
+  {
+    id: "rev-5",
+    author: "Vineet A.",
+    rating: 5,
+    highlight: "Perfect diagnosis",
+    comment: "Perfect diagnosis. Totally satisfied."
+  },
+  {
+    id: "rev-6",
+    author: "Deepak H.",
+    rating: 5,
+    highlight: "Doctor is very good",
+    comment: "Doctor is very good. Her treatment is excellent."
+  },
+  {
+    id: "rev-7",
+    author: "Rudhira Path Lab",
+    rating: 5,
+    highlight: "Professional care and warm staff",
+    comment: "Excellent service and professional care. The doctor and staff were very friendly, and I felt comfortable throughout my treatment."
+  }
+];
+
+export const HOW_A_VISIT_WORKS = [
+  {
+    step: "01",
+    title: "Book",
+    description: "Choose an evening slot online or message our clinic on WhatsApp. We confirm your appointment time promptly."
+  },
+  {
+    step: "02",
+    title: "Consultation",
+    description: "Dr. Mayura listens to your concerns, examines your skin or hair up close, and explains what she finds."
+  },
+  {
+    step: "03",
+    title: "Tests if needed",
+    description: "If blood work is helpful, we collect samples right here in our clinic lab during the same visit."
+  },
+  {
+    step: "04",
+    title: "Care plan",
+    description: "You receive a clear, simple regimen with step-by-step guidance and regular follow-ups."
+  }
+];
