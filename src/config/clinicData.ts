@@ -46,7 +46,7 @@ export const CLINIC_CONFIG = {
   tagline: "Cosmetology, trichology, and in-house laboratory testing",
   
   // Practitioner
-  doctorName: "Dr. Mayura [SURNAME]",
+  doctorName: "Dr. Mayura",
   doctorTitle: "Cosmetologist and Trichologist",
   doctorQualifications: "[EDIT_QUALIFICATIONS: Fellowship in Cosmetology & Trichology]",
   doctorIntroParagraphs: [
