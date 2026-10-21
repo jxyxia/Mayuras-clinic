@@ -117,12 +117,19 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-6">
                 <a
                   href="#/book"
                   className="text-xs uppercase tracking-wider font-semibold text-[#1C1815] border-b border-[#1C1815] pb-1 hover:text-[#4F5D3A] hover:border-[#4F5D3A] transition-colors"
                 >
                   Schedule an appointment →
+                </a>
+                <a
+                  href="#/gallery"
+                  className="text-xs uppercase tracking-wider font-semibold text-[#585048] border-b border-[#84796F]/40 pb-1 hover:text-[#4F5D3A] hover:border-[#4F5D3A] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>See the clinic</span>
+                  <span>→</span>
                 </a>
               </div>
             </div>

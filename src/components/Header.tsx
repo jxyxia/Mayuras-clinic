@@ -26,6 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     { label: 'Home', href: '#/' },
     { label: 'Treatments', href: '#/treatments' },
     { label: 'Pathology Lab', href: '#/lab' },
+    { label: 'Gallery', href: '#/gallery' },
     { label: 'Book Appointment', href: '#/book' },
   ];
 
@@ -59,7 +60,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -82,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         </nav>
 
         {/* Right Action */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href="#/book"
             className="px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl"
@@ -95,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#1C1815] border border-[#E2DBD0] hover:bg-[#EFE9DE] transition-colors rounded-xl"
+          className="lg:hidden p-2 text-[#1C1815] border border-[#E2DBD0] hover:bg-[#EFE9DE] transition-colors rounded-xl"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
@@ -126,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#E2DBD0] bg-[#FAF8F5] px-6 py-6 transition-all">
+        <div className="lg:hidden border-b border-[#E2DBD0] bg-[#FAF8F5] px-6 py-6 transition-all">
           <nav className="flex flex-col gap-4">
             {navLinks.map((link) => {
               const active = isActive(link.href);

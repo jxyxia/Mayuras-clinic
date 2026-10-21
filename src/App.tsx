@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { TreatmentsPage } from './pages/TreatmentsPage';
 import { LabPage } from './pages/LabPage';
 import { BookPage } from './pages/BookPage';
+import { GalleryPage } from './pages/GalleryPage';
 
 export default function App() {
   const [currentHash, setCurrentHash] = useState<string>(
@@ -32,6 +33,8 @@ export default function App() {
       document.title = "Treatments and Care | Mayura's Skin & Hair Clinic, Pune";
     } else if (rawPath === '#/lab') {
       document.title = "In-House Pathology Lab & Diagnostic Panels | Mayura's Clinic";
+    } else if (rawPath === '#/gallery') {
+      document.title = "Inside the Clinic | Mayura's Skin & Hair Clinic, Pune";
     } else if (rawPath === '#/book') {
       document.title = "Book an Appointment & Clinic Directions | Mayura's Clinic";
     } else {
@@ -46,6 +49,8 @@ export default function App() {
         return <TreatmentsPage />;
       case '#/lab':
         return <LabPage />;
+      case '#/gallery':
+        return <GalleryPage />;
       case '#/book':
         return <BookPage />;
       case '#/':
