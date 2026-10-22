@@ -50,9 +50,10 @@ export const CLINIC_CONFIG = {
   doctorTitle: "Cosmetologist and Trichologist",
   doctorQualifications: "[EDIT_QUALIFICATIONS: Fellowship in Cosmetology & Trichology]",
   doctorIntroParagraphs: [
-    "Dr. Mayura provides care for skin concerns, hair therapies, and cosmetology. Every visit begins with a close examination to understand what is happening under the surface.",
-    "Our clinic has its own pathology lab. If blood tests or skin scrapings are needed, we collect samples right here so you get answers without delay.",
-    "Her approach is calm, honest, and attentive. She gives clear guidance and takes time to explain each step of your care."
+    "Dr. Mayura provides thoughtful, attentive care for skin concerns, hair therapies, and cosmetology. Every consultation begins with a close in-person examination to understand what is happening beneath the surface, rather than relying on quick assumptions.",
+    "Skin health and hair growth are deeply connected to internal factors such as sleep, stress, nutrition, and hormonal rhythm. Our clinic houses its own pathology lab so necessary blood tests, vitamin panels, or skin scrapings are collected directly during your appointment, saving you separate trips to outside diagnostic labs.",
+    "Her approach is calm, honest, and unhurried. She takes time to walk you through each step of your care, explaining how treatments work and setting realistic, honest expectations with no high-pressure packages.",
+    "Whether you are addressing long-standing acne, pigmentation, scalp thinning, or simply looking to build a clean, sustainable daily routine suited to Pune's climate, treatments are tailored to your personal health profile."
   ],
 
   // Contact & Location
@@ -691,5 +692,69 @@ export const HOW_A_VISIT_WORKS = [
     step: "04",
     title: "Care plan",
     description: "You receive a clear, simple regimen with step-by-step guidance and regular follow-ups."
+  }
+];
+
+export interface PatientConcernItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  bookingParam: string;
+  category: 'Skin' | 'Hair' | 'Cosmetology';
+}
+
+/**
+ * What most patients come to us for
+ * The 6 core concerns featured on the home page editorial list.
+ */
+export const COMMON_PATIENT_CONCERNS: PatientConcernItem[] = [
+  {
+    id: "acne-and-acne-scars",
+    number: "01",
+    title: "Acne and acne scars",
+    description: "Treatment for active breakouts, and care for the marks they leave behind.",
+    bookingParam: "Acne and acne scars",
+    category: "Skin"
+  },
+  {
+    id: "pigmentation-and-melasma",
+    number: "02",
+    title: "Pigmentation and melasma",
+    description: "Help for dark patches and uneven skin tone, planned around your skin type.",
+    bookingParam: "Pigmentation and melasma",
+    category: "Skin"
+  },
+  {
+    id: "hair-fall-and-thinning",
+    number: "03",
+    title: "Hair fall and thinning",
+    description: "We look for the reason behind the shedding before suggesting a plan.",
+    bookingParam: "Hair fall and thinning",
+    category: "Hair"
+  },
+  {
+    id: "patchy-hair-loss",
+    number: "04",
+    title: "Patchy hair loss",
+    description: "Assessment and treatment for alopecia and scalp conditions.",
+    bookingParam: "Patchy hair loss",
+    category: "Hair"
+  },
+  {
+    id: "chemical-peels-and-skin-brightening",
+    number: "05",
+    title: "Chemical peels and skin brightening",
+    description: "Gentle, supervised treatments for dull or textured skin.",
+    bookingParam: "Chemical peels and skin brightening",
+    category: "Skin"
+  },
+  {
+    id: "prp-and-hair-growth-therapies",
+    number: "06",
+    title: "PRP and hair growth therapies",
+    description: "Options for people who want to support hair regrowth, discussed after a consultation.",
+    bookingParam: "PRP and hair growth therapies",
+    category: "Hair"
   }
 ];

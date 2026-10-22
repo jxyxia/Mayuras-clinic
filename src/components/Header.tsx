@@ -43,7 +43,36 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         scrolled ? 'border-[#E2DBD0] shadow-[0_2px_12px_rgba(28,24,21,0.03)]' : 'border-[#E2DBD0]'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      {/* Top Utility Information Bar */}
+      <div className="border-b border-[#E2DBD0] bg-[#FAF8F5]/90 text-xs text-[#585048]">
+        <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-[12px]">
+          {/* Left: Timing Notice & Clinic Locality */}
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4F5D3A] shrink-0" aria-hidden="true" />
+            <span>Evening clinic, from 5:30 pm</span>
+            <span className="text-[#84796F] text-[10px]">·</span>
+            <span className="text-[#84796F]">Kondhwa Budruk, Pune</span>
+          </div>
+
+          {/* Right: Google Rating & Direct Call Link */}
+          <div className="flex items-center gap-3 sm:gap-4 text-[#585048]">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#84796F]">Google Rating:</span>
+              <span className="font-semibold text-[#1C1815]">4.9 / 5</span>
+              <span className="text-[#84796F] text-[11px]">(16 reviews)</span>
+            </div>
+            <span className="text-[#E2DBD0] hidden sm:inline" aria-hidden="true">|</span>
+            <a
+              href={`tel:${CLINIC_CONFIG.phoneTel}`}
+              className="font-medium text-[#4F5D3A] hover:text-[#3E492D] transition-colors hover:underline inline-flex items-center gap-1"
+            >
+              <span>Call {CLINIC_CONFIG.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-20 flex items-center justify-between">
         {/* Logo Wordmark */}
         <a href="#/" className="group flex flex-col justify-center">
           <div className="flex items-baseline gap-2">

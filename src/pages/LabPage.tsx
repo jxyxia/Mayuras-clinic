@@ -33,7 +33,7 @@ export const LabPage: React.FC = () => {
 
   return (
     <div className="min-h-screen py-12 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header Title */}
         <div className="max-w-2xl mb-12">
           <div className="text-xs uppercase tracking-widest text-[#4F5D3A] font-semibold mb-2">
