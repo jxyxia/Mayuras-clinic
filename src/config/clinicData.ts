@@ -57,7 +57,7 @@ export const CLINIC_CONFIG = {
   ],
 
   // Contact & Location
-  phoneDisplay: "090967 55387",
+  phoneDisplay: "+91 90967 55387",
   phoneRaw: "+919096755387",
   phoneTel: "09096755387",
   whatsappNumber: "919096755387",

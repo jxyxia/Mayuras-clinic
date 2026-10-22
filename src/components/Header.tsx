@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               href={`tel:${CLINIC_CONFIG.phoneTel}`}
               className="font-medium text-[#4F5D3A] hover:text-[#3E492D] transition-colors hover:underline inline-flex items-center gap-1"
             >
-              <span>Call {CLINIC_CONFIG.phoneDisplay}</span>
+              <span>Call: {CLINIC_CONFIG.phoneDisplay}</span>
             </a>
           </div>
         </div>
