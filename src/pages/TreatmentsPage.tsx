@@ -184,9 +184,10 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
   const askUrl = `#/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
 
   return (
-    <div className="bg-white border border-[#E2DBD0] p-6 flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors rounded-xl shadow-xs">
+    <div className="bg-white border border-[#E2DBD0] p-5 sm:p-6 flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors rounded-xl shadow-xs group">
       <div>
-        <div className="flex items-center justify-between gap-2 mb-2">
+        {/* Category Pill */}
+        <div className="flex items-center justify-between gap-2 mb-3">
           <span className="text-[10px] uppercase font-semibold text-[#4F5D3A] bg-[#F0F3EC] px-2.5 py-0.5 border border-[#4F5D3A]/20 rounded-md">
             {treatment.category === 'skin' ? 'Skin Care' : 'Hair Therapy'}
           </span>
@@ -204,10 +205,10 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
       <div className="mt-6 pt-4 border-t border-[#E2DBD0]/60 flex items-center justify-between">
         <a
           href={askUrl}
-          className="text-xs font-semibold tracking-wider text-[#4F5D3A] hover:text-[#3E492D] inline-flex items-center gap-1.5 group py-1.5 px-3 bg-[#FAF8F5] hover:bg-[#F0F3EC] border border-[#E2DBD0] hover:border-[#4F5D3A]/30 rounded-xl transition-colors"
+          className="text-xs font-semibold tracking-wider text-[#4F5D3A] hover:text-[#3E492D] inline-flex items-center gap-1.5 group/btn py-1.5 px-3 bg-[#FAF8F5] hover:bg-[#F0F3EC] border border-[#E2DBD0] hover:border-[#4F5D3A]/30 rounded-xl transition-colors"
         >
           <span>Ask about this</span>
-          <span className="transition-transform group-hover:translate-x-0.5">→</span>
+          <span className="transition-transform group-hover/btn:translate-x-0.5">→</span>
         </a>
       </div>
     </div>
