@@ -57,10 +57,10 @@ export const CLINIC_CONFIG = {
   ],
 
   // Contact & Location
-  phoneDisplay: "+91 90967 55387",
-  phoneRaw: "+919096755387",
-  phoneTel: "09096755387",
-  whatsappNumber: "919096755387",
+  phoneDisplay: "+91 9370130435",
+  phoneRaw: "+919370130435",
+  phoneTel: "09370130435",
+  whatsappNumber: "919370130435",
   email: "[CLIENT_EMAIL: appointments@mayuraclinic.com]", // Editable clinic email
   address: {
     shop: "Shop no 3, Nirman Square",
