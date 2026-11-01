@@ -27,8 +27,12 @@ export const Footer: React.FC = () => {
               <span className="font-medium text-[#1C1815]">{CLINIC_CONFIG.doctorName}</span>
               <br />
               <span>{CLINIC_CONFIG.doctorTitle}</span>
-              <br />
-              <span className="text-[#84796F] text-[11px]">{CLINIC_CONFIG.doctorQualifications}</span>
+              {CLINIC_CONFIG.doctorQualifications ? (
+                <>
+                  <br />
+                  <span className="text-[#84796F] text-[11px]">{CLINIC_CONFIG.doctorQualifications}</span>
+                </>
+              ) : null}
             </div>
           </div>
 

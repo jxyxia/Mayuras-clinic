@@ -7,6 +7,10 @@
 export const LAB_NAME = "Rudhira Pathology Lab";
 export const CLINIC_BOARD_NAME = "Skin, Hair & General Health Clinic";
 
+export const DOCTOR_TITLE: string = "Cosmetologist and Trichologist";
+export const DOCTOR_QUALIFICATIONS: string = "";
+export const DOCTOR_PORTRAIT_POSITION: string = "50% 55%";
+
 export const PRACTICE_START_YEAR = 2002;
 export const PATIENTS_SEEN = 10000;
 export const PATIENTS_SEEN_IS_MINIMUM = true;
@@ -108,8 +112,10 @@ export const CLINIC_CONFIG = {
   
   // Practitioner
   doctorName: "Dr. Mayura",
-  doctorTitle: "Cosmetologist and Trichologist",
-  doctorQualifications: "[EDIT_QUALIFICATIONS: Fellowship in Cosmetology & Trichology]",
+  doctorTitle: DOCTOR_TITLE,
+  doctorQualifications: DOCTOR_QUALIFICATIONS,
+  doctorPortraitPosition: DOCTOR_PORTRAIT_POSITION,
+  doctorPhoto: "/images/dr-mayura.jpeg",
   doctorIntroParagraphs: [
     "Dr. Mayura provides thoughtful, attentive care for skin concerns, hair therapies, and cosmetology. Every consultation begins with a close in-person examination to understand what is happening beneath the surface, rather than relying on quick assumptions.",
     `Skin health and hair growth are deeply connected to internal factors such as sleep, stress, nutrition, and hormonal rhythm. The lab at our clinic (${LAB_NAME}) ensures necessary blood tests, vitamin panels, or skin scrapings are collected directly during your appointment, saving you separate trips to outside diagnostic labs.`,

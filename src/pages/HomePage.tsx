@@ -6,10 +6,12 @@ import {
   COMMON_PATIENT_CONCERNS,
   PatientConcernItem,
   LAB_NAME,
+  DOCTOR_TITLE,
+  DOCTOR_QUALIFICATIONS,
+  DOCTOR_PORTRAIT_POSITION,
 } from '../config/clinicData';
 import { DermoscopyMagnifier } from '../components/DermoscopyMagnifier';
 import { HairStrandScroll } from '../components/HairStrandScroll';
-import { DoctorPlaceholder } from '../components/DoctorPlaceholder';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 
@@ -213,11 +215,18 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Doctor Portrait & Fast Facts Card */}
-            <div className="lg:col-span-5 flex flex-col gap-5">
-              <DoctorPlaceholder
-                label="Dr. Mayura"
-                sublabel="Cosmetologist and Trichologist"
-                aspectRatio="4:5"
+            <div className="lg:col-span-5 flex flex-col gap-5 self-start">
+              <ClinicPhoto
+                src={CLINIC_CONFIG.doctorPhoto}
+                alt="Dr. Mayura seated in her consultation room"
+                width={720}
+                height={960}
+                aspect="3:4"
+                loading="lazy"
+                objectPosition={DOCTOR_PORTRAIT_POSITION}
+                className="w-full max-h-[520px] self-start rounded-xl shadow-xs"
+                fallbackLabel="Dr. Mayura"
+                fallbackSublabel={DOCTOR_TITLE}
               />
 
               {/* Practice summary card */}
@@ -251,9 +260,13 @@ export const HomePage: React.FC = () => {
                   Meet {CLINIC_CONFIG.doctorName}
                 </h2>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-[#585048]">
-                  <span className="font-medium text-[#1C1815]">{CLINIC_CONFIG.doctorTitle}</span>
-                  <span className="text-[#84796F]">·</span>
-                  <span className="font-mono text-xs text-[#84796F]">{CLINIC_CONFIG.doctorQualifications}</span>
+                  <span className="font-medium text-[#1C1815]">{DOCTOR_TITLE}</span>
+                  {Boolean(DOCTOR_QUALIFICATIONS) && (
+                    <>
+                      <span className="text-[#84796F]">·</span>
+                      <span className="font-mono text-xs text-[#84796F]">{DOCTOR_QUALIFICATIONS}</span>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -272,7 +285,7 @@ export const HomePage: React.FC = () => {
                     <span>Close Surface Inspection</span>
                   </div>
                   <p className="text-[#585048] leading-relaxed">
-                    Dermoscopy optics to evaluate pigment depth, skin barrier texture, and hair root density before deciding on any care.
+                    A close, in-person look at your skin and scalp before any plan is made.
                   </p>
                 </div>
 

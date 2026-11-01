@@ -5,7 +5,7 @@ interface ClinicPhotoProps {
   alt: string;
   width: number;
   height: number;
-  aspect?: '4:5' | '3:2' | '1:1' | 'auto';
+  aspect?: '4:5' | '3:4' | '3:2' | '1:1' | 'auto';
   className?: string;
   imgClassName?: string;
   objectPosition?: 'center' | 'center bottom' | 'center top' | string;
@@ -32,6 +32,8 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
   const aspectClass =
     aspect === '4:5'
       ? 'aspect-[4/5]'
+      : aspect === '3:4'
+      ? 'aspect-[3/4]'
       : aspect === '3:2'
       ? 'aspect-[3/2]'
       : aspect === '1:1'
