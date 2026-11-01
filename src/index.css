@@ -59,3 +59,19 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Sized-to-content stat grid on desktop (min-width: 1100px) with space-between */
+@media (min-width: 1100px) {
+  .experience-stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, auto)) !important;
+    justify-content: space-between !important;
+  }
+}
+
+/* Ensure ruler year labels strictly match body text color at 70% opacity without blue tint */
+[data-ruler-year] {
+  color: rgba(28, 24, 21, 0.7) !important;
+  -webkit-text-fill-color: rgba(28, 24, 21, 0.7) !important;
+  text-decoration: none !important;
+}

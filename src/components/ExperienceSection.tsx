@@ -175,29 +175,29 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   const isCompact = variant === 'compact';
 
   // Responsive border and padding layout:
-  // Mobile (<768px): horizontal scroll-snap row with 24px (pr-6) right padding and hairlines
-  // Below 1100px (768px-1099px): 2 by 2 grid with thin cross hairlines and 24px right padding
-  // Desktop (>=1100px): 4 equal width columns with thin vertical hairlines and 24px right padding
+  // - Desktop (>=1100px): grid-template-columns repeat(4, minmax(0, auto)) with justify-between and 32px (pr-8) right padding
+  // - Tablet (768px-1099px): 2 by 2 grid with thin cross hairlines and 32px right padding
+  // - Mobile (<768px): horizontal scroll-snap row with 32px (pr-8) right padding
   const getItemClasses = (idx: number, total: number) => {
     if (total === 4) {
       switch (idx) {
         case 0:
-          return 'shrink-0 w-[72vw] sm:w-[280px] snap-start pr-6 pl-0 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-6 min-[768px]:pl-0 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:px-6 min-[1100px]:first:pl-0 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pr-8 pl-0 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:pr-8 min-[1100px]:pl-0 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
         case 1:
-          return 'shrink-0 w-[72vw] sm:w-[280px] snap-start px-6 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-6 min-[768px]:pr-6 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r-0 min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:px-6 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-8 min-[768px]:pr-8 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r-0 min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
         case 2:
-          return 'shrink-0 w-[72vw] sm:w-[280px] snap-start px-6 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-6 min-[768px]:pl-0 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-r min-[768px]:border-b-0 min-[768px]:border-[#E2DBD0] min-[1100px]:px-6 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-r min-[768px]:border-b-0 min-[768px]:border-[#E2DBD0] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
         case 3:
         default:
-          return 'shrink-0 w-[72vw] sm:w-[280px] snap-start pl-6 pr-6 border-r-0 min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-6 min-[768px]:pr-6 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-none min-[1100px]:pl-6 min-[1100px]:pr-0 min-[1100px]:py-0 min-[1100px]:border-none';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r-0 min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-8 min-[768px]:pr-8 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-none min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-none';
       }
     }
     // Fallback if 3 items
     return idx === 0
-      ? 'shrink-0 w-[72vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pr-6 pl-0 border-r border-[#E2DBD0]'
+      ? 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pr-8 pl-0 border-r border-[#E2DBD0]'
       : idx === total - 1
-      ? 'shrink-0 w-[72vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pl-6 pr-6 border-r-0'
-      : 'shrink-0 w-[72vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 px-6 border-r border-[#E2DBD0]';
+      ? 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pl-8 pr-8 border-r-0'
+      : 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 px-8 border-r border-[#E2DBD0]';
   };
 
   return (
@@ -211,13 +211,13 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* ========================================================
             ROW OF 4 STATS
-            - >= 1100px: 4 equal width columns with thin vertical hairlines
+            - >= 1100px: repeat(4, minmax(0, auto)) with justify-between
             - < 1100px down to 768px: 2 by 2 grid with thin hairline cross dividers
             - < 768px: horizontal scroll-snap row
-            - 24px right padding inside each column prevents text from touching dividers
+            - 32px right padding (pr-8) ensures numbers and "+" never touch dividers
            ======================================================== */}
         <div
-          className="flex overflow-x-auto min-[768px]:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 min-[768px]:mx-0 min-[768px]:px-0 min-[768px]:grid min-[768px]:grid-cols-2 min-[1100px]:grid-cols-4"
+          className="experience-stat-grid flex overflow-x-auto min-[768px]:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 min-[768px]:mx-0 min-[768px]:px-0 min-[768px]:grid min-[768px]:grid-cols-2 min-[1100px]:grid min-[1100px]:justify-between"
           role="list"
         >
           {stats.map((stat, idx) => {
@@ -225,22 +225,30 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
             const statContent = (
               <div className="flex flex-col">
-                {/* Large serif number using fluid clamp() so 10,000+ never overflows */}
+                {/* Large serif number using fluid clamp(2.25rem, 4vw, 3.5rem) and whitespace-nowrap */}
                 <div
-                  className="font-serif text-[#1C1815] font-normal tracking-tight tabular-nums leading-none"
-                  style={{ fontSize: 'clamp(2.5rem, 1.83rem + 2.96vw, 4.5rem)' }}
+                  className="font-serif text-[#1C1815] font-normal tracking-tight tabular-nums leading-none whitespace-nowrap"
+                  style={{
+                    fontSize: 'clamp(2.25rem, 4vw, 3.5rem)',
+                    whiteSpace: 'nowrap',
+                  }}
                   aria-label={stat.ariaLabel}
                 >
                   {/* Accessible text always available for screen readers and search engines */}
                   <span className="sr-only">{stat.ariaLabel}</span>
-                  <span aria-hidden="true" className="inline-flex items-baseline">
-                    <span>{animatedNumber}</span>
+                  <span aria-hidden="true" className="inline-flex items-baseline whitespace-nowrap">
+                    <span className="whitespace-nowrap">{animatedNumber}</span>
                     {stat.suffix && (
                       <span
-                        className={`transition-opacity duration-300 ${
+                        className={`inline-block align-top font-serif font-normal text-[#4F5D3A] transition-opacity duration-300 ${
                           progress === 1 ? 'opacity-100' : 'opacity-0'
                         }`}
-                        style={{ minWidth: '0.6ch' }}
+                        style={{
+                          fontSize: '0.6em',
+                          verticalAlign: 'top',
+                          marginLeft: '2px',
+                          lineHeight: 1,
+                        }}
                       >
                         {stat.suffix}
                       </span>
@@ -320,10 +328,30 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 </div>
               </div>
 
-              {/* Ruler labels in body font, 13px, 70% opacity for WCAG AA */}
-              <div className="flex justify-between items-center text-[13px] text-[#1C1815]/70 mt-2 font-normal">
-                <span>{EXPERIENCE_CONFIG.practiceStartYear}</span>
-                <span>Today</span>
+              {/* Ruler labels in body font, 13px, identical 70% body text color without blue tint */}
+              <div className="flex justify-between items-center text-[13px] mt-2 font-normal select-none pointer-events-none">
+                <span
+                  data-ruler-year="start"
+                  className="text-[#1C1815]/70"
+                  style={{
+                    color: 'rgba(28, 24, 21, 0.7)',
+                    WebkitTextFillColor: 'rgba(28, 24, 21, 0.7)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {EXPERIENCE_CONFIG.practiceStartYear}
+                </span>
+                <span
+                  data-ruler-year="end"
+                  className="text-[#1C1815]/70"
+                  style={{
+                    color: 'rgba(28, 24, 21, 0.7)',
+                    WebkitTextFillColor: 'rgba(28, 24, 21, 0.7)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Today
+                </span>
               </div>
             </div>
 
