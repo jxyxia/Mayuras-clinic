@@ -7,6 +7,7 @@ import { TreatmentsPage } from './pages/TreatmentsPage';
 import { LabPage } from './pages/LabPage';
 import { BookPage } from './pages/BookPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { DietPage } from './pages/DietPage';
 
 export default function App() {
   const [currentHash, setCurrentHash] = useState<string>(
@@ -29,7 +30,19 @@ export default function App() {
 
   // Dynamic Page Titles for SEO
   useEffect(() => {
-    if (rawPath === '#/treatments') {
+    if (rawPath === '#/diet') {
+      document.title = "Diet Plans | Mayura's Skin & Hair Clinic";
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.setAttribute('name', 'description');
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.setAttribute(
+        'content',
+        'Simple diet guidance from the clinic for skin, hair, sugar, heart, iron levels and weight, planned after a consultation.'
+      );
+    } else if (rawPath === '#/treatments') {
       document.title = "Treatments and Care | Mayura's Skin & Hair Clinic, Pune";
     } else if (rawPath === '#/lab') {
       document.title = "In-House Pathology Lab & Diagnostic Panels | Mayura's Clinic";
@@ -45,6 +58,8 @@ export default function App() {
   // Route renderer
   const renderCurrentPage = () => {
     switch (rawPath) {
+      case '#/diet':
+        return <DietPage />;
       case '#/treatments':
         return <TreatmentsPage />;
       case '#/lab':

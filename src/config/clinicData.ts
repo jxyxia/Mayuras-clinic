@@ -4,6 +4,65 @@
  * can be modified directly in this single configuration file.
  */
 
+export const LAB_NAME = "Rudhira Pathology Lab";
+export const CLINIC_BOARD_NAME = "Skin, Hair & General Health Clinic";
+
+export const PRACTICE_START_YEAR = 2002;
+export const PATIENTS_SEEN = 10000;
+export const PATIENTS_SEEN_IS_MINIMUM = true;
+
+export interface ExperienceStatement {
+  number: string;
+  text: string;
+}
+
+export interface ExperienceConfig {
+  practiceStartYear: number;
+  patientsSeen: number | string;
+  patientsSeenIsMinimum: boolean;
+  rating: number;
+  reviewCount: number;
+  statements: ExperienceStatement[];
+  pullQuote: {
+    quote: string;
+    author: string;
+  };
+  contactPhone: {
+    display: string;
+    tel: string;
+  };
+}
+
+export const EXPERIENCE_CONFIG: ExperienceConfig = {
+  practiceStartYear: PRACTICE_START_YEAR,
+  patientsSeen: PATIENTS_SEEN,
+  patientsSeenIsMinimum: PATIENTS_SEEN_IS_MINIMUM,
+  rating: 4.9,
+  reviewCount: 16,
+  statements: [
+    {
+      number: "01",
+      text: "We look for the cause first, with tests in the same clinic if needed."
+    },
+    {
+      number: "02",
+      text: "We explain the plan before you begin."
+    },
+    {
+      number: "03",
+      text: "Every visit is an in-person consultation."
+    }
+  ],
+  pullQuote: {
+    quote: "Very kind, patient, and supportive.",
+    author: "Yogesh D."
+  },
+  contactPhone: {
+    display: "Call 090967 55387",
+    tel: "09096755387"
+  }
+};
+
 export interface TreatmentItem {
   id: string;
   name: string;
@@ -44,6 +103,8 @@ export const CLINIC_CONFIG = {
   name: "Mayura's Skin & Hair Clinic",
   nameRegional: "मयूरा'स स्किन & हेयर क्लिनिक",
   tagline: "Cosmetology, trichology, and in-house laboratory testing",
+  labName: LAB_NAME,
+  clinicBoardName: CLINIC_BOARD_NAME,
   
   // Practitioner
   doctorName: "Dr. Mayura",
@@ -51,7 +112,7 @@ export const CLINIC_CONFIG = {
   doctorQualifications: "[EDIT_QUALIFICATIONS: Fellowship in Cosmetology & Trichology]",
   doctorIntroParagraphs: [
     "Dr. Mayura provides thoughtful, attentive care for skin concerns, hair therapies, and cosmetology. Every consultation begins with a close in-person examination to understand what is happening beneath the surface, rather than relying on quick assumptions.",
-    "Skin health and hair growth are deeply connected to internal factors such as sleep, stress, nutrition, and hormonal rhythm. Our clinic houses its own pathology lab so necessary blood tests, vitamin panels, or skin scrapings are collected directly during your appointment, saving you separate trips to outside diagnostic labs.",
+    `Skin health and hair growth are deeply connected to internal factors such as sleep, stress, nutrition, and hormonal rhythm. The lab at our clinic (${LAB_NAME}) ensures necessary blood tests, vitamin panels, or skin scrapings are collected directly during your appointment, saving you separate trips to outside diagnostic labs.`,
     "Her approach is calm, honest, and unhurried. She takes time to walk you through each step of your care, explaining how treatments work and setting realistic, honest expectations with no high-pressure packages.",
     "Whether you are addressing long-standing acne, pigmentation, scalp thinning, or simply looking to build a clean, sustainable daily routine suited to Pune's climate, treatments are tailored to your personal health profile."
   ],
@@ -535,7 +596,7 @@ export const LAB_TESTS_DATA: LabTestItem[] = [
     name: "KOH Skin Scraping for Fungus",
     category: "infection",
     categoryLabel: "Infection and Skin Tests",
-    checks: "Gentle microscopic scrapings inspected in our lab to identify fungal infections.",
+    checks: `Gentle microscopic scrapings inspected in the lab at our clinic (${LAB_NAME}) to identify fungal infections.`,
     fastingRequired: false,
     sampleType: "Skin Scraping"
   },
@@ -686,7 +747,7 @@ export const HOW_A_VISIT_WORKS = [
   {
     step: "03",
     title: "Tests if needed",
-    description: "If blood work is helpful, we collect samples right here in our clinic lab during the same visit."
+    description: `If blood work is helpful, we collect samples right here in the lab at our clinic (${LAB_NAME}) during the same visit.`
   },
   {
     step: "04",
@@ -758,3 +819,5 @@ export const COMMON_PATIENT_CONCERNS: PatientConcernItem[] = [
     category: "Hair"
   }
 ];
+
+export * from './dietData';

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CLINIC_CONFIG } from '../config/clinicData';
+import { ClinicPhoto } from '../components/ClinicPhoto';
+import { ExperienceSection } from '../components/ExperienceSection';
 
 interface FormState {
   fullName: string;
@@ -272,6 +274,11 @@ export const BookPage: React.FC = () => {
           </p>
         </div>
 
+        {/* Compact Experience Stats Row */}
+        <div className="mb-12">
+          <ExperienceSection variant="compact" />
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* ========================================================
               LEFT COLUMN: BOOKING FORM / CONFIRMATION
@@ -522,6 +529,7 @@ export const BookPage: React.FC = () => {
                   >
                     <option value="Skin">Skin Treatment (Acne, Melasma, Peels, Microblading, Laser)</option>
                     <option value="Hair">Hair Treatment (Hairfall, Dandruff, PRP, GFC, Alopecia)</option>
+                    <option value="Diet consultation">Diet consultation</option>
                     <option value="Lab test">In-House Pathology Lab Test</option>
                     <option value="Not sure">Not sure / General Consultation</option>
                   </select>
@@ -656,18 +664,42 @@ export const BookPage: React.FC = () => {
                 <strong>{CLINIC_CONFIG.address.shop}</strong>, {CLINIC_CONFIG.address.street}, {CLINIC_CONFIG.address.locality}, {CLINIC_CONFIG.address.city}, {CLINIC_CONFIG.address.state} {CLINIC_CONFIG.address.pincode}
               </address>
 
-              <div className="relative w-full h-56 border border-[#E2DBD0] overflow-hidden bg-[#EFE9DE] rounded-xl shadow-xs">
-                <iframe
-                  title="Google Maps Location of Mayura's Skin & Hair Clinic"
-                  src={CLINIC_CONFIG.mapsEmbedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={false}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full grayscale-[25%] contrast-[105%]"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                {/* Storefront photo (max 320px wide on desktop, 4:5 aspect) */}
+                <div className="sm:col-span-5 w-full max-w-[320px]">
+                  <ClinicPhoto
+                    src="/images/clinic-storefront.webp"
+                    alt="Clinic entrance with signboards, Nirman Square"
+                    width={1200}
+                    height={1600}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center"
+                    className="w-full rounded-xl shadow-xs"
+                    fallbackLabel="Clinic entrance"
+                    fallbackSublabel="Signboards at Nirman Square"
+                  />
+                  <p className="mt-2 text-xs text-[#84796F] leading-snug">
+                    Look for the blue lab board and the white clinic board above the entrance.
+                  </p>
+                </div>
+
+                {/* Google Maps Embed */}
+                <div className="sm:col-span-7 w-full h-full min-h-[220px]">
+                  <div className="relative w-full h-56 sm:h-[260px] border border-[#E2DBD0] overflow-hidden bg-[#EFE9DE] rounded-xl shadow-xs">
+                    <iframe
+                      title="Google Maps Location of Mayura's Skin & Hair Clinic"
+                      src={CLINIC_CONFIG.mapsEmbedUrl}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen={false}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-full grayscale-[25%] contrast-[105%]"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

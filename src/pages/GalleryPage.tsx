@@ -12,188 +12,136 @@ export interface GalleryItem {
   height: number;
   slotLabel: string;
   sublabel: string;
+  objectPosition?: string;
 }
 
 /**
- * Editorial Gallery Image Slots
- * 14 slots across 3 categories: 5 for The Clinic, 6 for Treatments, 3 for Lab.
- * Mixed portrait (4:5), landscape (3:2) and square (1:1) in a deliberate rhythm.
- * If src is empty, renders the labelled oat-tone placeholder.
- * Adding a real src automatically renders the loaded image with no other changes.
+ * Editorial Gallery
+ * 9 high-resolution photographs across 3 categories: 4 for The Clinic, 2 for Treatments, 3 for Lab.
+ * Mixed portrait (4:5) and landscape (3:2) in a balanced responsive grid.
  */
 export const GALLERY_ITEMS: GalleryItem[] = [
-  // 1. The Clinic (5 items)
+  // 1. The Clinic (4 items)
   {
     id: 'clinic-01',
-    src: '',
-    alt: 'Clinic reception and greeting desk at Mayura Skin and Hair Clinic',
-    caption: 'Reception and greeting desk, Nirman Square',
+    src: '/images/clinic-room.webp',
+    alt: "Consultation room with doctor's desk and examination couch",
+    caption: 'Consultation room',
     category: 'clinic',
     aspect: '3:2',
-    width: 1200,
-    height: 800,
-    slotLabel: 'Reception',
-    sublabel: 'Front desk and patient greeting area'
+    width: 1600,
+    height: 1200,
+    slotLabel: 'Consultation room',
+    sublabel: "Doctor's desk and examination couch",
+    objectPosition: 'center'
   },
   {
     id: 'clinic-02',
-    src: '',
-    alt: 'Private consultation desk and examination space',
-    caption: 'Consultation room with private examination desk',
+    src: '/images/clinic-desk.webp',
+    alt: "Doctor's desk against a green wall in the consultation room",
+    caption: "Doctor's desk",
     category: 'clinic',
     aspect: '4:5',
-    width: 960,
-    height: 1200,
-    slotLabel: 'Consultation room',
-    sublabel: 'One-on-one medical assessment space'
+    width: 1200,
+    height: 1600,
+    slotLabel: "Doctor's desk",
+    sublabel: 'Consultation desk against green wall',
+    objectPosition: 'center'
   },
   {
     id: 'clinic-03',
-    src: '',
-    alt: 'Quiet patient waiting lounge with natural daylight',
-    caption: 'Patient waiting lounge with quiet seating',
+    src: '/images/clinic-entrance.webp',
+    alt: 'Clinic entrance with signboards, Nirman Square',
+    caption: 'Entrance',
     category: 'clinic',
-    aspect: '1:1',
-    width: 1000,
-    height: 1000,
-    slotLabel: 'Waiting area',
-    sublabel: 'Quiet waiting space before appointments'
+    aspect: '4:5',
+    width: 1200,
+    height: 1600,
+    slotLabel: 'Entrance',
+    sublabel: 'Signboards at Nirman Square',
+    objectPosition: 'center'
   },
   {
     id: 'clinic-04',
-    src: '',
-    alt: 'Clinic exterior entrance at Nirman Square, Kondhwa Budruk',
-    caption: 'Clinic entrance on Yewalewadi Road',
+    src: '/images/clinic-street.webp',
+    alt: 'Clinic building front seen from the street',
+    caption: 'Nirman Square, Yewalewadi Road',
     category: 'clinic',
     aspect: '3:2',
-    width: 1200,
-    height: 800,
-    slotLabel: 'Clinic entrance',
-    sublabel: 'Street view at Nirman Square'
-  },
-  {
-    id: 'clinic-05',
-    src: '',
-    alt: 'Private procedure suite and treatment couch',
-    caption: 'Procedure suite and treatment couch',
-    category: 'clinic',
-    aspect: '4:5',
-    width: 960,
+    width: 1600,
     height: 1200,
-    slotLabel: 'Procedure suite',
-    sublabel: 'Clean room for minor procedures and therapies'
+    slotLabel: 'Nirman Square, Yewalewadi Road',
+    sublabel: 'Clinic front from Yewalewadi Road',
+    objectPosition: 'center'
   },
 
-  // 2. Treatments (6 items)
+  // 2. Treatments (2 items)
   {
     id: 'treatments-01',
-    src: '',
-    alt: 'Laser and optical light therapy workstation',
-    caption: 'Laser procedure suite and cooling setup',
+    src: '/images/treat-laser.webp',
+    alt: 'Laser treatment machine with handpiece',
+    caption: 'Laser unit',
     category: 'treatments',
-    aspect: '3:2',
+    aspect: '4:5',
     width: 1200,
-    height: 800,
-    slotLabel: 'Laser room',
-    sublabel: 'Laser and IPL procedure setup'
+    height: 1600,
+    slotLabel: 'Laser unit',
+    sublabel: 'Laser treatment machine with handpiece',
+    objectPosition: 'center bottom'
   },
   {
     id: 'treatments-02',
-    src: '',
-    alt: 'Chemical peel application tray with neutralising agents',
-    caption: 'Chemical peel preparation tray and neutralising solution',
-    category: 'treatments',
-    aspect: '1:1',
-    width: 1000,
-    height: 1000,
-    slotLabel: 'Chemical peel setup',
-    sublabel: 'Pre-procedure topical solutions'
-  },
-  {
-    id: 'treatments-03',
-    src: '',
-    alt: 'Sterile preparation table for hair and skin therapies',
-    caption: 'PRP and GFC sterile preparation station',
-    category: 'treatments',
-    aspect: '4:5',
-    width: 960,
-    height: 1200,
-    slotLabel: 'PRP preparation',
-    sublabel: 'Aseptic growth factor preparation table'
-  },
-  {
-    id: 'treatments-04',
-    src: '',
-    alt: 'Contact polarised dermoscopy instrument on examination desk',
-    caption: 'Polarised contact dermoscopy instrument in use',
-    category: 'treatments',
-    aspect: '1:1',
-    width: 1000,
-    height: 1000,
-    slotLabel: 'Dermoscope in use',
-    sublabel: 'High magnification surface skin optics'
-  },
-  {
-    id: 'treatments-05',
-    src: '',
-    alt: 'Skin rejuvenation equipment and serum infusion system',
-    caption: 'Hydra rejuvenation setup and serum infusers',
+    src: '/images/treat-led.webp',
+    alt: 'Low level LED therapy unit with colour mode buttons',
+    caption: 'LED light therapy unit',
     category: 'treatments',
     aspect: '3:2',
-    width: 1200,
-    height: 800,
-    slotLabel: 'Skin rejuvenation area',
-    sublabel: 'Hydra exfoliation and infusion console'
-  },
-  {
-    id: 'treatments-06',
-    src: '',
-    alt: 'Autoclave sterilisation unit and sealed medical instrument packs',
-    caption: 'Autoclave sterilisation bay and sealed instruments',
-    category: 'treatments',
-    aspect: '4:5',
-    width: 960,
+    width: 1600,
     height: 1200,
-    slotLabel: 'Instrument bay',
-    sublabel: 'Medical autoclave and hygiene station'
+    slotLabel: 'LED light therapy unit',
+    sublabel: 'Low level LED therapy with color modes',
+    objectPosition: 'center bottom'
   },
 
   // 3. Lab (3 items)
   {
     id: 'lab-01',
-    src: '',
-    alt: 'Sample collection phlebotomy desk with vacutainer tubes',
-    caption: 'In-house sample collection and phlebotomy desk',
+    src: '/images/lab-overview.webp',
+    alt: 'Pathology lab counter with biochemistry, serology and clinical pathology sections',
+    caption: 'The lab',
     category: 'lab',
     aspect: '3:2',
-    width: 1200,
-    height: 800,
-    slotLabel: 'Lab collection area',
-    sublabel: 'Sterile blood drawing and specimen desk'
+    width: 1600,
+    height: 1200,
+    slotLabel: 'The lab',
+    sublabel: 'Biochemistry, serology & pathology sections',
+    objectPosition: 'center'
   },
   {
     id: 'lab-02',
-    src: '',
-    alt: 'Binocular optical microscope on diagnostic workstation',
-    caption: 'Optical microscope for skin scrapings and blood smears',
+    src: '/images/lab-haematology.webp',
+    alt: 'Haematology analyzer and microscope station',
+    caption: 'Haematology and microscope',
     category: 'lab',
-    aspect: '1:1',
-    width: 1000,
-    height: 1000,
-    slotLabel: 'Diagnostic microscope station',
-    sublabel: 'Direct slide and smear microscopy'
+    aspect: '3:2',
+    width: 1600,
+    height: 1200,
+    slotLabel: 'Haematology and microscope',
+    sublabel: 'Haematology analyzer & microscope station',
+    objectPosition: 'center bottom'
   },
   {
     id: 'lab-03',
-    src: '',
-    alt: 'Digital clinical centrifuge for blood and serum processing',
-    caption: 'Digital centrifuge for serum and plasma processing',
+    src: '/images/lab-biochemistry.webp',
+    alt: 'Biochemistry analyzer with sample racks',
+    caption: 'Biochemistry',
     category: 'lab',
-    aspect: '4:5',
-    width: 960,
+    aspect: '3:2',
+    width: 1600,
     height: 1200,
-    slotLabel: 'Centrifuge station',
-    sublabel: 'Rapid sample centrifugation'
+    slotLabel: 'Biochemistry',
+    sublabel: 'Biochemistry analyzer with sample racks',
+    objectPosition: 'center bottom'
   }
 ];
 
@@ -318,6 +266,17 @@ export const GalleryPage: React.FC = () => {
     setTouchStartX(null);
   };
 
+  const clinicCount = GALLERY_ITEMS.filter((i) => i.category === 'clinic').length;
+  const treatmentsCount = GALLERY_ITEMS.filter((i) => i.category === 'treatments').length;
+  const labCount = GALLERY_ITEMS.filter((i) => i.category === 'lab').length;
+
+  const getGridClass = () => {
+    if (activeCategory === 'treatments' || activeCategory === 'clinic') {
+      return 'columns-1 sm:columns-2 gap-8 sm:gap-10 max-w-4xl';
+    }
+    return 'columns-1 sm:columns-2 lg:columns-3 gap-8 sm:gap-10';
+  };
+
   const currentItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
@@ -344,7 +303,7 @@ export const GalleryPage: React.FC = () => {
                 : 'text-[#84796F] hover:text-[#1C1815]'
             }`}
           >
-            All
+            All <span className="text-xs text-[#84796F] ml-1 font-mono">({GALLERY_ITEMS.length})</span>
             {activeCategory === 'all' && (
               <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[#4F5D3A]" />
             )}
@@ -358,7 +317,7 @@ export const GalleryPage: React.FC = () => {
                 : 'text-[#84796F] hover:text-[#1C1815]'
             }`}
           >
-            The Clinic
+            The Clinic <span className="text-xs text-[#84796F] ml-1 font-mono">({clinicCount})</span>
             {activeCategory === 'clinic' && (
               <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[#4F5D3A]" />
             )}
@@ -372,7 +331,7 @@ export const GalleryPage: React.FC = () => {
                 : 'text-[#84796F] hover:text-[#1C1815]'
             }`}
           >
-            Treatments
+            Treatments <span className="text-xs text-[#84796F] ml-1 font-mono">({treatmentsCount})</span>
             {activeCategory === 'treatments' && (
               <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[#4F5D3A]" />
             )}
@@ -386,104 +345,27 @@ export const GalleryPage: React.FC = () => {
                 : 'text-[#84796F] hover:text-[#1C1815]'
             }`}
           >
-            Lab
+            Lab <span className="text-xs text-[#84796F] ml-1 font-mono">({labCount})</span>
             {activeCategory === 'lab' && (
               <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[#4F5D3A]" />
             )}
           </button>
         </div>
 
-        {/* Editorial Masonry Grid */}
+        {/* Editorial Photo Grid */}
         <div
-          className={`columns-1 sm:columns-2 lg:columns-3 gap-8 sm:gap-10 transition-opacity duration-300 motion-reduce:transition-none ${
+          className={`${getGridClass()} transition-opacity duration-300 motion-reduce:transition-none ${
             isFading ? 'opacity-20' : 'opacity-100'
           }`}
         >
-          {filteredItems.map((item, index) => {
-            const aspectClass =
-              item.aspect === '4:5'
-                ? 'aspect-[4/5]'
-                : item.aspect === '3:2'
-                ? 'aspect-[3/2]'
-                : 'aspect-square';
-
-            return (
-              <article
-                key={item.id}
-                className="break-inside-avoid mb-10 group"
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => openLightbox(index, e)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openLightbox(index, e as unknown as React.MouseEvent<HTMLElement>);
-                    }
-                  }}
-                  className={`w-full ${aspectClass} relative overflow-hidden bg-[#FAF8F5] border border-[#E2DBD0] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F5D3A] transition-all`}
-                  aria-label={`View full image of ${item.slotLabel}`}
-                >
-                  {item.src ? (
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none"
-                    />
-                  ) : (
-                    /* Labelled oat-tone placeholder slot */
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-[#EFECE6]/70 group-hover:bg-[#EAE5DC]/80 transition-colors">
-                      <div className="w-12 h-12 rounded-full border border-[#D5CCC0] flex items-center justify-center text-[#84796F] mb-4 bg-white/60">
-                        <svg
-                          className="w-5 h-5 text-[#4F5D3A]/80"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                        </svg>
-                      </div>
-                      <span className="font-serif text-lg text-[#1C1815] font-normal tracking-tight">
-                        {item.slotLabel}
-                      </span>
-                      <span className="text-[11px] text-[#84796F] max-w-[200px] mt-1 leading-snug">
-                        {item.sublabel}
-                      </span>
-                      <span className="mt-4 text-[10px] uppercase tracking-widest text-[#4F5D3A] font-semibold border-b border-[#4F5D3A]/30 pb-0.5 group-hover:border-[#4F5D3A] transition-colors">
-                        Click to enlarge
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Caption row */}
-                <div className="mt-3 flex items-baseline justify-between gap-4 text-xs text-[#585048]">
-                  <p className="font-normal tracking-normal text-[#585048] leading-relaxed">
-                    {item.caption}
-                  </p>
-                  <span className="font-mono text-[11px] text-[#84796F] shrink-0">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-              </article>
-            );
-          })}
+          {filteredItems.map((item, index) => (
+            <GalleryGridCard
+              key={item.id}
+              item={item}
+              index={index}
+              openLightbox={openLightbox}
+            />
+          ))}
         </div>
 
         {/* Quiet Closing Links */}
@@ -561,7 +443,7 @@ export const GalleryPage: React.FC = () => {
             {/* Visual Box */}
             <div className="flex-1 max-h-[70vh] flex flex-col items-center justify-center">
               <div
-                className={`max-w-full max-h-[62vh] relative border border-[#E2DBD0] bg-white overflow-hidden ${
+                className={`max-w-full max-h-[62vh] relative border border-[#E2DBD0] bg-white overflow-hidden rounded-xl shadow-sm ${
                   currentItem.aspect === '4:5'
                     ? 'aspect-[4/5] h-[62vh]'
                     : currentItem.aspect === '3:2'
@@ -634,5 +516,97 @@ export const GalleryPage: React.FC = () => {
         </div>
       )}
     </div>
+  );
+};
+
+interface GalleryGridCardProps {
+  item: GalleryItem;
+  index: number;
+  openLightbox: (index: number, e: React.MouseEvent<HTMLElement>) => void;
+}
+
+const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLightbox }) => {
+  const [hasError, setHasError] = useState(false);
+  const aspectClass =
+    item.aspect === '4:5'
+      ? 'aspect-[4/5]'
+      : item.aspect === '3:2'
+      ? 'aspect-[3/2]'
+      : 'aspect-square';
+
+  const showPlaceholder = !item.src || hasError;
+
+  return (
+    <article className="break-inside-avoid mb-8 sm:mb-10 group flex flex-col">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={(e) => openLightbox(index, e)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(index, e as unknown as React.MouseEvent<HTMLElement>);
+          }
+        }}
+        className={`w-full ${aspectClass} relative overflow-hidden bg-[#FAF8F5] border border-[#E2DBD0] rounded-xl shadow-xs cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F5D3A] transition-all`}
+        aria-label={`View full image of ${item.slotLabel}`}
+      >
+        {!showPlaceholder ? (
+          <img
+            src={item.src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            onError={() => setHasError(true)}
+            style={{ objectPosition: item.objectPosition || 'center' }}
+            className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-[#EFECE6]/70 group-hover:bg-[#EAE5DC]/80 transition-colors">
+            <div className="w-12 h-12 rounded-full border border-[#D5CCC0] flex items-center justify-center text-[#84796F] mb-4 bg-white/60">
+              <svg
+                className="w-5 h-5 text-[#4F5D3A]/80"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.25}
+                  d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.25}
+                  d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <span className="font-serif text-lg text-[#1C1815] font-normal tracking-tight">
+              {item.slotLabel}
+            </span>
+            <span className="text-[11px] text-[#84796F] max-w-[200px] mt-1 leading-snug">
+              {item.sublabel}
+            </span>
+            <span className="mt-4 text-[10px] uppercase tracking-widest text-[#4F5D3A] font-semibold border-b border-[#4F5D3A]/30 pb-0.5 group-hover:border-[#4F5D3A] transition-colors">
+              Click to enlarge
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-3 flex items-baseline justify-between gap-4 text-xs text-[#585048]">
+        <p className="font-normal tracking-normal text-[#585048] leading-relaxed">
+          {item.caption}
+        </p>
+        <span className="font-mono text-[11px] text-[#84796F] shrink-0">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </div>
+    </article>
   );
 };

@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     { label: 'Home', href: '#/' },
     { label: 'Treatments', href: '#/treatments' },
     { label: 'Pathology Lab', href: '#/lab' },
-    { label: 'Gallery', href: '#/gallery' },
+    { label: 'Diet Plans', href: '#/diet' },
     { label: 'Book Appointment', href: '#/book' },
   ];
 
@@ -89,14 +89,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-sm tracking-wide transition-colors relative py-1 ${
+                className={`text-[13px] xl:text-sm tracking-wide transition-colors relative py-1 whitespace-nowrap ${
                   active
                     ? 'text-[#1C1815] font-semibold'
                     : 'text-[#585048] hover:text-[#1C1815] font-normal'
@@ -111,8 +111,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
           })}
         </nav>
 
-        {/* Right Action */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Right Action (visible on xl screens to avoid crowding at 1024px) */}
+        <div className="hidden xl:flex items-center gap-3">
           <a
             href="#/book"
             className="px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl"

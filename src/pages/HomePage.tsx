@@ -5,17 +5,13 @@ import {
   HOW_A_VISIT_WORKS,
   COMMON_PATIENT_CONCERNS,
   PatientConcernItem,
+  LAB_NAME,
 } from '../config/clinicData';
 import { DermoscopyMagnifier } from '../components/DermoscopyMagnifier';
 import { HairStrandScroll } from '../components/HairStrandScroll';
 import { DoctorPlaceholder } from '../components/DoctorPlaceholder';
-
-/**
- * Treatment room image slot option.
- * If provided with an image URL, this photograph is rendered in the 4:5 slot.
- * If left empty (""), the labelled oat-tone placeholder is displayed.
- */
-const TREATMENT_ROOM_IMAGE_SRC = "";
+import { ClinicPhoto } from '../components/ClinicPhoto';
+import { ExperienceSection } from '../components/ExperienceSection';
 
 export const HomePage: React.FC = () => {
   const reviewsContainerRef = useRef<HTMLDivElement>(null);
@@ -126,55 +122,23 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 4:5 Labelled Image Slot: "Treatment room" (visible on desktop here) */}
+              {/* 4:5 Labelled Image Slot: "Consultation room" (visible on desktop here) */}
               <div className="hidden lg:block pt-2">
-                <div
-                  className="w-full aspect-[4/5] relative overflow-hidden bg-[#EFECE6]/70 border border-[#E2DBD0] rounded-xl group transition-colors"
-                  aria-label="Treatment room at Mayura Skin and Hair Clinic"
-                >
-                  {TREATMENT_ROOM_IMAGE_SRC ? (
-                    <img
-                      src={TREATMENT_ROOM_IMAGE_SRC}
-                      alt="Treatment room at Mayura Skin and Hair Clinic"
-                      width={960}
-                      height={1200}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    /* Labelled oat-tone placeholder */
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-[#EFECE6]/70 group-hover:bg-[#EAE5DC]/80 transition-colors">
-                      <div className="w-12 h-12 rounded-full border border-[#D5CCC0] flex items-center justify-center text-[#84796F] mb-4 bg-white/60">
-                        <svg
-                          className="w-5 h-5 text-[#4F5D3A]/80"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                        </svg>
-                      </div>
-                      <span className="font-serif text-lg text-[#1C1815] font-normal tracking-tight">
-                        Treatment room
-                      </span>
-                      <span className="text-[11px] text-[#84796F] max-w-[220px] mt-1 leading-snug">
-                        Private clinical procedure space
-                      </span>
-                    </div>
-                  )}
-                </div>
+                <ClinicPhoto
+                  src="/images/clinic-desk.webp"
+                  alt="Doctor's desk against a green wall in the consultation room"
+                  width={1200}
+                  height={1600}
+                  aspect="4:5"
+                  loading="lazy"
+                  objectPosition="center"
+                  className="w-full rounded-xl shadow-xs"
+                  fallbackLabel="Consultation room"
+                  fallbackSublabel="Doctor's desk against a green wall"
+                />
+                <p className="mt-2 text-xs text-[#84796F]">
+                  Consultation room
+                </p>
               </div>
             </div>
 
@@ -219,51 +183,22 @@ export const HomePage: React.FC = () => {
 
               {/* 4:5 Image Slot on Mobile (placed at the bottom of the list) */}
               <div className="block lg:hidden mt-10">
-                <div
-                  className="w-full aspect-[4/5] max-w-md mx-auto relative overflow-hidden bg-[#EFECE6]/70 border border-[#E2DBD0] rounded-xl group transition-colors"
-                  aria-label="Treatment room at Mayura Skin and Hair Clinic"
-                >
-                  {TREATMENT_ROOM_IMAGE_SRC ? (
-                    <img
-                      src={TREATMENT_ROOM_IMAGE_SRC}
-                      alt="Treatment room at Mayura Skin and Hair Clinic"
-                      width={960}
-                      height={1200}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-[#EFECE6]/70">
-                      <div className="w-12 h-12 rounded-full border border-[#D5CCC0] flex items-center justify-center text-[#84796F] mb-4 bg-white/60">
-                        <svg
-                          className="w-5 h-5 text-[#4F5D3A]/80"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.25}
-                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                        </svg>
-                      </div>
-                      <span className="font-serif text-lg text-[#1C1815] font-normal tracking-tight">
-                        Treatment room
-                      </span>
-                      <span className="text-[11px] text-[#84796F] max-w-[220px] mt-1 leading-snug">
-                        Private clinical procedure space
-                      </span>
-                    </div>
-                  )}
+                <div className="max-w-md mx-auto">
+                  <ClinicPhoto
+                    src="/images/clinic-desk.webp"
+                    alt="Doctor's desk against a green wall in the consultation room"
+                    width={1200}
+                    height={1600}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center"
+                    className="w-full rounded-xl shadow-xs"
+                    fallbackLabel="Consultation room"
+                    fallbackSublabel="Doctor's desk against a green wall"
+                  />
+                  <p className="mt-2 text-xs text-[#84796F] text-center">
+                    Consultation room
+                  </p>
                 </div>
               </div>
             </div>
@@ -401,20 +336,46 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ========================================================
+          EXPERIENCE SECTION (Clinical Experience & Standards)
+          Directly after Meet Dr. Mayura
+         ======================================================== */}
+      <ExperienceSection variant="full" />
+
+      {/* ========================================================
           IN-HOUSE PATHOLOGY LAB BANNER (Direct testing)
          ======================================================== */}
       <section className="py-16 sm:py-20 border-b border-[#E2DBD0]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 flex flex-col gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Small 3:2 image beside text on desktop, below on mobile */}
+            <div className="order-2 lg:order-1 lg:col-span-4 w-full max-w-sm">
+              <ClinicPhoto
+                src="/images/lab-haematology.webp"
+                alt="Haematology analyzer and microscope station"
+                width={1600}
+                height={1200}
+                aspect="3:2"
+                loading="lazy"
+                objectPosition="center bottom"
+                className="w-full rounded-xl shadow-xs"
+                fallbackLabel="Haematology Analyzer"
+                fallbackSublabel="Diagnostic blood counts station"
+              />
+            </div>
+
+            <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col gap-3">
+              <div className="text-xs uppercase tracking-widest text-[#4F5D3A] font-semibold">
+                In-House Diagnostics · {LAB_NAME}
+              </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#1C1815] font-normal">
                 Tests done in the same clinic, so diagnosis does not wait.
               </h2>
-              <p className="text-sm text-[#585048] leading-relaxed max-w-2xl">
-                Many skin and hair concerns start inside the body. From ferritin, thyroid, and vitamin panels to hormone checks and skin scrapings, our in-house lab allows sample collection during your visit.
+              <p className="text-sm text-[#585048] leading-relaxed">
+                Many skin and hair concerns start inside the body. From ferritin, thyroid, and vitamin panels to hormone checks and skin scrapings, the lab at our clinic ({LAB_NAME}) allows sample collection during your visit.
               </p>
             </div>
-            <div className="lg:col-span-4 lg:text-right">
+
+            <div className="order-3 lg:col-span-3 lg:text-right">
               <a
                 href="#/lab"
                 className="inline-block px-5 py-3 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl shadow-xs"
@@ -429,7 +390,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           PATIENT REVIEWS (REAL GOOGLE REVIEWS)
          ======================================================== */}
-      <section className="py-20 sm:py-28 border-b border-[#E2DBD0] bg-[#FAF8F5]">
+      <section id="reviews" className="py-20 sm:py-28 border-b border-[#E2DBD0] bg-[#FAF8F5]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>

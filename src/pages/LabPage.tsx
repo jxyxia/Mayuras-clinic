@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { LAB_TESTS_DATA, LAB_FAQS } from '../config/clinicData';
+import { LAB_TESTS_DATA, LAB_FAQS, LAB_NAME } from '../config/clinicData';
+import { ClinicPhoto } from '../components/ClinicPhoto';
 
 export const LabPage: React.FC = () => {
   const [selectedPanel, setSelectedPanel] = useState<string>('all');
@@ -35,16 +36,153 @@ export const LabPage: React.FC = () => {
     <div className="min-h-screen py-12 sm:py-16">
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header Title */}
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-10">
           <div className="text-xs uppercase tracking-widest text-[#4F5D3A] font-semibold mb-2">
-            In-House Diagnostics
+            In-House Diagnostics · {LAB_NAME}
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#1C1815] font-normal tracking-tight">
-            Our lab. Answers from the same clinic.
+            The lab at our clinic. Answers from the same visit.
           </h1>
           <p className="text-base text-[#585048] mt-4 leading-relaxed font-normal">
             Many skin and hair problems have root causes inside the body, such as iron levels, thyroid balance, hormones, or allergies. Dr. Mayura may suggest blood tests alongside topical care so we address what is causing the issue.
           </p>
+        </div>
+
+        {/* Full-width overview image */}
+        <div className="mb-12">
+          <ClinicPhoto
+            src="/images/lab-overview.webp"
+            alt="Pathology lab counter with biochemistry, serology and clinical pathology sections"
+            width={1600}
+            height={1200}
+            aspect="3:2"
+            loading="lazy"
+            objectPosition="center"
+            className="w-full max-h-[500px] rounded-xl shadow-xs"
+            fallbackLabel="The Lab"
+            fallbackSublabel="Pathology counter overview"
+          />
+          <p className="mt-2.5 text-xs text-[#84796F]">
+            Pathology lab counter with biochemistry, serology and clinical pathology sections.
+          </p>
+        </div>
+
+        {/* Quiet 4-part strip: Four sections of the lab */}
+        <div className="mb-14 pb-12 border-b border-[#E2DBD0]">
+          <div className="max-w-2xl mb-6">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#1C1815] font-normal tracking-tight">
+              Four sections of the lab
+            </h2>
+            <p className="text-xs text-[#585048] mt-1.5">
+              Specialized testing sections within {LAB_NAME} at our clinic.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#E2DBD0] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E2DBD0] rounded-xl overflow-hidden shadow-xs">
+            {/* 1. Haematology */}
+            <div className="p-5 flex flex-col justify-between">
+              <div>
+                <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0]">
+                  <ClinicPhoto
+                    src="/images/lab-analyzer.webp"
+                    alt="Haematology analyzer station"
+                    width={1200}
+                    height={1600}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center bottom"
+                    className="w-full border-0"
+                    fallbackLabel="Haematology Analyzer"
+                    fallbackSublabel="Blood counts station"
+                  />
+                </div>
+                <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-1.5">
+                  Haematology
+                </h3>
+                <p className="text-xs text-[#585048] leading-relaxed">
+                  Automated counters for blood counts, hemoglobin levels, and platelet monitoring.
+                </p>
+              </div>
+            </div>
+
+            {/* 2. Biochemistry */}
+            <div className="p-5 flex flex-col justify-between border-t sm:border-t-0 border-[#E2DBD0]">
+              <div>
+                <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0]">
+                  <ClinicPhoto
+                    src="/images/lab-biochemistry.webp"
+                    alt="Biochemistry analyzer with sample racks"
+                    width={1600}
+                    height={1200}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center bottom"
+                    className="w-full border-0"
+                    fallbackLabel="Biochemistry Analyzer"
+                    fallbackSublabel="Metabolic testing bench"
+                  />
+                </div>
+                <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-1.5">
+                  Biochemistry
+                </h3>
+                <p className="text-xs text-[#585048] leading-relaxed">
+                  Precision photometric analyzer for sugar, lipids, liver and kidney tests.
+                </p>
+              </div>
+            </div>
+
+            {/* 3. Serology */}
+            <div className="p-5 flex flex-col justify-between border-t lg:border-t-0 border-[#E2DBD0]">
+              <div>
+                <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0]">
+                  <ClinicPhoto
+                    src="/images/lab-serology.webp"
+                    alt="Serology testing bench and centrifuge"
+                    width={1600}
+                    height={1200}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center"
+                    className="w-full border-0"
+                    fallbackLabel="Serology Bench"
+                    fallbackSublabel="Immunity markers setup"
+                  />
+                </div>
+                <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-1.5">
+                  Serology
+                </h3>
+                <p className="text-xs text-[#585048] leading-relaxed">
+                  Targeted evaluations for immunity and allergy markers, including antibody screening.
+                </p>
+              </div>
+            </div>
+
+            {/* 4. Clinical Pathology */}
+            <div className="p-5 flex flex-col justify-between border-t lg:border-t-0 border-[#E2DBD0]">
+              <div>
+                <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0]">
+                  <ClinicPhoto
+                    src="/images/lab-serology.webp"
+                    alt="Clinical pathology station and slide preparation"
+                    width={1600}
+                    height={1200}
+                    aspect="4:5"
+                    loading="lazy"
+                    objectPosition="center"
+                    className="w-full border-0"
+                    fallbackLabel="Clinical Pathology"
+                    fallbackSublabel="Routine microscopy station"
+                  />
+                </div>
+                <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-1.5">
+                  Clinical Pathology
+                </h3>
+                <p className="text-xs text-[#585048] leading-relaxed">
+                  Centrifuge and microscope stations for urine and routine tests, as well as fungal skin scrapings.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* "Before You Come" Guidance (Clean whitespace, no box-in-box) */}

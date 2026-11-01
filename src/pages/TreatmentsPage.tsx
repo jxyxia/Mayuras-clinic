@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TREATMENTS_DATA, TreatmentItem } from '../config/clinicData';
+import { ClinicPhoto } from '../components/ClinicPhoto';
 
 export const TreatmentsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'skin' | 'hair'>('all');
@@ -115,6 +116,25 @@ export const TreatmentsPage: React.FC = () => {
                   <TreatmentCard key={t.id} treatment={t} />
                 ))}
               </div>
+
+              {/* Quiet inline equipment figure near cosmetology group */}
+              <figure className="mt-8 max-w-2xl">
+                <ClinicPhoto
+                  src="/images/treat-led.webp"
+                  alt="Low level LED therapy unit with colour mode buttons"
+                  width={1600}
+                  height={1200}
+                  aspect="3:2"
+                  loading="lazy"
+                  objectPosition="center bottom"
+                  className="w-full max-h-[380px] rounded-xl shadow-xs"
+                  fallbackLabel="LED light therapy unit"
+                  fallbackSublabel="Equipment used for cosmetology treatments"
+                />
+                <figcaption className="mt-2 text-xs text-[#84796F]">
+                  Equipment used for cosmetology treatments
+                </figcaption>
+              </figure>
             </div>
           )}
 
