@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { TREATMENTS_DATA, TreatmentItem } from '../config/clinicData';
-import { ClinicPhoto } from '../components/ClinicPhoto';
 
 export const TreatmentsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'skin' | 'hair'>('all');
@@ -116,25 +115,6 @@ export const TreatmentsPage: React.FC = () => {
                   <TreatmentCard key={t.id} treatment={t} />
                 ))}
               </div>
-
-              {/* Quiet inline equipment figure near cosmetology group */}
-              <figure className="mt-8 max-w-2xl">
-                <ClinicPhoto
-                  src="/images/treat-led.webp"
-                  alt="Low level LED therapy unit with colour mode buttons"
-                  width={1600}
-                  height={1200}
-                  aspect="3:2"
-                  loading="lazy"
-                  objectPosition="center bottom"
-                  className="w-full max-h-[380px] rounded-xl shadow-xs"
-                  fallbackLabel="LED light therapy unit"
-                  fallbackSublabel="Equipment used for cosmetology treatments"
-                />
-                <figcaption className="mt-2 text-xs text-[#84796F]">
-                  Equipment used for cosmetology treatments
-                </figcaption>
-              </figure>
             </div>
           )}
 
@@ -201,16 +181,37 @@ interface TreatmentCardProps {
 }
 
 const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
+  const [imageError, setImageError] = useState(false);
   const askUrl = `#/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
 
   return (
     <div className="bg-white border border-[#E2DBD0] p-5 sm:p-6 flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors rounded-xl shadow-xs group">
       <div>
-        {/* Category Pill */}
+        {/* Treatment visual with button-rounded curve (rounded-xl) and 1px hairline border */}
+        {treatment.image && !imageError && (
+          <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0] aspect-[16/10] bg-[#FAF8F5]">
+            <img
+              src={treatment.image}
+              alt={treatment.imageAlt || treatment.name}
+              width={600}
+              height={375}
+              loading="lazy"
+              onError={() => setImageError(true)}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+            />
+          </div>
+        )}
+
+        {/* Category Pill and Layer */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <span className="text-[10px] uppercase font-semibold text-[#4F5D3A] bg-[#F0F3EC] px-2.5 py-0.5 border border-[#4F5D3A]/20 rounded-md">
             {treatment.category === 'skin' ? 'Skin Care' : 'Hair Therapy'}
           </span>
+          {treatment.layerLabel && (
+            <span className="text-[10px] text-[#84796F]">
+              {treatment.layerLabel}
+            </span>
+          )}
         </div>
 
         <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-2 leading-snug">

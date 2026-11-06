@@ -75,6 +75,8 @@ export interface TreatmentItem {
   layerLabel: string;
   summary: string;
   clinicalNote?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface LabTestItem {
@@ -115,7 +117,7 @@ export const CLINIC_CONFIG = {
   doctorTitle: DOCTOR_TITLE,
   doctorQualifications: DOCTOR_QUALIFICATIONS,
   doctorPortraitPosition: DOCTOR_PORTRAIT_POSITION,
-  doctorPhoto: "/images/dr-mayura.jpeg",
+  doctorPhoto: "/images/dr-mayura.webp",
   doctorIntroParagraphs: [
     "Dr. Mayura provides thoughtful, attentive care for skin concerns, hair therapies, and cosmetology. Every consultation begins with a close in-person examination to understand what is happening beneath the surface, rather than relying on quick assumptions.",
     `Skin health and hair growth are deeply connected to internal factors such as sleep, stress, nutrition, and hormonal rhythm. The lab at our clinic (${LAB_NAME}) ensures necessary blood tests, vitamin panels, or skin scrapings are collected directly during your appointment, saving you separate trips to outside diagnostic labs.`,
@@ -188,7 +190,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Targeted medical care for active breakouts and cysts on both face and back."
+    summary: "Targeted medical care for active breakouts and cysts on both face and back.",
+    image: "/images/treatments/acne-face-back.webp",
+    imageAlt: "Clinical care for facial and back acne breakouts"
   },
   {
     id: "acne-spots",
@@ -196,7 +200,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Gentle topical and clinic care to fade post-breakout dark marks and redness."
+    summary: "Gentle topical and clinic care to fade post-breakout dark marks and redness.",
+    image: "/images/treatments/acne.webp",
+    imageAlt: "Topical care for acne spots and post-inflammatory marks"
   },
   {
     id: "acne-scar",
@@ -204,7 +210,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Resurfacing and collagen stimulation for indented or uneven acne scars."
+    summary: "Resurfacing and collagen stimulation for indented or uneven acne scars.",
+    image: "/images/treatments/acne-scars.webp",
+    imageAlt: "Skin resurfacing and scar remodeling care"
   },
   {
     id: "dry-and-oily-skin",
@@ -212,7 +220,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Barrier balancing care to regulate excess sebum or restore moisture to dry skin."
+    summary: "Barrier balancing care to regulate excess sebum or restore moisture to dry skin.",
+    image: "/images/treatments/dry-oily-skin.webp",
+    imageAlt: "Barrier balancing and hydration for dry and oily skin"
   },
   {
     id: "melasma",
@@ -220,7 +230,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Careful medical evaluation and pigment regulation for stubborn facial patches."
+    summary: "Careful medical evaluation and pigment regulation for stubborn facial patches.",
+    image: "/images/treatments/melasma.webp",
+    imageAlt: "Evaluation and pigment regulation for facial melasma"
   },
   {
     id: "dark-circles",
@@ -228,7 +240,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Targeted care to improve under-eye tone, microcirculation, and tired skin."
+    summary: "Targeted care to improve under-eye tone, microcirculation, and tired skin.",
+    image: "/images/treatments/dark-circles.webp",
+    imageAlt: "Under-eye tone care for dark circles and puffiness"
   },
   {
     id: "wrinkles",
@@ -236,7 +250,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Gentle skin therapies that support firmness and soften visible fine lines."
+    summary: "Gentle skin therapies that support firmness and soften visible fine lines.",
+    image: "/images/treatments/wrinkles.webp",
+    imageAlt: "Therapies to soften fine lines and facial wrinkles"
   },
   {
     id: "skin-brightening",
@@ -244,7 +260,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Antioxidant serums and gentle exfoliation to restore radiance to dull skin."
+    summary: "Antioxidant serums and gentle exfoliation to restore radiance to dull skin.",
+    image: "/images/treatments/skin-brightening.webp",
+    imageAlt: "Antioxidant serum infusion for skin brightening and tone"
   },
   {
     id: "skin-tightening",
@@ -252,7 +270,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Procedures to firm loose skin and improve elasticity along facial contours."
+    summary: "Procedures to firm loose skin and improve elasticity along facial contours.",
+    image: "/images/treatments/skin-tightening.webp",
+    imageAlt: "Radiofrequency therapy for skin tightening and elasticity"
   },
   {
     id: "chemical-peeling",
@@ -260,7 +280,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Doctor-supervised gentle peels for acne control, sun spots, and fresh texture."
+    summary: "Doctor-supervised gentle peels for acne control, sun spots, and fresh texture.",
+    image: "/images/treatments/chemical-peeling.webp",
+    imageAlt: "Doctor-supervised gentle chemical peeling application"
   },
   {
     id: "microderma-abrasion",
@@ -268,7 +290,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Physical micro-exfoliation to remove dead surface cells and polish the skin."
+    summary: "Physical micro-exfoliation to remove dead surface cells and polish the skin.",
+    image: "/images/treatments/microdermabrasion.webp",
+    imageAlt: "Diamond tip microdermabrasion physical exfoliation"
   },
   {
     id: "korean-glass",
@@ -276,7 +300,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Multi-step hydrating infusion for a smooth, pore-refined, and translucent finish."
+    summary: "Multi-step hydrating infusion for a smooth, pore-refined, and translucent finish.",
+    image: "/images/treatments/korean-glass.webp",
+    imageAlt: "Multi-step hydrating infusion for Korean glass skin"
   },
   {
     id: "microbleeding",
@@ -284,7 +310,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Fine cosmetic micro-pigmentation and delicate dermal definition care."
+    summary: "Fine cosmetic micro-pigmentation and delicate dermal definition care.",
+    image: "/images/treatments/microblading.webp",
+    imageAlt: "Cosmetic microblading and precision definition"
   },
   {
     id: "micro-needling",
@@ -292,7 +320,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Controlled micro-punctures to trigger natural collagen formation and smooth texture."
+    summary: "Controlled micro-punctures to trigger natural collagen formation and smooth texture.",
+    image: "/images/treatments/microneedling.webp",
+    imageAlt: "Dermapen micro-needling collagen stimulation therapy"
   },
   {
     id: "vampire-facial",
@@ -300,7 +330,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Platelet-rich plasma combined with microneedling for natural skin renewal."
+    summary: "Platelet-rich plasma combined with microneedling for natural skin renewal.",
+    image: "/images/treatments/vampire-facial.webp",
+    imageAlt: "Platelet-rich plasma vampire facial skin rejuvenation"
   },
   {
     id: "hifu",
@@ -308,7 +340,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "hypodermis",
     layerLabel: "Lower tissue",
-    summary: "High-Intensity Focused Ultrasound for non-invasive deep tissue lifting and tightening."
+    summary: "High-Intensity Focused Ultrasound for non-invasive deep tissue lifting and tightening.",
+    image: "/images/treatments/hifu.webp",
+    imageAlt: "High-intensity focused ultrasound (HIFU) facial lifting"
   },
   {
     id: "unwanted-facial-hair",
@@ -316,7 +350,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Safe reduction of upper lip, chin, and facial hair tailored to Indian skin tones."
+    summary: "Safe reduction of upper lip, chin, and facial hair tailored to Indian skin tones.",
+    image: "/images/treatments/unwanted-facial-hair.webp",
+    imageAlt: "Laser reduction session for unwanted facial hair"
   },
   {
     id: "laser-ipl",
@@ -324,7 +360,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Intense Pulsed Light sessions to reduce facial redness, uneven tone, and sun spots."
+    summary: "Intense Pulsed Light sessions to reduce facial redness, uneven tone, and sun spots.",
+    image: "/images/treatments/laser-ipl.webp",
+    imageAlt: "Intense pulsed light (IPL) facial therapy"
   },
   {
     id: "laser-carbonpeel",
@@ -332,7 +370,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",
-    summary: "Laser carbon facial that purifies pores, reduces oiliness, and brightens tone."
+    summary: "Laser carbon facial that purifies pores, reduces oiliness, and brightens tone.",
+    image: "/images/treatments/carbon-peel.webp",
+    imageAlt: "Laser carbon peel facial purifying treatment"
   },
   {
     id: "laser-mnrf",
@@ -340,7 +380,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Microneedling radiofrequency to remodel deeper acne scars and tighten skin."
+    summary: "Microneedling radiofrequency to remodel deeper acne scars and tighten skin.",
+    image: "/images/treatments/mnrf.webp",
+    imageAlt: "Microneedling radiofrequency (MNRF) scar remodeling"
   },
   {
     id: "laser-tattoo-removal",
@@ -348,7 +390,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "skin",
     layer: "dermis",
     layerLabel: "Deeper skin layer",
-    summary: "Precision laser sessions to safely break down and fade tattoo ink pigments."
+    summary: "Precision laser sessions to safely break down and fade tattoo ink pigments.",
+    image: "/images/treatments/laser-tattoo-removal.webp",
+    imageAlt: "Laser tattoo removal ink fading procedure"
   },
 
   // ==========================================
@@ -360,7 +404,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Thorough root evaluation with blood tests to uncover causes of excess shedding."
+    summary: "Thorough root evaluation with blood tests to uncover causes of excess shedding.",
+    image: "/images/treatments/hairfall.webp",
+    imageAlt: "Clinical scalp examination for hair fall and hairline thinning"
   },
   {
     id: "dandruff",
@@ -368,7 +414,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Medicated scalp routines and soothing washes to clear flakes and calm itching."
+    summary: "Medicated scalp routines and soothing washes to clear flakes and calm itching.",
+    image: "/images/treatments/dandruff.webp",
+    imageAlt: "Scalp evaluation for flaky dandruff and irritation"
   },
   {
     id: "alopecia-areata",
@@ -376,7 +424,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Supportive localized treatment to calm inflammation and encourage hair regrowth in bald patches."
+    summary: "Supportive localized treatment to calm inflammation and encourage hair regrowth in bald patches.",
+    image: "/images/treatments/alopecia-areata.webp",
+    imageAlt: "Localized evaluation for alopecia areata hair thinning patch"
   },
   {
     id: "prp",
@@ -384,7 +434,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Platelet-Rich Plasma prepared in our clinic to deliver natural healing growth factors to roots."
+    summary: "Platelet-Rich Plasma prepared in our clinic to deliver natural healing growth factors to roots.",
+    image: "/images/treatments/prp-hair.webp",
+    imageAlt: "Platelet-rich plasma (PRP) scalp therapy injection for hair roots"
   },
   {
     id: "gfc",
@@ -392,7 +444,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Advanced concentrated growth factors extracted from blood to boost hair density and strength."
+    summary: "Advanced concentrated growth factors extracted from blood to boost hair density and strength.",
+    image: "/images/treatments/gfc.webp",
+    imageAlt: "Growth factor concentrate (GFC) targeted scalp treatment"
   },
   {
     id: "meso-hair-therapy",
@@ -400,7 +454,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Micro-infusion of essential vitamins, minerals, and peptides directly into the scalp."
+    summary: "Micro-infusion of essential vitamins, minerals, and peptides directly into the scalp.",
+    image: "/images/treatments/meso-hair.webp",
+    imageAlt: "Meso hair micro-infusion therapy for scalp nourishment"
   },
   {
     id: "consulting-hair-transplant",
@@ -408,7 +464,9 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     category: "hair",
     layer: "follicle",
     layerLabel: "Hair root",
-    summary: "Honest in-person consultation to evaluate your donor hair, hairline, and surgical suitability."
+    summary: "Honest in-person consultation to evaluate your donor hair, hairline, and surgical suitability.",
+    image: "/images/treatments/hair-transplant.webp",
+    imageAlt: "Doctor consultation and donor area examination for hair transplant"
   }
 ];
 
