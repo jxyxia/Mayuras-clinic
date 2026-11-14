@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { CLINIC_CONFIG } from '../config/clinicData';
+import { AppLink } from '../utils/router';
 
 export interface GalleryItem {
   id: string;
@@ -372,19 +373,19 @@ export const GalleryPage: React.FC = () => {
         <section className="mt-20 pt-12 border-t border-[#E2DBD0] text-center">
           <p className="text-sm text-[#585048]">
             Plan your visit to our clinic. Reach out to{' '}
-            <a
-              href="#/book"
+            <AppLink
+              to="/book"
               className="font-medium text-[#1C1815] underline decoration-[#4F5D3A] underline-offset-4 hover:text-[#4F5D3A] transition-colors"
             >
               book an appointment
-            </a>{' '}
+            </AppLink>{' '}
             or explore our{' '}
-            <a
-              href="#/lab"
+            <AppLink
+              to="/pathology-lab"
               className="font-medium text-[#1C1815] underline decoration-[#4F5D3A] underline-offset-4 hover:text-[#4F5D3A] transition-colors"
             >
               pathology lab tests
-            </a>
+            </AppLink>
             .
           </p>
         </section>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { LAB_TESTS_DATA, LAB_FAQS, LAB_NAME } from '../config/clinicData';
+import { LAB_TESTS_DATA, LAB_FAQS, LAB_NAME, LAB_COLLECTION_NOTE } from '../config/clinicData';
 import { ClinicPhoto } from '../components/ClinicPhoto';
+import { AppLink } from '../utils/router';
 
 export const LabPage: React.FC = () => {
   const [selectedPanel, setSelectedPanel] = useState<string>('all');
@@ -29,8 +30,8 @@ export const LabPage: React.FC = () => {
 
   const bookingUrl =
     selectedTests.length > 0
-      ? `#/book?concern=Lab+test&tests=${encodeURIComponent(selectedTests.join(', '))}`
-      : `#/book?concern=Lab+test`;
+      ? `/book?service=lab-test&concern=Lab+test&tests=${encodeURIComponent(selectedTests.join(', '))}`
+      : `/book?service=lab-test&concern=Lab+test`;
 
   return (
     <div className="min-h-screen py-12 sm:py-16">
@@ -201,7 +202,9 @@ export const LabPage: React.FC = () => {
             </div>
             <div>
               <strong className="block text-[#1C1815] font-medium mb-1">Collection Timings</strong>
-              Samples are collected during evening clinic hours (5:30 PM to 8:30 PM). Morning visits can be scheduled for fasting tests upon request.
+              {LAB_COLLECTION_NOTE.trim()
+                ? LAB_COLLECTION_NOTE
+                : 'Please call the clinic to confirm sample collection timings.'}
             </div>
           </div>
         </div>
@@ -228,12 +231,12 @@ export const LabPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
-                href={bookingUrl}
+              <AppLink
+                to={bookingUrl}
                 className="px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl shadow-xs"
               >
                 {selectedTests.length > 0 ? `Book selected tests (${selectedTests.length}) →` : 'Book a test →'}
-              </a>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -278,8 +281,9 @@ export const LabPage: React.FC = () => {
                   return (
                     <tr
                       key={test.id}
+                      id={test.id}
                       onClick={() => toggleTest(test.name)}
-                      className={`cursor-pointer transition-colors ${
+                      className={`scroll-mt-28 cursor-pointer transition-colors ${
                         isChecked ? 'bg-[#F0F3EC]' : 'hover:bg-[#FAF8F5]'
                       }`}
                     >

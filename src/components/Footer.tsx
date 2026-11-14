@@ -1,7 +1,10 @@
 import React from 'react';
-import { CLINIC_CONFIG } from '../config/clinicData';
+import { CLINIC_CONFIG, CLINIC_HOURS_SUMMARY_LINES } from '../config/clinicData';
+import { useClinicStatus } from '../utils/useClinicStatus';
+import { AppLink } from '../utils/router';
 
 export const Footer: React.FC = () => {
+  const clinicStatus = useClinicStatus();
   return (
     <footer className="bg-[#FAF8F5] border-t border-[#E2DBD0] text-[#1C1815] pt-16 pb-12 mt-20">
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
@@ -43,34 +46,34 @@ export const Footer: React.FC = () => {
             </span>
             <ul className="space-y-2 text-sm text-[#585048]">
               <li>
-                <a href="#/" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/" className="hover:text-[#4F5D3A] transition-colors">
                   Home
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#/treatments" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/treatments" className="hover:text-[#4F5D3A] transition-colors">
                   Treatments
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#/lab" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/pathology-lab" className="hover:text-[#4F5D3A] transition-colors">
                   Pathology Lab
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#/diet" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/diet-plans" className="hover:text-[#4F5D3A] transition-colors">
                   Diet Plans
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#/gallery" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/gallery" className="hover:text-[#4F5D3A] transition-colors">
                   Gallery
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#/book" className="hover:text-[#4F5D3A] transition-colors">
+                <AppLink to="/book" className="hover:text-[#4F5D3A] transition-colors">
                   Book Appointment
-                </a>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -107,10 +110,14 @@ export const Footer: React.FC = () => {
             <span className="text-xs uppercase tracking-widest text-[#84796F] font-semibold">
               Hours & Inquiries
             </span>
-            <div className="text-sm text-[#585048] leading-relaxed">
-              <p className="font-medium text-[#1C1815]">Evening Consultation</p>
-              <p>Monday to Saturday: 5:30 PM to 8:30 PM</p>
-              <p className="text-xs text-[#84796F]">Closed on Sundays</p>
+            <div className="text-sm text-[#585048] leading-relaxed space-y-0.5">
+              <p className="font-medium text-[#1C1815]">Clinic Hours</p>
+              {CLINIC_HOURS_SUMMARY_LINES.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <p className="text-xs text-[#1C1815] font-sans pt-1">
+                {clinicStatus}
+              </p>
             </div>
             <div className="pt-2 text-sm space-y-1">
               <div>

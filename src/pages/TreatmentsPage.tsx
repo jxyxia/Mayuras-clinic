@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { TREATMENTS_DATA, TreatmentItem } from '../config/clinicData';
+import { AppLink, useRouter } from '../utils/router';
 
 export const TreatmentsPage: React.FC = () => {
+  const { search } = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'skin' | 'hair'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Read URL params if any (e.g. #/treatments?category=hair)
+  // Read URL params if any (e.g. /treatments?category=hair)
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash;
-      if (hash.includes('category=skin')) setSelectedCategory('skin');
-      else if (hash.includes('category=hair')) setSelectedCategory('hair');
-      else if (hash.includes('category=all')) setSelectedCategory('all');
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
+    const params = new URLSearchParams(search);
+    const cat = params.get('category');
+    if (cat === 'skin' || cat === 'hair' || cat === 'all') {
+      setSelectedCategory(cat);
+    }
+  }, [search]);
 
   // Filter treatments
   const filteredTreatments = TREATMENTS_DATA.filter((item) => {
@@ -163,12 +161,12 @@ export const TreatmentsPage: React.FC = () => {
             Treatment plans vary depending on the condition, number of sessions, and whether medicines or in-clinic procedures are needed. Dr. Mayura explains the complete plan and expected timeline in person before starting any care.
           </p>
           <div className="pt-3">
-            <a
-              href="#/book"
+            <AppLink
+              to="/book"
               className="inline-block px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#4F5D3A] hover:bg-[#3E492D] rounded-xl transition-colors shadow-xs"
             >
               Book consultation with Dr. Mayura →
-            </a>
+            </AppLink>
           </div>
         </div>
       </div>
@@ -182,7 +180,7 @@ interface TreatmentCardProps {
 
 const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
   const [imageError, setImageError] = useState(false);
-  const askUrl = `#/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
+  const askUrl = `/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
 
   return (
     <div className="bg-white border border-[#E2DBD0] p-5 sm:p-6 flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors rounded-xl shadow-xs group">
@@ -224,13 +222,13 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
       </div>
 
       <div className="mt-6 pt-4 border-t border-[#E2DBD0]/60 flex items-center justify-between">
-        <a
-          href={askUrl}
+        <AppLink
+          to={askUrl}
           className="text-xs font-semibold tracking-wider text-[#4F5D3A] hover:text-[#3E492D] inline-flex items-center gap-1.5 group/btn py-1.5 px-3 bg-[#FAF8F5] hover:bg-[#F0F3EC] border border-[#E2DBD0] hover:border-[#4F5D3A]/30 rounded-xl transition-colors"
         >
           <span>Ask about this</span>
           <span className="transition-transform group-hover/btn:translate-x-0.5">→</span>
-        </a>
+        </AppLink>
       </div>
     </div>
   );

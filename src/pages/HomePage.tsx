@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   CLINIC_CONFIG,
   REVIEWS_DATA,
@@ -8,15 +8,19 @@ import {
   LAB_NAME,
   DOCTOR_TITLE,
   DOCTOR_QUALIFICATIONS,
+  DOCTOR_EDUCATION,
   DOCTOR_PORTRAIT_POSITION,
+  CLINIC_HOURS_SUMMARY_LINES,
 } from '../config/clinicData';
 import { DermoscopyMagnifier } from '../components/DermoscopyMagnifier';
 import { HairStrandScroll } from '../components/HairStrandScroll';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
+import { AppLink } from '../utils/router';
 
 export const HomePage: React.FC = () => {
   const reviewsContainerRef = useRef<HTMLDivElement>(null);
+  const [isEducationModalOpen, setIsEducationModalOpen] = useState(false);
 
   const scrollReviews = (direction: 'left' | 'right') => {
     if (reviewsContainerRef.current) {
@@ -54,27 +58,37 @@ export const HomePage: React.FC = () => {
 
               {/* Primary Actions */}
               <div className="pt-2 flex flex-wrap items-center gap-6">
-                <a
-                  href="#/book"
+                <AppLink
+                  to="/book"
                   className="px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl shadow-xs"
                 >
                   Book an appointment
-                </a>
-                <a
-                  href="#/treatments"
+                </AppLink>
+                <AppLink
+                  to="/treatments"
                   className="group text-sm font-medium text-[#1C1815] hover:text-[#4F5D3A] transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>See treatments</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
-                </a>
+                </AppLink>
               </div>
 
               {/* Fast Clinic Details */}
               <div className="pt-6 border-t border-[#E2DBD0] w-full grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
                 <div>
-                  <span className="text-[#84796F] block">Evening Hours</span>
-                  <span className="font-medium text-[#1C1815] text-sm mt-0.5 block">5:30 PM to 8:30 PM</span>
-                  <span className="text-[11px] text-[#84796F]">Monday to Saturday</span>
+                  <span className="text-[#84796F] block">Clinic Hours</span>
+                  {CLINIC_HOURS_SUMMARY_LINES.map((line, idx) => (
+                    <span
+                      key={line}
+                      className={
+                        idx === 0
+                          ? 'font-medium text-[#1C1815] text-xs sm:text-sm mt-0.5 block'
+                          : 'text-[11px] text-[#585048] mt-0.5 block'
+                      }
+                    >
+                      {line}
+                    </span>
+                  ))}
                 </div>
                 <div>
                   <span className="text-[#84796F] block">In-House Lab</span>
@@ -114,13 +128,13 @@ export const HomePage: React.FC = () => {
                   A few of the concerns we see every week, and how we approach them.
                 </p>
                 <div className="mt-4">
-                  <a
-                    href="#/treatments"
+                  <AppLink
+                    to="/treatments"
                     className="group text-xs uppercase tracking-wider font-semibold text-[#4F5D3A] inline-flex items-center gap-1.5 hover:underline"
                   >
                     <span>See all treatments</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
+                  </AppLink>
                 </div>
               </div>
 
@@ -148,9 +162,9 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7 flex flex-col">
               <div className="border-t border-[#E2DBD0]">
                 {COMMON_PATIENT_CONCERNS.map((item: PatientConcernItem) => (
-                  <a
+                  <AppLink
                     key={item.id}
-                    href={`#/book?treatment=${encodeURIComponent(item.bookingParam)}&concern=${encodeURIComponent(item.category)}`}
+                    to={`/book?treatment=${encodeURIComponent(item.bookingParam)}&concern=${encodeURIComponent(item.category)}`}
                     className="group block py-6 sm:py-7 border-b border-[#E2DBD0] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4F5D3A]"
                   >
                     <div className="flex items-start justify-between gap-4 sm:gap-6">
@@ -179,7 +193,7 @@ export const HomePage: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                  </a>
+                  </AppLink>
                 ))}
               </div>
 
@@ -236,12 +250,25 @@ export const HomePage: React.FC = () => {
                   <span className="font-medium text-[#1C1815]">Cosmetology & Trichology</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E2DBD0] pb-2.5">
+                  <span className="text-[#84796F] uppercase tracking-wider text-[11px] font-semibold">Qualifications</span>
+                  <span className="font-medium text-[#1C1815]">BHMS, CCH & CGO, CCMP</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-[#E2DBD0] pb-2.5">
                   <span className="text-[#84796F] uppercase tracking-wider text-[11px] font-semibold">Consultation</span>
                   <span className="font-medium text-[#1C1815]">Private, in-person (20 to 30 min)</span>
                 </div>
-                <div className="flex items-center justify-between border-b border-[#E2DBD0] pb-2.5">
-                  <span className="text-[#84796F] uppercase tracking-wider text-[11px] font-semibold">Clinic Timings</span>
-                  <span className="font-medium text-[#1C1815]">Mon to Sat · 5:30 to 8:30 PM</span>
+                <div className="flex items-start justify-between gap-4 border-b border-[#E2DBD0] pb-2.5">
+                  <span className="text-[#84796F] uppercase tracking-wider text-[11px] font-semibold shrink-0">Clinic Timings</span>
+                  <span className="font-medium text-[#1C1815] text-right">
+                    {CLINIC_HOURS_SUMMARY_LINES.map((line, idx) => (
+                      <span
+                        key={line}
+                        className={idx === 0 ? 'block' : 'block text-[#585048] font-normal mt-0.5'}
+                      >
+                        {line}
+                      </span>
+                    ))}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[#84796F] uppercase tracking-wider text-[11px] font-semibold">In-House Lab</span>
@@ -320,32 +347,124 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
+              {/* Shorter educational qualifications strip below pillars */}
+              <div className="p-4 sm:p-5 bg-white border border-[#E2DBD0] rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <span className="text-[11px] uppercase tracking-wider text-[#4F5D3A] font-semibold block mb-1">
+                    Educational Background & Qualifications
+                  </span>
+                  <p className="text-[#585048] leading-relaxed">
+                    BHMS (Nagpur, 2002) · Clinical Nutrition (VLCC Pune, 2013) · CCH & CGO (Pune, 2014) · CCMP (B.J. Govt. Medical College Pune, 2025) · Cosmetology (ICLHM Pune, 2025)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsEducationModalOpen(true)}
+                  className="shrink-0 text-xs font-semibold text-[#4F5D3A] hover:text-[#3E492D] underline underline-offset-4 decoration-[#84796F]/40 hover:decoration-[#4F5D3A] transition-colors whitespace-nowrap cursor-pointer text-left sm:text-right"
+                >
+                  View full timeline →
+                </button>
+              </div>
+
               {/* Action buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-6">
-                <a
-                  href="#/book"
+                <AppLink
+                  to="/book"
                   className="px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl shadow-xs"
                 >
                   Schedule an appointment →
-                </a>
-                <a
-                  href="#/gallery"
+                </AppLink>
+                <AppLink
+                  to="/gallery"
                   className="text-xs uppercase tracking-wider font-semibold text-[#585048] border-b border-[#84796F]/40 pb-1 hover:text-[#4F5D3A] hover:border-[#4F5D3A] transition-colors inline-flex items-center gap-1"
                 >
                   <span>See the clinic</span>
                   <span>→</span>
-                </a>
-                <a
-                  href="#/lab"
+                </AppLink>
+                <AppLink
+                  to="/pathology-lab"
                   className="text-xs uppercase tracking-wider font-semibold text-[#585048] border-b border-[#84796F]/40 pb-1 hover:text-[#4F5D3A] hover:border-[#4F5D3A] transition-colors inline-flex items-center gap-1"
                 >
                   <span>In-house lab panels</span>
                   <span>→</span>
-                </a>
+                </AppLink>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Full Educational Timeline Modal (Clean, Minimal, Editorial) */}
+        {isEducationModalOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1815]/50 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Doctor's Educational Background"
+            onClick={() => setIsEducationModalOpen(false)}
+          >
+            <div
+              className="bg-[#FAF8F5] border border-[#E2DBD0] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-lg text-left"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between border-b border-[#E2DBD0] pb-4 mb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-wider text-[#4F5D3A] font-semibold block mb-1">
+                    Credentials & Training
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1815] font-normal tracking-tight">
+                    Educational Background of {CLINIC_CONFIG.doctorName}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsEducationModalOpen(false)}
+                  className="text-[#84796F] hover:text-[#1C1815] text-lg p-1.5 leading-none transition-colors cursor-pointer"
+                  aria-label="Close dialog"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="space-y-6 divide-y divide-[#E2DBD0]">
+                {DOCTOR_EDUCATION.map((item, idx) => (
+                  <div key={item.degree + item.year} className={idx === 0 ? '' : 'pt-6'}>
+                    <div className="flex items-baseline justify-between gap-4 mb-1">
+                      <span className="font-serif text-lg text-[#1C1815] font-medium">
+                        {item.degree}
+                      </span>
+                      <span className="font-mono text-xs text-[#4F5D3A] font-semibold">
+                        {item.year}
+                      </span>
+                    </div>
+                    <div className="text-xs font-semibold text-[#4F5D3A] mb-1">
+                      {item.fullTitle} · {item.institution}, {item.city}
+                    </div>
+                    <p className="text-xs text-[#585048] leading-relaxed font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-4 border-t border-[#E2DBD0] flex items-center justify-between">
+                <AppLink
+                  to="/book#credentials"
+                  onClick={() => setIsEducationModalOpen(false)}
+                  className="text-xs font-semibold text-[#4F5D3A] hover:underline"
+                >
+                  View full section on Appointment page →
+                </AppLink>
+                <button
+                  type="button"
+                  onClick={() => setIsEducationModalOpen(false)}
+                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#4F5D3A] hover:bg-[#3E492D] rounded-xl transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ========================================================
@@ -389,12 +508,12 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="order-3 lg:col-span-3 lg:text-right">
-              <a
-                href="#/lab"
+              <AppLink
+                to="/pathology-lab"
                 className="inline-block px-5 py-3 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl shadow-xs"
               >
                 Explore lab tests →
-              </a>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -505,18 +624,18 @@ export const HomePage: React.FC = () => {
       <section className="py-20 sm:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6">
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1815] font-normal">
-            Consult with Dr. Mayura this evening
+            Consult with Dr. Mayura
           </h2>
           <p className="text-sm text-[#585048] max-w-lg leading-relaxed">
-            Appointments run Monday to Saturday from 5:30 PM to 8:30 PM. Book your slot online or send us a WhatsApp message to check availability.
+            Appointments run {CLINIC_HOURS_SUMMARY_LINES.join(', ')}. Book your slot online or send us a WhatsApp message to check availability.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-4 pt-2">
-            <a
-              href="#/book"
+            <AppLink
+              to="/book"
               className="px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl shadow-xs"
             >
               Book an appointment
-            </a>
+            </AppLink>
             <a
               href={`tel:${CLINIC_CONFIG.phoneTel}`}
               className="px-6 py-3.5 text-xs font-medium tracking-wider text-[#1C1815] border border-[#E2DBD0] bg-white hover:bg-[#EFE9DE] transition-colors rounded-xl shadow-xs"

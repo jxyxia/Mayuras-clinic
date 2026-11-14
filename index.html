@@ -4,11 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
-    <title>Mayura's Skin & Hair Clinic | Cosmetologist and Trichologist in Kondhwa, Pune</title>
-    <meta name="description" content="Boutique cosmetology and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura. Skin treatments, hair therapies, and in-house pathology lab testing." />
-    <meta property="og:title" content="Mayura's Skin & Hair Clinic | Cosmetologist and Trichologist in Kondhwa, Pune" />
-    <meta property="og:description" content="Boutique cosmetology and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura. In-house lab tests, skin treatments, and hair care." />
+    <title>Dr. Mayura's Skin, Hair &amp; General Health Clinic | Kondhwa, Pune</title>
+    <meta name="description" content="Boutique skin, hair, cosmetology, and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura, with in-house Rudhira Pathology Lab testing." />
+    <link rel="canonical" href="https://www.example.com/" />
+    <meta property="og:title" content="Dr. Mayura's Skin, Hair &amp; General Health Clinic | Kondhwa, Pune" />
+    <meta property="og:description" content="Boutique skin, hair, cosmetology, and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura, with in-house Rudhira Pathology Lab testing." />
+    <meta property="og:url" content="https://www.example.com/" />
     <meta property="og:type" content="website" />
+    <!-- Note: Supply a 1200x630 Open Graph preview image at public/og-image.jpg -->
+    <meta property="og:image" content="/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#4F5D3A" />
 
@@ -17,18 +21,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet" />
 
-    <!-- Schema.org JSON-LD for Local Medical Business -->
-    <script type="application/ld+json">
+    <!-- Schema.org JSON-LD for Local Business / Medical Clinic -->
+    <script id="clinic-jsonld" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": ["MedicalBusiness", "MedicalClinic"],
+      "@type": "MedicalClinic",
       "name": "Mayura's Skin & Hair Clinic",
       "alternateName": "मयूरा'स स्किन & हेयर क्लिनिक",
-      "image": "https://ais-dev-op6n5l4bbne7vrjwiuhcde-461736583558.asia-southeast1.run.app/clinic.jpg",
+      "url": "https://www.example.com",
       "telephone": "+919096755387",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Shop no 3, Nirman Square, Yewalewadi Rd, Yewalewadi",
+        "streetAddress": "Shop no 3, Nirman Square, Kamthe Nagar, Yewalewadi Rd, Yewalewadi",
         "addressLocality": "Kondhwa Budruk, Pune",
         "addressRegion": "Maharashtra",
         "postalCode": "411048",
@@ -43,8 +47,14 @@
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "17:30",
-          "closes": "20:30"
+          "opens": "17:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Sunday"],
+          "opens": "12:00",
+          "closes": "20:00"
         }
       ],
       "aggregateRating": {
@@ -52,12 +62,7 @@
         "ratingValue": "4.9",
         "reviewCount": "16",
         "bestRating": "5"
-      },
-      "medicalSpecialty": [
-        "Cosmetology",
-        "Trichology",
-        "Pathology"
-      ]
+      }
     }
     </script>
   </head>
@@ -66,4 +71,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

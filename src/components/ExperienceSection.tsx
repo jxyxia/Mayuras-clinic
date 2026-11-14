@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EXPERIENCE_CONFIG, TREATMENTS_DATA } from '../config/clinicData';
+import { AppLink, useRouter } from '../utils/router';
 
 interface ExperienceSectionProps {
   variant?: 'full' | 'compact';
@@ -22,6 +23,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   variant = 'full',
   className = '',
 }) => {
+  const { navigate } = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -82,7 +84,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
       ariaLabel: `${treatmentsCount} conditions and treatments`,
       label: 'conditions and treatments',
       context: 'Listed on the treatments page.',
-      linkHref: '#/treatments',
+      linkHref: '/treatments',
     },
   ];
 
@@ -163,8 +165,9 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     const reviewsEl = document.getElementById('reviews');
     if (reviewsEl) {
       reviewsEl.scrollIntoView({ behavior: 'smooth' });
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#reviews`);
     } else {
-      window.location.hash = '#reviews';
+      navigate('/#reviews');
     }
   };
 
@@ -275,8 +278,8 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 className={getItemClasses(idx, stats.length)}
               >
                 {stat.linkHref ? (
-                  <a
-                    href={stat.linkHref}
+                  <AppLink
+                    to={stat.linkHref}
                     className="group block transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4F5D3A]"
                     title={`View ${stat.label}`}
                   >
@@ -284,7 +287,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     <span className="inline-block text-[11px] uppercase tracking-wider text-[#4F5D3A] mt-2 font-semibold group-hover:underline">
                       Explore treatments →
                     </span>
-                  </a>
+                  </AppLink>
                 ) : (
                   statContent
                 )}
@@ -415,12 +418,12 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 QUIET CLOSING ROW: PRIMARY CTA BUTTON & CALL LINK
                ======================================================== */}
             <div className="pt-6 border-t border-[#E2DBD0] flex flex-wrap items-center gap-6">
-              <a
-                href="#/book"
+              <AppLink
+                to="/book"
                 className="px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl shadow-xs"
               >
                 Book a consultation →
-              </a>
+              </AppLink>
               <a
                 href={`tel:${EXPERIENCE_CONFIG.contactPhone.tel}`}
                 className="text-xs uppercase tracking-wider font-semibold text-[#585048] hover:text-[#4F5D3A] transition-colors underline underline-offset-4 decoration-[#84796F]/40 hover:decoration-[#4F5D3A]"

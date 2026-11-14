@@ -1,5 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { CLINIC_CONFIG } from '../config/clinicData';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  CLINIC_CONFIG,
+  CLINIC_HOURS,
+  SLOT_MINUTES,
+  CLINIC_HOURS_SUMMARY_LINES,
+  DOCTOR_EDUCATION,
+  LAB_TESTS_DATA,
+} from '../config/clinicData';
+import {
+  getAvailableSlotsForDate,
+  getKolkataNowParts,
+  getDayKeyFromDateStr,
+  getDayLabelFromDateStr,
+  formatTimeRange,
+} from '../utils/clinicHours';
+import { useClinicStatus } from '../utils/useClinicStatus';
+import { useRouter } from '../utils/router';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 
@@ -24,7 +40,19 @@ interface FormErrors {
 }
 
 export const BookPage: React.FC = () => {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const { search } = useRouter();
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 60000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const clinicStatus = useClinicStatus();
+  const kolkataNow = useMemo(() => getKolkataNowParts(new Date(nowMs)), [nowMs]);
+  const todayStr = kolkataNow.dateStr;
 
   const [formData, setFormData] = useState<FormState>({
     fullName: '',
@@ -37,65 +65,110 @@ export const BookPage: React.FC = () => {
     selectedTests: '',
   });
 
+  const availableSlots = useMemo(
+    () => getAvailableSlotsForDate(formData.date, CLINIC_HOURS, SLOT_MINUTES, new Date(nowMs)),
+    [formData.date, nowMs]
+  );
+
+  const selectedDayHoursText = useMemo(() => {
+    if (!formData.date) {
+      return CLINIC_HOURS_SUMMARY_LINES.join(' · ');
+    }
+    const dayKey = getDayKeyFromDateStr(formData.date);
+    const dayLabel = getDayLabelFromDateStr(formData.date);
+    const tuple = dayKey ? CLINIC_HOURS[dayKey] : null;
+    if (!tuple || !dayLabel) {
+      return CLINIC_HOURS_SUMMARY_LINES.join(' · ');
+    }
+    return `${dayLabel} hours: ${formatTimeRange(tuple)}`;
+  }, [formData.date]);
+
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submissionFeedback, setSubmissionFeedback] = useState<string | null>(null);
   const [whatsAppUrl, setWhatsAppUrl] = useState<string>('');
 
-  // Read URL query parameters on mount to prefill form
+  // Read URL query parameters on load and route updates to prefill form
   useEffect(() => {
-    const parseUrlParams = () => {
-      const hash = window.location.hash;
-      const questionIndex = hash.indexOf('?');
-      if (questionIndex !== -1) {
-        const queryString = hash.substring(questionIndex + 1);
-        const params = new URLSearchParams(queryString);
+    if (!search) return;
+    const params = new URLSearchParams(search);
 
-        const treatment = params.get('treatment');
-        const category = params.get('category');
-        const concern = params.get('concern');
-        const tests = params.get('tests');
+    const treatment = params.get('treatment');
+    const category = params.get('category');
+    const concern = params.get('concern');
+    const service = params.get('service');
+    const tests = params.get('tests');
 
-        setFormData((prev) => {
-          let updatedConcern = prev.concern;
-          let updatedMessage = prev.message;
-          let updatedTests = prev.selectedTests;
+    if (!treatment && !category && !concern && !service && !tests) {
+      return;
+    }
 
-          if (concern) {
-            updatedConcern = concern;
-          } else if (category === 'skin') {
-            updatedConcern = 'Skin';
-          } else if (category === 'hair') {
-            updatedConcern = 'Hair';
-          } else if (category === 'cosmetology') {
-            updatedConcern = 'Cosmetology';
-          }
-
-          if (treatment) {
-            updatedMessage = `Inquiring about: ${treatment}.`;
-          }
-
-          if (tests) {
-            updatedTests = tests;
-            updatedConcern = 'Lab test';
-            updatedMessage = `Requested lab tests: ${tests}.`;
-          }
-
-          return {
-            ...prev,
-            concern: updatedConcern,
-            message: updatedMessage,
-            selectedTests: updatedTests,
-          };
-        });
-      }
+    const resolveTestLabels = (rawTests: string): string => {
+      return rawTests
+        .split(',')
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((token) => {
+          const lower = token.toLowerCase();
+          const exact = LAB_TESTS_DATA.find(
+            (item) => item.id.toLowerCase() === lower || item.name.toLowerCase() === lower
+          );
+          if (exact) return exact.name;
+          const partialMatches = LAB_TESTS_DATA.filter((item) =>
+            item.id.toLowerCase().includes(lower)
+          );
+          if (partialMatches.length === 1) return partialMatches[0].name;
+          return token;
+        })
+        .join(', ');
     };
 
-    parseUrlParams();
-    window.addEventListener('hashchange', parseUrlParams);
-    return () => window.removeEventListener('hashchange', parseUrlParams);
-  }, []);
+    setFormData((prev) => {
+      let updatedConcern = prev.concern;
+      let updatedMessage = prev.message;
+      let updatedTests = prev.selectedTests;
+
+      if (concern) {
+        updatedConcern = concern;
+      } else if (service === 'lab-test' || service === 'lab') {
+        updatedConcern = 'Lab test';
+      } else if (service === 'diet' || service === 'diet-consultation') {
+        updatedConcern = 'Diet consultation';
+      } else if (service === 'skin' || category === 'skin') {
+        updatedConcern = 'Skin';
+      } else if (service === 'hair' || category === 'hair') {
+        updatedConcern = 'Hair';
+      } else if (category === 'cosmetology') {
+        updatedConcern = 'Cosmetology';
+      }
+
+      if (treatment) {
+        updatedMessage = `Inquiring about: ${treatment}.`;
+      }
+
+      if (tests) {
+        const formattedTests = resolveTestLabels(tests);
+        updatedTests = formattedTests;
+        updatedConcern = 'Lab test';
+        updatedMessage = `Requested lab tests: ${formattedTests}.`;
+      }
+
+      return {
+        ...prev,
+        concern: updatedConcern,
+        message: updatedMessage,
+        selectedTests: updatedTests,
+      };
+    });
+  }, [search]);
+
+  // Reset timeSlot if selected date changes or current time moves past the slot
+  useEffect(() => {
+    if (formData.timeSlot && !availableSlots.includes(formData.timeSlot)) {
+      setFormData((prev) => ({ ...prev, timeSlot: '' }));
+    }
+  }, [availableSlots, formData.timeSlot]);
 
   // Validate form fields
   const validate = (): boolean => {
@@ -129,25 +202,19 @@ export const BookPage: React.FC = () => {
       }
     }
 
-    // Date validation: must be filled, not in past, not Sunday
+    // Date validation: must be filled and not in past (Asia/Kolkata)
     if (!formData.date) {
       newErrors.date = 'Please pick a preferred date.';
-    } else {
-      const [y, m, d] = formData.date.split('-').map(Number);
-      const chosenDate = new Date(y, m - 1, d);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      if (chosenDate < today) {
-        newErrors.date = 'Please pick a date starting from today.';
-      } else if (chosenDate.getDay() === 0) {
-        newErrors.date = 'The clinic is closed on Sundays. Please pick Monday to Saturday.';
-      }
+    } else if (formData.date < todayStr) {
+      newErrors.date = 'Please pick a date starting from today.';
     }
 
-    // Time slot validation: must not be empty
-    if (!formData.timeSlot) {
-      newErrors.timeSlot = 'Please select an evening time slot.';
+    // Time slot validation: must not be empty and must be valid for selected date
+    if (!formData.timeSlot || !availableSlots.includes(formData.timeSlot)) {
+      newErrors.timeSlot =
+        formData.date && availableSlots.length === 0
+          ? 'No remaining slots for this date. Please pick another date.'
+          : 'Please select a time slot.';
     }
 
     setErrors(newErrors);
@@ -270,7 +337,7 @@ export const BookPage: React.FC = () => {
             Book an Appointment
           </h1>
           <p className="text-base text-[#585048] mt-4 leading-relaxed font-normal">
-            Request an in-person consultation or lab test collection. We review requests promptly and confirm your evening slot via WhatsApp and phone call.
+            Request an in-person consultation or lab test collection. We review requests promptly and confirm your appointment slot via WhatsApp and phone call.
           </p>
         </div>
 
@@ -296,7 +363,7 @@ export const BookPage: React.FC = () => {
                       Request Prepared
                     </h2>
                     <span className="text-xs text-[#84796F]">
-                      Evening slot: {formData.date} at {formData.timeSlot}
+                      Appointment slot: {formData.date} at {formData.timeSlot}
                     </span>
                   </div>
                 </div>
@@ -454,7 +521,7 @@ export const BookPage: React.FC = () => {
 
                 {/* Date & Time Slot */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Date Picker (empty by default, blocks Sundays and past dates) */}
+                  {/* Date Picker (empty by default, blocks past dates only) */}
                   <div>
                     <label htmlFor="date" className="block text-xs font-semibold text-[#1C1815] mb-1.5">
                       Preferred Date <span className="text-[#4F5D3A]">*</span>
@@ -465,8 +532,21 @@ export const BookPage: React.FC = () => {
                       min={todayStr}
                       value={formData.date}
                       onChange={(e) => {
-                        setFormData({ ...formData, date: e.target.value });
-                        if (errors.date) setErrors({ ...errors, date: undefined });
+                        const nextDate = e.target.value;
+                        const nextSlots = getAvailableSlotsForDate(
+                          nextDate,
+                          CLINIC_HOURS,
+                          SLOT_MINUTES,
+                          new Date(nowMs)
+                        );
+                        setFormData((prev) => ({
+                          ...prev,
+                          date: nextDate,
+                          timeSlot: nextSlots.includes(prev.timeSlot) ? prev.timeSlot : '',
+                        }));
+                        if (errors.date || errors.timeSlot) {
+                          setErrors((prev) => ({ ...prev, date: undefined, timeSlot: undefined }));
+                        }
                       }}
                       className={`w-full px-4 py-2.5 bg-white border text-sm text-[#1C1815] focus:outline-none transition-colors rounded-xl ${
                         errors.date ? 'border-red-600' : 'border-[#E2DBD0] focus:border-[#4F5D3A]'
@@ -476,7 +556,7 @@ export const BookPage: React.FC = () => {
                       <p className="text-[11px] text-red-600 mt-1">{errors.date}</p>
                     ) : (
                       <span className="text-[10px] text-[#84796F] block mt-1">
-                        Monday to Saturday (closed Sundays)
+                        {CLINIC_HOURS_SUMMARY_LINES.join(' · ')}
                       </span>
                     )}
                   </div>
@@ -489,18 +569,23 @@ export const BookPage: React.FC = () => {
                     <select
                       id="timeSlot"
                       value={formData.timeSlot}
+                      disabled={!formData.date || availableSlots.length === 0}
                       onChange={(e) => {
                         setFormData({ ...formData, timeSlot: e.target.value });
                         if (errors.timeSlot) setErrors({ ...errors, timeSlot: undefined });
                       }}
-                      className={`w-full px-4 py-2.5 bg-white border text-sm text-[#1C1815] focus:outline-none transition-colors rounded-xl ${
+                      className={`w-full px-4 py-2.5 bg-white border text-sm text-[#1C1815] focus:outline-none transition-colors rounded-xl disabled:bg-[#FAF8F5] disabled:text-[#84796F] ${
                         errors.timeSlot ? 'border-red-600' : 'border-[#E2DBD0] focus:border-[#4F5D3A]'
                       }`}
                     >
                       <option value="" disabled>
-                        Select an evening slot
+                        {!formData.date
+                          ? 'Select a date first'
+                          : availableSlots.length === 0
+                          ? 'No remaining slots today'
+                          : 'Select a time slot'}
                       </option>
-                      {CLINIC_CONFIG.appointmentSlots.map((slot) => (
+                      {availableSlots.map((slot) => (
                         <option key={slot} value={slot}>
                           {slot}
                         </option>
@@ -510,7 +595,9 @@ export const BookPage: React.FC = () => {
                       <p className="text-[11px] text-red-600 mt-1">{errors.timeSlot}</p>
                     ) : (
                       <span className="text-[10px] text-[#84796F] block mt-1">
-                        Evening clinic, from 5:30 pm
+                        {formData.date && availableSlots.length === 0
+                          ? 'No remaining slots today. Please pick another date.'
+                          : selectedDayHoursText}
                       </span>
                     )}
                   </div>
@@ -601,10 +688,15 @@ export const BookPage: React.FC = () => {
                 {/* Call button */}
                 <a
                   href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                  className="w-full py-3 px-4 text-xs font-medium text-[#1C1815] border border-[#E2DBD0] bg-white hover:bg-[#FAF8F5] transition-colors flex items-center justify-between rounded-xl shadow-xs"
+                  className="w-full py-3 px-4 text-xs font-medium text-[#1C1815] border border-[#E2DBD0] bg-white hover:bg-[#FAF8F5] transition-colors flex items-center justify-between gap-3 rounded-xl shadow-xs"
                 >
-                  <span className="font-semibold text-sm">Call {CLINIC_CONFIG.phoneDisplay}</span>
-                  <span className="text-xs text-[#4F5D3A]">Direct call →</span>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span className="font-semibold text-sm">Call {CLINIC_CONFIG.phoneDisplay}</span>
+                    <span className="font-sans text-xs font-normal text-[#1C1815]">
+                      {clinicStatus}
+                    </span>
+                  </div>
+                  <span className="text-xs text-[#4F5D3A] shrink-0">Direct call →</span>
                 </a>
 
                 {/* WhatsApp button */}
@@ -628,14 +720,14 @@ export const BookPage: React.FC = () => {
             {/* Clinic Timings */}
             <div className="pb-8 border-b border-[#E2DBD0]">
               <h3 className="font-serif text-xl text-[#1C1815] font-normal mb-3">
-                Evening Consultation Schedule
+                Clinic hours
               </h3>
 
               <div className="divide-y divide-[#E2DBD0] text-xs">
                 {CLINIC_CONFIG.timingsSchedule.map((t) => (
                   <div key={t.day} className="py-2 flex items-center justify-between">
                     <span className="text-[#1C1815] font-medium">{t.day}</span>
-                    <span className={t.isOpen ? 'text-[#585048]' : 'text-[#84796F] italic'}>
+                    <span className="text-[#585048]">
                       {t.hours}
                     </span>
                   </div>
@@ -704,6 +796,60 @@ export const BookPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* ========================================================
+            DOCTOR'S EDUCATIONAL BACKGROUND & MEDICAL TRAINING (Longer Version)
+            Clean, minimal editorial layout that preserves the site aesthetics
+           ======================================================== */}
+        <section id="credentials" className="mt-20 pt-12 border-t border-[#E2DBD0]">
+          <div className="max-w-2xl mb-10">
+            <div className="text-xs uppercase tracking-widest text-[#4F5D3A] font-semibold mb-2">
+              Credentials & Clinical Training
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1815] font-normal tracking-tight">
+              Educational Background of Dr. Mayura
+            </h2>
+            <p className="text-sm text-[#585048] mt-3 leading-relaxed font-normal">
+              Over two decades of clinical practice in Pune, combining foundational medical education with modern pharmacology, clinical nutrition, cosmetology, and trichology.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DOCTOR_EDUCATION.map((item) => (
+              <div
+                key={item.degree + item.year}
+                className="bg-white border border-[#E2DBD0] p-6 rounded-xl shadow-xs flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-xs text-[#4F5D3A] font-semibold bg-[#F0F3EC] px-2.5 py-0.5 border border-[#4F5D3A]/20 rounded-md">
+                      {item.year}
+                    </span>
+                    <span className="text-[11px] text-[#84796F]">
+                      {item.city}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-xl font-medium text-[#1C1815] mb-1 leading-snug">
+                    {item.degree}
+                  </h3>
+
+                  <div className="text-xs font-semibold text-[#4F5D3A] mb-2 leading-snug">
+                    {item.institution}
+                  </div>
+
+                  <div className="text-xs font-medium text-[#1C1815]/80 mb-3">
+                    {item.fullTitle}
+                  </div>
+
+                  <p className="text-xs text-[#585048] leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

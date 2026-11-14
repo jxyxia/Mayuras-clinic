@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   DIET_PLANS,
   DietPlanItem,
@@ -6,6 +6,7 @@ import {
 } from '../config/dietData';
 import { LAB_TESTS_DATA, LabTestItem, CLINIC_CONFIG } from '../config/clinicData';
 import { DietFigure } from '../components/DietFigure';
+import { AppLink } from '../utils/router';
 
 export const DietPage: React.FC = () => {
   const [selectedPlanId, setSelectedPlanId] = useState<string>(DIET_PLANS[0].id);
@@ -14,21 +15,6 @@ export const DietPage: React.FC = () => {
 
   const figureContainerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  // Update Page Title and Meta Description
-  useEffect(() => {
-    document.title = "Diet Plans | Mayura's Skin & Hair Clinic";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Simple diet guidance from the clinic for skin, hair, sugar, heart, iron levels and weight, planned after a consultation.'
-    );
-  }, []);
 
   const selectedPlan =
     DIET_PLANS.find((p) => p.id === selectedPlanId) || DIET_PLANS[0];
@@ -381,38 +367,38 @@ export const DietPage: React.FC = () => {
                             </span>
                             <div className="flex flex-wrap gap-2">
                               {validTests.map((t) => (
-                                <a
+                                <AppLink
                                   key={t.labItem.id}
-                                  href={`#/lab#${t.labItem.id}`}
+                                  to={`/pathology-lab#${t.labItem.id}`}
                                   className="px-3 py-1.5 bg-white border border-[#E2DBD0] text-xs text-[#1C1815] hover:border-[#4F5D3A] hover:text-[#4F5D3A] transition-colors rounded-lg inline-flex items-center gap-1.5"
                                   title={`View details of ${t.labItem.name} on Pathology Lab page`}
                                 >
                                   <span>{t.rawName}</span>
                                   <span className="text-[10px] text-[#84796F]">↗</span>
-                                </a>
+                                </AppLink>
                               ))}
                             </div>
                             <div className="pt-1">
-                              <a
-                                href={`#/book?concern=Lab%20test&tests=${encodeURIComponent(
+                              <AppLink
+                                to={`/book?service=lab-test&concern=Lab%20test&tests=${encodeURIComponent(
                                   validTests.map((t) => t.labItem.name).join(', ')
                                 )}`}
                                 className="inline-block px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[#1C1815] bg-white border border-[#E2DBD0] hover:bg-[#EFE9DE] transition-colors rounded-xl shadow-xs"
                               >
                                 Book these tests →
-                              </a>
+                              </AppLink>
                             </div>
                           </div>
                         )}
 
                         {/* 8. Plan CTA Button */}
                         <div className="pt-4 border-t border-[#E2DBD0]">
-                          <a
-                            href="#/book?concern=Diet%20consultation"
+                          <AppLink
+                            to="/book?concern=Diet%20consultation"
                             className="inline-block px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl shadow-xs"
                           >
                             Book a diet consultation →
-                          </a>
+                          </AppLink>
                         </div>
                       </div>
                     )}
@@ -436,12 +422,12 @@ export const DietPage: React.FC = () => {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a
-                href="#/book?concern=Diet%20consultation"
+              <AppLink
+                to="/book?concern=Diet%20consultation"
                 className="px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl shadow-xs"
               >
                 Book a diet consultation →
-              </a>
+              </AppLink>
               <a
                 href={`tel:${CLINIC_CONFIG.phoneTel}`}
                 className="text-xs uppercase tracking-wider font-semibold text-[#585048] hover:text-[#4F5D3A] transition-colors underline underline-offset-4 decoration-[#84796F]/40 hover:decoration-[#4F5D3A]"

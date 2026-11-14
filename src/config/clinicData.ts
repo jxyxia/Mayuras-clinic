@@ -4,12 +4,88 @@
  * can be modified directly in this single configuration file.
  */
 
+import {
+  ClinicHoursMap,
+  getClinicHoursSummaryLines,
+  getWeeklyScheduleRows,
+} from '../utils/clinicHours';
+
+export const SITE_URL = "https://www.example.com";
+
+export const CLINIC_HOURS: ClinicHoursMap = {
+  mon: ["17:00", "20:00"],
+  tue: ["17:00", "20:00"],
+  wed: ["17:00", "20:00"],
+  thu: ["17:00", "20:00"],
+  fri: ["17:00", "20:00"],
+  sat: ["17:00", "20:00"],
+  sun: ["12:00", "20:00"],
+};
+export const SLOT_MINUTES = 30;
+export const LAB_COLLECTION_NOTE: string = "";
+
+export const CLINIC_HOURS_SUMMARY_LINES = getClinicHoursSummaryLines(CLINIC_HOURS);
+export const CLINIC_WEEKLY_SCHEDULE = getWeeklyScheduleRows(CLINIC_HOURS);
+
 export const LAB_NAME = "Rudhira Pathology Lab";
 export const CLINIC_BOARD_NAME = "Skin, Hair & General Health Clinic";
 
 export const DOCTOR_TITLE: string = "Cosmetologist and Trichologist";
-export const DOCTOR_QUALIFICATIONS: string = "";
+export const DOCTOR_QUALIFICATIONS: string = "BHMS, CCH, CGO, CCMP, Cosmetology (ICLHM), Clinical Nutrition (VLCC)";
+export const DOCTOR_QUALIFICATIONS_SHORT: string = "BHMS (Nagpur, 2002) · CCH & CGO (2014) · CCMP (2025) · Cosmetology (2025) · Clinical Nutrition (2013)";
 export const DOCTOR_PORTRAIT_POSITION: string = "50% 55%";
+
+export interface DoctorEducationItem {
+  year: string;
+  degree: string;
+  fullTitle: string;
+  institution: string;
+  city: string;
+  description: string;
+}
+
+export const DOCTOR_EDUCATION: DoctorEducationItem[] = [
+  {
+    year: "2002",
+    degree: "BHMS",
+    fullTitle: "Bachelor of Homeopathic Medicine and Surgery",
+    institution: "Nagpur University",
+    city: "Nagpur (Feb 2002)",
+    description: "Foundational clinical medical degree completed in February 2002, establishing over two decades of in-person patient care and diagnostic practice."
+  },
+  {
+    year: "2013",
+    degree: "Clinical Nutrition Diploma",
+    fullTitle: "Diploma in Health and Nutrition & Clinical Nutrition",
+    institution: "VLCC Institute of Beauty & Nutrition",
+    city: "Pune (2013)",
+    description: "Specialized clinical nutrition training connecting dietary science directly with dermatological health, scalp nourishment, and metabolic balance."
+  },
+  {
+    year: "2014",
+    degree: "CCH & CGO",
+    fullTitle: "Certificate in Child Health & Certificate in Gynecology and Obstetrics",
+    institution: "Post-Graduate Medical Certification",
+    city: "Pune (2014)",
+    description: "Certifications in maternal wellness, gynecology, and hormonal health, guiding clinical care for hormonal breakouts, melasma, and hair shedding."
+  },
+  {
+    year: "2025",
+    degree: "CCMP",
+    fullTitle: "Certificate Course in Modern Pharmacology",
+    institution: "B.J. Government Medical College",
+    city: "Pune (2025)",
+    description: "Advanced pharmacology qualification from one of Pune's premier government medical colleges, reinforcing evidence-based therapeutic protocols."
+  },
+  {
+    year: "2025",
+    degree: "Cosmetology",
+    fullTitle: "Certification in Clinical Cosmetology & Aesthetic Procedures",
+    institution: "ICLHM (Institute of Cosmetology & Laser Health Management)",
+    city: "Pune (2025)",
+    description: "Comprehensive aesthetic training in clinical procedures including medical peels, laser therapies, microneedling, skin tightening, and trichology."
+  }
+];
 
 export const PRACTICE_START_YEAR = 2002;
 export const PATIENTS_SEEN = 10000;
@@ -150,27 +226,10 @@ export const CLINIC_CONFIG = {
   reviewCount: 16,
   ratingSource: "Google Reviews",
 
-  // Working Hours (Evening Clinic)
-  timingsNotice: "Evening clinic, from 5:30 pm",
-  timingsFormatted: "Monday to Saturday: 5:30 PM to 8:30 PM (Closed Sundays)",
-  timingsSchedule: [
-    { day: "Monday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Tuesday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Wednesday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Thursday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Friday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Saturday", hours: "5:30 PM to 8:30 PM", isOpen: true },
-    { day: "Sunday", hours: "Closed", isOpen: false }
-  ] as ClinicTiming[],
-
-  appointmentSlots: [
-    "5:30 PM",
-    "6:00 PM",
-    "6:30 PM",
-    "7:00 PM",
-    "7:30 PM",
-    "8:00 PM"
-  ],
+  // Working Hours (Derived from CLINIC_HOURS)
+  timingsNotice: CLINIC_HOURS_SUMMARY_LINES.join(" · "),
+  timingsFormatted: CLINIC_HOURS_SUMMARY_LINES.join(" · "),
+  timingsSchedule: CLINIC_WEEKLY_SCHEDULE as ClinicTiming[],
 
   // Web3Forms service key for serverless email dispatch
   web3FormsAccessKey: "YOUR_KEY_HERE"
@@ -801,7 +860,7 @@ export const HOW_A_VISIT_WORKS = [
   {
     step: "01",
     title: "Book",
-    description: "Choose an evening slot online or message our clinic on WhatsApp. We confirm your appointment time promptly."
+    description: "Choose an appointment slot online or message our clinic on WhatsApp. We confirm your appointment time promptly."
   },
   {
     step: "02",
