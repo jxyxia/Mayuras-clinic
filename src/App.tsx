@@ -1,17 +1,32 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { ThemePreviewSwitch } from './components/ThemePreviewSwitch';
 import { HomePage } from './pages/HomePage';
 import { TreatmentsPage } from './pages/TreatmentsPage';
 import { LabPage } from './pages/LabPage';
 import { BookPage } from './pages/BookPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { DietPage } from './pages/DietPage';
+import { PatientResultsPage } from './pages/PatientResultsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { CLINIC_HOURS, CLINIC_HOURS_SUMMARY_LINES, SITE_URL } from './config/clinicData';
+import {
+  CLINIC_HOURS,
+  CLINIC_HOURS_SUMMARY_LINES,
+  PHONE_TEL,
+  SHOW_THEME_PREVIEW,
+  SITE_URL,
+  ThemeName,
+} from './config/clinicData';
 import { getOpeningHoursSpecification } from './utils/clinicHours';
 import { RouterProvider, useRouter } from './utils/router';
+import {
+  applyThemeToDocument,
+  parseThemeName,
+  persistThemeChoice,
+  resolveInitialTheme,
+} from './utils/theme';
 
 interface RouteSeoMeta {
   title: string;
@@ -44,6 +59,16 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     title: "Gallery | Dr. Mayura's Skin, Hair & General Health Clinic",
     description:
       "Photos of Dr. Mayura's consultation room, procedure units, and in-house Rudhira Pathology Lab in Kondhwa Budruk, Pune.",
+  },
+  '/patient-results': {
+    title: "Patient Results | Dr. Mayura's Skin, Hair & General Health Clinic",
+    description:
+      "Genuine, unedited before-and-after patient skin treatment photographs from Dr. Mayura's Skin, Hair & General Health Clinic in Kondhwa, Pune.",
+  },
+  '/results': {
+    title: "Patient Results | Dr. Mayura's Skin, Hair & General Health Clinic",
+    description:
+      "Genuine, unedited before-and-after patient skin treatment photographs from Dr. Mayura's Skin, Hair & General Health Clinic in Kondhwa, Pune.",
   },
   '/book': {
     title: "Book Appointment | Dr. Mayura's Skin, Hair & General Health Clinic",
@@ -79,7 +104,31 @@ function upsertCanonicalLink(href: string) {
 }
 
 const AppShell: React.FC = () => {
-  const { pathname } = useRouter();
+  const { pathname, search } = useRouter();
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(() =>
+    typeof window === 'undefined' ? resolveInitialTheme('') : resolveInitialTheme(window.location.search)
+  );
+
+  // Sync URL ?theme=... override when preview switching is enabled
+  useEffect(() => {
+    if (!SHOW_THEME_PREVIEW) return;
+    const params = new URLSearchParams(search);
+    const paramTheme = parseThemeName(params.get('theme'));
+    if (paramTheme) {
+      persistThemeChoice(paramTheme);
+      setActiveTheme(paramTheme);
+    }
+  }, [search]);
+
+  // Apply data-theme, theme-color meta, and dynamic SVG favicon whenever theme updates
+  useEffect(() => {
+    applyThemeToDocument(activeTheme);
+  }, [activeTheme]);
+
+  const handleSelectTheme = (theme: ThemeName) => {
+    persistThemeChoice(theme);
+    setActiveTheme(theme);
+  };
 
   // Keep JSON-LD openingHoursSpecification and url synchronized with config
   useEffect(() => {
@@ -89,6 +138,7 @@ const AppShell: React.FC = () => {
         const parsed = JSON.parse(ldEl.textContent);
         parsed['@type'] = 'MedicalClinic';
         parsed.url = SITE_URL;
+        parsed.telephone = PHONE_TEL.replace(/^\+(\d{2})(\d+)$/, '+$1-$2');
         parsed.openingHoursSpecification = getOpeningHoursSpecification(CLINIC_HOURS);
         delete parsed.medicalSpecialty;
         ldEl.textContent = JSON.stringify(parsed, null, 2);
@@ -134,6 +184,9 @@ const AppShell: React.FC = () => {
         return <DietPage />;
       case '/gallery':
         return <GalleryPage />;
+      case '/patient-results':
+      case '/results':
+        return <PatientResultsPage />;
       case '/book':
         return <BookPage />;
       default:
@@ -142,17 +195,22 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1C1815] font-sans antialiased selection:bg-[#4F5D3A]/20 selection:text-[#1C1815]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
       {/* Shared Header */}
       <Header currentPath={pathname} />
 
-      {/* Main Dynamic View */}
+      {/* Main Dynamic View with subtle 350ms fade + 12px rise enter transition */}
       <main className="flex-1">
-        {renderCurrentPage()}
+        <div key={pathname} className="page-transition-enter">
+          {renderCurrentPage()}
+        </div>
       </main>
 
       {/* Shared Footer */}
       <Footer />
+
+      {/* Floating Theme Preview Switcher (only shown when SHOW_THEME_PREVIEW && ?preview=1) */}
+      <ThemePreviewSwitch activeTheme={activeTheme} onSelectTheme={handleSelectTheme} />
 
       {/* Floating WhatsApp Action Button */}
       <FloatingWhatsApp />

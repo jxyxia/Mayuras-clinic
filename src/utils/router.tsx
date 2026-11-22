@@ -21,6 +21,8 @@ const LEGACY_PATH_MAP: Record<string, string> = {
   '/diet': '/diet-plans',
   '/diet-plans': '/diet-plans',
   '/gallery': '/gallery',
+  '/results': '/patient-results',
+  '/patient-results': '/patient-results',
   '/book': '/book',
 };
 

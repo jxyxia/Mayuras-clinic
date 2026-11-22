@@ -12,6 +12,83 @@ import {
 
 export const SITE_URL = "https://www.example.com";
 
+export type ThemeName = 'mulberry' | 'bottleGreen' | 'tealBlush';
+
+export const DEFAULT_THEME: ThemeName = 'mulberry';
+export const SHOW_THEME_PREVIEW = true;
+
+export interface ThemeTokens {
+  label: string;
+  bg: string;
+  bgAlt: string;
+  bgDeep: string;
+  ink: string;
+  inkSoft: string;
+  accent: string;
+  accentHover: string;
+  accentInk: string;
+  secondary: string;
+  detail: string;
+  onDeep: string;
+  onDeepSoft: string;
+  field: string;
+}
+
+export const THEMES: Record<ThemeName, ThemeTokens> = {
+  mulberry: {
+    label: 'Mulberry',
+    bg: '#F5EFE8',
+    bgAlt: '#EFE1D8',
+    bgDeep: '#401A34',
+    ink: '#292329',
+    inkSoft: '#796D73',
+    accent: '#401A34',
+    accentHover: '#311227',
+    accentInk: '#FFFCF9',
+    secondary: '#89917B',
+    detail: '#89917B',
+    onDeep: '#F5EFE8',
+    onDeepSoft: '#DCD0D4',
+    field: '#FFFCF9',
+  },
+  bottleGreen: {
+    label: 'Bottle Green',
+    bg: '#F5EFE4',
+    bgAlt: '#EBE2D1',
+    bgDeep: '#1F3328',
+    ink: '#1F1B16',
+    inkSoft: '#4F4639',
+    accent: '#2F4A3A',
+    accentHover: '#2B4435',
+    accentInk: '#F5EFE4',
+    secondary: '#A4533B',
+    detail: '#B49152',
+    onDeep: '#F5EFE4',
+    onDeepSoft: '#D3CDBE',
+    field: '#FFFDFA',
+  },
+  tealBlush: {
+    label: 'Teal Blush',
+    bg: '#F7F1EC',
+    bgAlt: '#F0DFD8',
+    bgDeep: '#12302F',
+    ink: '#1C2326',
+    inkSoft: '#4A5558',
+    accent: '#1F4D4F',
+    accentHover: '#1C4748',
+    accentInk: '#F7F1EC',
+    secondary: '#A8643F',
+    detail: '#B58A4C',
+    onDeep: '#F7F1EC',
+    onDeepSoft: '#CFD8D4',
+    field: '#FFFDFA',
+  },
+};
+
+export const PHONE_DISPLAY = "+91 84460 50804";
+export const PHONE_TEL = "+918446050804";
+export const WHATSAPP_NUMBER = "918446050804";
+
 export const CLINIC_HOURS: ClinicHoursMap = {
   mon: ["17:00", "20:00"],
   tue: ["17:00", "20:00"],
@@ -138,8 +215,8 @@ export const EXPERIENCE_CONFIG: ExperienceConfig = {
     author: "Yogesh D."
   },
   contactPhone: {
-    display: "Call 090967 55387",
-    tel: "09096755387"
+    display: `Call ${PHONE_DISPLAY}`,
+    tel: PHONE_TEL,
   }
 };
 
@@ -202,10 +279,10 @@ export const CLINIC_CONFIG = {
   ],
 
   // Contact & Location
-  phoneDisplay: "+91 9370130435",
-  phoneRaw: "+919370130435",
-  phoneTel: "09370130435",
-  whatsappNumber: "919370130435",
+  phoneDisplay: PHONE_DISPLAY,
+  phoneRaw: PHONE_TEL,
+  phoneTel: PHONE_TEL,
+  whatsappNumber: WHATSAPP_NUMBER,
   email: "[CLIENT_EMAIL: appointments@mayuraclinic.com]", // Editable clinic email
   address: {
     shop: "Shop no 3, Nirman Square",

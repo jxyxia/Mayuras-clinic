@@ -185,11 +185,11 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     if (total === 4) {
       switch (idx) {
         case 0:
-          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pr-8 pl-0 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:pr-8 min-[1100px]:pl-0 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pr-8 pl-0 border-r border-[var(--line-deep)] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r min-[768px]:border-b min-[768px]:border-[var(--line-deep)] min-[1100px]:pr-8 min-[1100px]:pl-0 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[var(--line-deep)]';
         case 1:
-          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-8 min-[768px]:pr-8 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r-0 min-[768px]:border-b min-[768px]:border-[#E2DBD0] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[var(--line-deep)] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-8 min-[768px]:pr-8 min-[768px]:pt-0 min-[768px]:pb-8 min-[768px]:border-r-0 min-[768px]:border-b min-[768px]:border-[var(--line-deep)] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[var(--line-deep)]';
         case 2:
-          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[#E2DBD0] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-r min-[768px]:border-b-0 min-[768px]:border-[#E2DBD0] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[#E2DBD0]';
+          return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r border-[var(--line-deep)] min-[768px]:w-auto min-[768px]:shrink min-[768px]:pr-8 min-[768px]:pl-0 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-r min-[768px]:border-b-0 min-[768px]:border-[var(--line-deep)] min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-b-0 min-[1100px]:border-r min-[1100px]:border-[var(--line-deep)]';
         case 3:
         default:
           return 'shrink-0 w-[75vw] sm:w-[280px] snap-start pl-6 pr-8 border-r-0 min-[768px]:w-auto min-[768px]:shrink min-[768px]:pl-8 min-[768px]:pr-8 min-[768px]:pt-8 min-[768px]:pb-0 min-[768px]:border-none min-[1100px]:pl-8 min-[1100px]:pr-8 min-[1100px]:py-0 min-[1100px]:border-none';
@@ -197,16 +197,18 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     }
     // Fallback if 3 items
     return idx === 0
-      ? 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pr-8 pl-0 border-r border-[#E2DBD0]'
+      ? 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pr-8 pl-0 border-r border-[var(--line-deep)]'
       : idx === total - 1
       ? 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 pl-8 pr-8 border-r-0'
-      : 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 px-8 border-r border-[#E2DBD0]';
+      : 'shrink-0 w-[75vw] sm:w-[280px] min-[1100px]:w-auto min-[1100px]:flex-1 snap-start py-2 px-8 border-r border-[var(--line-deep)]';
   };
 
   return (
     <section
       ref={sectionRef}
-      className={`border-y border-[#E2DBD0] bg-[#FAF8F5] ${
+      data-reveal="fade"
+      data-revealed={hasAnimated ? 'true' : 'false'}
+      className={`band-deep border-y border-[var(--line-deep)] bg-[var(--bg-deep)] text-[var(--on-deep)] ${
         isCompact ? 'py-8 sm:py-10' : 'py-16 sm:py-24'
       } ${className}`}
       aria-label="Practice experience and clinical standards"
@@ -230,7 +232,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
               <div className="flex flex-col">
                 {/* Large serif number using fluid clamp(2.25rem, 4vw, 3.5rem) and whitespace-nowrap */}
                 <div
-                  className="font-serif text-[#1C1815] font-normal tracking-tight tabular-nums leading-none whitespace-nowrap"
+                  className="font-serif text-[var(--on-deep)] font-normal tracking-tight tabular-nums leading-none whitespace-nowrap"
                   style={{
                     fontSize: 'clamp(2.25rem, 4vw, 3.5rem)',
                     whiteSpace: 'nowrap',
@@ -243,7 +245,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     <span className="whitespace-nowrap">{animatedNumber}</span>
                     {stat.suffix && (
                       <span
-                        className={`inline-block align-top font-serif font-normal text-[#4F5D3A] transition-opacity duration-300 ${
+                        className={`inline-block align-top font-serif font-normal text-[var(--detail)] transition-opacity duration-300 ${
                           progress === 1 ? 'opacity-100' : 'opacity-0'
                         }`}
                         style={{
@@ -260,12 +262,30 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 </div>
 
                 {/* Plain-language label */}
-                <div className="text-xs uppercase tracking-wider text-[#4F5D3A] font-semibold mt-3">
+                <div
+                  className="text-xs uppercase tracking-wider text-[var(--on-deep-soft)] font-semibold mt-3"
+                  data-reveal="up"
+                  data-revealed={hasAnimated ? 'true' : 'false'}
+                  style={
+                    {
+                      '--reveal-delay': `${160 + idx * 70}ms`,
+                    } as React.CSSProperties
+                  }
+                >
                   {stat.label}
                 </div>
 
                 {/* Context line in body font */}
-                <div className="text-xs text-[#585048] mt-1.5 leading-relaxed font-normal">
+                <div
+                  className="text-xs text-[var(--on-deep-soft)] mt-1.5 leading-relaxed font-normal"
+                  data-reveal="up"
+                  data-revealed={hasAnimated ? 'true' : 'false'}
+                  style={
+                    {
+                      '--reveal-delay': `${230 + idx * 70}ms`,
+                    } as React.CSSProperties
+                  }
+                >
                   {stat.context}
                 </div>
               </div>
@@ -280,12 +300,13 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 {stat.linkHref ? (
                   <AppLink
                     to={stat.linkHref}
-                    className="group block transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#4F5D3A]"
+                    className="motion-btn group block transition-opacity hover:opacity-85"
                     title={`View ${stat.label}`}
                   >
                     {statContent}
-                    <span className="inline-block text-[11px] uppercase tracking-wider text-[#4F5D3A] mt-2 font-semibold group-hover:underline">
-                      Explore treatments →
+                    <span className="motion-link inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[var(--on-deep)] mt-2 font-semibold underline decoration-[var(--on-deep)] decoration-1 underline-offset-4">
+                      <span>Explore treatments</span>
+                      <span className="btn-arrow">→</span>
                     </span>
                   </AppLink>
                 ) : (
@@ -302,7 +323,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             {/* ========================================================
                 RULER: 1 TICK PER YEAR FROM 2002 TO CURRENT YEAR INCLUSIVE
                 Draws left to right. Every 5th tick taller.
-                Labels in body font, 13px, 70% opacity for WCAG AA contrast.
                ======================================================== */}
             <div className="pt-2">
               <div
@@ -313,7 +333,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 aria-hidden="true"
               >
                 {/* Baseline ruler line */}
-                <div className="w-full h-px bg-[#4F5D3A]/60" />
+                <div className="w-full h-px bg-[var(--line-deep)]" />
 
                 {/* Dynamic ticks positioned across the full width, one per year inclusive */}
                 <div className="relative w-full h-4 flex justify-between">
@@ -322,36 +342,31 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     return (
                       <div
                         key={i}
-                        className={`w-px bg-[#4F5D3A] ${
-                          isFifth ? 'h-3.5 bg-[#4F5D3A]' : 'h-2 bg-[#4F5D3A]/60'
+                        className={`w-px bg-[var(--detail)] origin-top transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isFifth ? 'h-3.5' : 'h-2'
                         }`}
+                        style={{
+                          opacity: hasAnimated ? (isFifth ? 1 : 0.65) : 0,
+                          transform: hasAnimated ? 'scaleY(1)' : 'scaleY(0)',
+                          transitionDelay: hasAnimated ? `${i * 12}ms` : '0ms',
+                        }}
                       />
                     );
                   })}
                 </div>
               </div>
 
-              {/* Ruler labels in body font, 13px, identical 70% body text color without blue tint */}
+              {/* Ruler labels in body font, 13px */}
               <div className="flex justify-between items-center text-[13px] mt-2 font-normal select-none pointer-events-none">
                 <span
                   data-ruler-year="start"
-                  className="text-[#1C1815]/70"
-                  style={{
-                    color: 'rgba(28, 24, 21, 0.7)',
-                    WebkitTextFillColor: 'rgba(28, 24, 21, 0.7)',
-                    textDecoration: 'none',
-                  }}
+                  className="text-[var(--on-deep-soft)]"
                 >
                   {EXPERIENCE_CONFIG.practiceStartYear}
                 </span>
                 <span
                   data-ruler-year="end"
-                  className="text-[#1C1815]/70"
-                  style={{
-                    color: 'rgba(28, 24, 21, 0.7)',
-                    WebkitTextFillColor: 'rgba(28, 24, 21, 0.7)',
-                    textDecoration: 'none',
-                  }}
+                  className="text-[var(--on-deep-soft)]"
                 >
                   Today
                 </span>
@@ -362,11 +377,18 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 ROW OF 3 STATEMENTS WITH 01, 02, 03 AND HAIRLINE DIVIDERS
                 No boxes, flat editorial style.
                ======================================================== */}
-            <div className="pt-4 border-t border-[#E2DBD0]">
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2DBD0]">
+            <div className="pt-4 border-t border-[var(--line-deep)]">
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--line-deep)]">
                 {EXPERIENCE_CONFIG.statements.map((stmt, idx) => (
                   <div
                     key={stmt.number}
+                    data-reveal="up"
+                    data-revealed={hasAnimated ? 'true' : 'false'}
+                    style={
+                      {
+                        '--reveal-delay': `${220 + idx * 90}ms`,
+                      } as React.CSSProperties
+                    }
                     className={`py-4 md:py-0 ${
                       idx === 0
                         ? 'md:pr-8 md:pl-0'
@@ -375,10 +397,13 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                         : 'md:px-8'
                     } flex items-start gap-4`}
                   >
-                    <span className="font-mono text-xs text-[#4F5D3A] font-semibold pt-0.5 shrink-0">
-                      {stmt.number}
-                    </span>
-                    <p className="text-sm text-[#1C1815] leading-relaxed font-normal">
+                    <div className="shrink-0 pt-0.5">
+                      <span className="font-mono text-xs text-[var(--detail)] font-semibold block">
+                        {stmt.number}
+                      </span>
+                      <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
+                    </div>
+                    <p className="text-sm text-[var(--on-deep)] leading-relaxed font-normal">
                       {stmt.text}
                     </p>
                   </div>
@@ -387,19 +412,24 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             </div>
 
             {/* ========================================================
-                PULL QUOTE IN SERIF ACCENT WITH REVIEWER NAME & LINK
+                PULL QUOTE IN SERIF WITH REVIEWER NAME & LINK
                ======================================================== */}
-            <div className="pt-6 border-t border-[#E2DBD0] flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
+            <div
+              data-reveal="up"
+              data-revealed={hasAnimated ? 'true' : 'false'}
+              style={{ '--reveal-delay': '340ms' } as React.CSSProperties}
+              className="pt-6 border-t border-[var(--line-deep)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-4"
+            >
               <div className="max-w-2xl">
-                <blockquote className="font-serif text-xl sm:text-2xl text-[#4F5D3A] italic leading-snug">
+                <blockquote className="font-serif text-xl sm:text-2xl text-[var(--on-deep)] italic leading-snug">
                   "{EXPERIENCE_CONFIG.pullQuote.quote}"
                 </blockquote>
-                <div className="mt-2 flex items-center gap-2 text-xs text-[#585048]">
-                  <span className="font-medium text-[#1C1815]">
+                <div className="mt-2 flex items-center gap-2 text-xs text-[var(--on-deep-soft)]">
+                  <span className="font-medium text-[var(--on-deep)]">
                     {EXPERIENCE_CONFIG.pullQuote.author}
                   </span>
-                  <span className="text-[#84796F]">·</span>
-                  <span className="text-[#84796F]">Verified patient review</span>
+                  <span className="text-[var(--on-deep-soft)]">·</span>
+                  <span className="text-[var(--on-deep-soft)]">Verified patient review</span>
                 </div>
               </div>
 
@@ -407,9 +437,10 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleScrollToReviews}
-                  className="text-xs uppercase tracking-wider font-semibold text-[#585048] hover:text-[#4F5D3A] underline underline-offset-4 decoration-[#84796F]/40 hover:decoration-[#4F5D3A] transition-colors cursor-pointer"
+                  className="motion-link motion-btn text-xs uppercase tracking-wider font-semibold text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] underline underline-offset-4 decoration-[var(--on-deep)] decoration-1 transition-colors cursor-pointer inline-flex items-center gap-1"
                 >
-                  Read patient reviews →
+                  <span>Read patient reviews</span>
+                  <span className="btn-arrow">→</span>
                 </button>
               </div>
             </div>
@@ -417,16 +448,17 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             {/* ========================================================
                 QUIET CLOSING ROW: PRIMARY CTA BUTTON & CALL LINK
                ======================================================== */}
-            <div className="pt-6 border-t border-[#E2DBD0] flex flex-wrap items-center gap-6">
+            <div className="pt-6 border-t border-[var(--line-deep)] flex flex-wrap items-center gap-6">
               <AppLink
                 to="/book"
-                className="px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl shadow-xs"
+                className="motion-btn inline-flex items-center gap-1.5 px-6 py-3 text-xs uppercase tracking-wider font-semibold bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--bg-alt)] border border-[var(--bg)] transition-colors rounded-xl"
               >
-                Book a consultation →
+                <span>Book a consultation</span>
+                <span className="btn-arrow">→</span>
               </AppLink>
               <a
                 href={`tel:${EXPERIENCE_CONFIG.contactPhone.tel}`}
-                className="text-xs uppercase tracking-wider font-semibold text-[#585048] hover:text-[#4F5D3A] transition-colors underline underline-offset-4 decoration-[#84796F]/40 hover:decoration-[#4F5D3A]"
+                className="motion-link text-xs uppercase tracking-wider font-semibold text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] transition-colors underline underline-offset-4 decoration-[var(--on-deep)] decoration-1"
               >
                 {EXPERIENCE_CONFIG.contactPhone.display}
               </a>

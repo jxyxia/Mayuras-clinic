@@ -8,13 +8,16 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuRendered, setMenuRendered] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 8);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -23,9 +26,29 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     setMobileMenuOpen(false);
   }, [currentPath]);
 
+  // Manage mobile menu mount/unmount for smooth 200ms reverse close
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      setMenuRendered(true);
+      const rafId = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setMenuVisible(true);
+        });
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    } else if (menuRendered) {
+      setMenuVisible(false);
+      const timerId = window.setTimeout(() => {
+        setMenuRendered(false);
+      }, 200);
+      return () => window.clearTimeout(timerId);
+    }
+  }, [mobileMenuOpen, menuRendered]);
+
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'Treatments', href: '/treatments' },
+    { label: 'Patient Results', href: '/patient-results' },
     { label: 'Pathology Lab', href: '/pathology-lab' },
     { label: 'Diet Plans', href: '/diet-plans' },
     { label: 'Book Appointment', href: '/book' },
@@ -35,37 +58,40 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     if (href === '/') {
       return currentPath === '/';
     }
+    if (href === '/patient-results' && currentPath === '/results') {
+      return true;
+    }
     return currentPath === href;
   };
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#F7F4EE]/95 backdrop-blur-md transition-all duration-200 border-b ${
-        scrolled ? 'border-[#E2DBD0] shadow-[0_2px_12px_rgba(28,24,21,0.03)]' : 'border-[#E2DBD0]'
+      className={`header-load-fade sticky top-0 z-40 bg-[var(--bg)] border-b transition-[border-color] duration-[250ms] ease-[var(--ease-out)] ${
+        scrolled ? 'border-[var(--line)]' : 'border-transparent'
       }`}
     >
       {/* Top Utility Information Bar */}
-      <div className="border-b border-[#E2DBD0] bg-[#FAF8F5]/90 text-xs text-[#585048]">
+      <div className="border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs text-[var(--ink-soft)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-[12px]">
           {/* Left: Timing Notice & Clinic Locality */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 text-center sm:text-left">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4F5D3A] shrink-0 hidden sm:inline-block" aria-hidden="true" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--detail)] shrink-0 hidden sm:inline-block" aria-hidden="true" />
             <span>{CLINIC_CONFIG.timingsNotice}</span>
-            <span className="text-[#84796F] text-[10px]">·</span>
-            <span className="text-[#84796F]">Kondhwa Budruk, Pune</span>
+            <span className="text-[var(--ink-soft)] text-[10px]">·</span>
+            <span className="text-[var(--ink-soft)]">Kondhwa Budruk, Pune</span>
           </div>
 
           {/* Right: Google Rating & Direct Call Link */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[#585048]">
+          <div className="flex items-center gap-3 sm:gap-4 text-[var(--ink-soft)]">
             <div className="flex items-center gap-1.5">
-              <span className="text-[#84796F]">Google Rating:</span>
-              <span className="font-semibold text-[#1C1815]">4.9 / 5</span>
-              <span className="text-[#84796F] text-[11px]">(16 reviews)</span>
+              <span className="text-[var(--ink-soft)]">Google Rating:</span>
+              <span className="font-semibold text-[var(--ink)]">4.9 / 5</span>
+              <span className="text-[var(--ink-soft)] text-[11px]">(16 reviews)</span>
             </div>
-            <span className="text-[#E2DBD0] hidden sm:inline" aria-hidden="true">|</span>
+            <span className="text-[var(--line)] hidden sm:inline" aria-hidden="true">|</span>
             <a
               href={`tel:${CLINIC_CONFIG.phoneTel}`}
-              className="font-medium text-[#4F5D3A] hover:text-[#3E492D] transition-colors hover:underline inline-flex items-center gap-1"
+              className="motion-link font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors underline decoration-[var(--accent)] decoration-1 underline-offset-4 inline-flex items-center gap-1"
             >
               <span>Call: {CLINIC_CONFIG.phoneDisplay}</span>
             </a>
@@ -73,24 +99,28 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         </div>
       </div>
 
-      <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-20 flex items-center justify-between">
+      <div
+        className={`max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between transition-[padding] duration-[250ms] ease-[var(--ease-out)] ${
+          scrolled ? 'py-2.5' : 'py-4'
+        }`}
+      >
         {/* Logo Wordmark */}
         <AppLink to="/" className="group flex flex-col justify-center">
           <div className="flex items-baseline gap-2">
-            <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#1C1815] group-hover:text-[#4F5D3A] transition-colors">
+            <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
               Mayura's
             </span>
-            <span className="text-xs uppercase tracking-widest text-[#585048] font-medium">
+            <span className="text-xs uppercase tracking-widest text-[var(--ink-soft)] font-medium">
               Skin & Hair Clinic
             </span>
           </div>
-          <span className="text-[11px] text-[#84796F] font-normal tracking-wide">
+          <span className="text-[11px] text-[var(--ink-soft)] font-normal tracking-wide">
             {CLINIC_CONFIG.nameRegional}
           </span>
         </AppLink>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -99,13 +129,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                 to={link.href}
                 className={`text-[13px] xl:text-sm tracking-wide transition-colors relative py-1 whitespace-nowrap ${
                   active
-                    ? 'text-[#1C1815] font-semibold'
-                    : 'text-[#585048] hover:text-[#1C1815] font-normal'
+                    ? 'text-[var(--ink)] font-semibold'
+                    : 'motion-link text-[var(--ink-soft)] hover:text-[var(--ink)] font-normal'
                 }`}
               >
                 {link.label}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#4F5D3A]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[var(--accent)]" />
                 )}
               </AppLink>
             );
@@ -116,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         <div className="hidden xl:flex items-center gap-3">
           <AppLink
             to="/book"
-            className="px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors border border-[#3E492D] rounded-xl"
+            className="motion-btn px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] rounded-xl"
           >
             Book appointment
           </AppLink>
@@ -126,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-[#1C1815] border border-[#E2DBD0] hover:bg-[#EFE9DE] transition-colors rounded-xl"
+          className="motion-btn lg:hidden p-2 text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--bg-alt)] rounded-xl cursor-pointer"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
@@ -155,39 +185,57 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[#E2DBD0] bg-[#FAF8F5] px-6 py-6 transition-all">
+      {/* Mobile Navigation Drawer: slides down 12px + fade, 50ms link stagger, 200ms reverse close */}
+      {menuRendered && (
+        <div
+          className={`lg:hidden border-b border-[var(--line)] bg-[var(--bg)] px-6 py-6 transition-[opacity,transform] ease-[var(--ease-out)] motion-reduce:transition-none ${
+            menuVisible
+              ? 'opacity-100 translate-y-0 duration-[260ms]'
+              : 'opacity-0 -translate-y-3 duration-[200ms] pointer-events-none'
+          }`}
+        >
           <nav className="flex flex-col gap-4">
-            {navLinks.map((link) => {
+            {navLinks.map((link, idx) => {
               const active = isActive(link.href);
               return (
                 <AppLink
                   key={link.href}
                   to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-base py-1.5 border-b border-[#E2DBD0]/60 flex items-center justify-between ${
+                  style={{
+                    transitionDelay: menuVisible ? `${idx * 50}ms` : '0ms',
+                  }}
+                  className={`text-base py-1.5 border-b border-[var(--line)] flex items-center justify-between transition-[opacity,transform,color] duration-[220ms] ease-[var(--ease-out)] motion-reduce:transition-none ${
+                    menuVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'
+                  } ${
                     active
-                      ? 'text-[#4F5D3A] font-medium'
-                      : 'text-[#1C1815] hover:text-[#4F5D3A]'
+                      ? 'text-[var(--accent)] font-medium'
+                      : 'text-[var(--ink)] hover:text-[var(--accent)]'
                   }`}
                 >
                   <span>{link.label}</span>
-                  <span className="text-xs text-[#84796F] font-serif">→</span>
+                  <span className="text-xs text-[var(--ink-soft)] font-serif">→</span>
                 </AppLink>
               );
             })}
-            <div className="pt-2 flex flex-col gap-2">
+            <div
+              style={{
+                transitionDelay: menuVisible ? `${navLinks.length * 50}ms` : '0ms',
+              }}
+              className={`pt-2 flex flex-col gap-2 transition-[opacity,transform] duration-[220ms] ease-[var(--ease-out)] motion-reduce:transition-none ${
+                menuVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'
+              }`}
+            >
               <AppLink
                 to="/book"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center px-4 py-3 text-xs font-semibold tracking-wider uppercase text-white bg-[#4F5D3A] hover:bg-[#3E492D] transition-colors rounded-xl"
+                className="motion-btn w-full text-center px-4 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl"
               >
                 Book appointment
               </AppLink>
               <a
                 href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                className="w-full text-center px-4 py-2.5 text-xs font-medium tracking-wider text-[#1C1815] border border-[#E2DBD0] hover:bg-[#EFE9DE] transition-colors rounded-xl"
+                className="motion-btn w-full text-center px-4 py-2.5 text-xs font-medium tracking-wider text-[var(--ink)] bg-[var(--field)] border border-[var(--line)] hover:bg-[var(--bg-alt)] rounded-xl"
               >
                 Call {CLINIC_CONFIG.phoneDisplay}
               </a>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BodyZoneId, ZONE_LABELS } from '../config/dietData';
+import { useReveal } from '../utils/motion';
 
 interface DietFigureProps {
   activeZonesPlanA: BodyZoneId[];
@@ -19,6 +20,9 @@ export const DietFigure: React.FC<DietFigureProps> = ({
   className = '',
 }) => {
   const [drawn, setDrawn] = useState(false);
+  const { ref: figureRevealRef, revealed: outlineRevealed } = useReveal<HTMLDivElement>({
+    threshold: 0.15,
+  });
 
   useEffect(() => {
     // Check prefers-reduced-motion
@@ -41,12 +45,12 @@ export const DietFigure: React.FC<DietFigureProps> = ({
   }, [activeZonesPlanA, activeZonesPlanB, isCompareMode]);
 
   // Color tokens
-  const ACCENT_COLOR = '#4F5D3A';
-  const ACCENT_FILL = 'rgba(79, 93, 58, 0.15)';
-  const SAGE_COLOR = '#70805B';
-  const SAGE_FILL = 'rgba(112, 128, 91, 0.15)';
-  const SHARED_FILL = 'rgba(79, 93, 58, 0.22)';
-  const INACTIVE_STROKE = '#D1C7BA';
+  const ACCENT_COLOR = 'var(--accent)';
+  const ACCENT_FILL = 'var(--accent-tint)';
+  const SAGE_COLOR = 'var(--secondary)';
+  const SAGE_FILL = 'var(--secondary-tint)';
+  const SHARED_FILL = 'var(--shared-tint)';
+  const INACTIVE_STROKE = 'var(--line)';
 
   // Zone status evaluation
   const getZoneStatus = (zoneId: BodyZoneId) => {
@@ -79,7 +83,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({
   );
 
   return (
-    <div className={`flex flex-col items-center ${className}`}>
+    <div ref={figureRevealRef} className={`flex flex-col items-center ${className}`}>
       {/* SVG Canvas - Shape size & proportion NEVER change */}
       <div className="w-full flex justify-center py-2">
         <svg
@@ -97,6 +101,14 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                 .wire-path {
                   transition: stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease-out;
                 }
+                .figure-outline-draw {
+                  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1), fill 400ms ease-out, stroke 400ms ease-out, stroke-width 400ms ease-out;
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .figure-outline-draw, .wire-path, .zone-trans {
+                    transition: none !important;
+                  }
+                }
               `}
             </style>
           </defs>
@@ -110,8 +122,8 @@ export const DietFigure: React.FC<DietFigureProps> = ({
               cx="38"
               cy="225"
               r="22"
-              fill="#FAF8F5"
-              stroke="#84796F"
+              fill="var(--field)"
+              stroke="var(--ink-soft)"
               strokeWidth="1.25"
             />
             {/* Inner rim */}
@@ -120,11 +132,11 @@ export const DietFigure: React.FC<DietFigureProps> = ({
               cy="225"
               r="15"
               fill="none"
-              stroke="#D1C7BA"
+              stroke="var(--line)"
               strokeWidth="0.75"
             />
             {/* Center dot */}
-            <circle cx="38" cy="225" r="2.5" fill="#4F5D3A" />
+            <circle cx="38" cy="225" r="2.5" fill="var(--accent)" />
 
             {/* Fork beside plate */}
             <g transform="translate(64, 210)">
@@ -134,7 +146,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                 y1="30"
                 x2="0"
                 y2="12"
-                stroke="#84796F"
+                stroke="var(--ink-soft)"
                 strokeWidth="1"
                 strokeLinecap="round"
               />
@@ -142,13 +154,13 @@ export const DietFigure: React.FC<DietFigureProps> = ({
               <path
                 d="M -3,12 C -3,7 3,7 3,12"
                 fill="none"
-                stroke="#84796F"
+                stroke="var(--ink-soft)"
                 strokeWidth="1"
               />
               {/* 3 Prongs */}
-              <line x1="-3" y1="7" x2="-3" y2="0" stroke="#84796F" strokeWidth="1" />
-              <line x1="0" y1="7" x2="0" y2="0" stroke="#84796F" strokeWidth="1" />
-              <line x1="3" y1="7" x2="3" y2="0" stroke="#84796F" strokeWidth="1" />
+              <line x1="-3" y1="7" x2="-3" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
+              <line x1="0" y1="7" x2="0" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
+              <line x1="3" y1="7" x2="3" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
             </g>
           </g>
 
@@ -329,7 +341,9 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                   fill={skinFill}
                   stroke={skinStroke}
                   strokeWidth={skinStrokeWidth}
-                  className="zone-trans"
+                  strokeDasharray={1950}
+                  strokeDashoffset={outlineRevealed ? 0 : 1950}
+                  className="figure-outline-draw"
                 />
               </g>
             );
@@ -727,14 +741,14 @@ export const DietFigure: React.FC<DietFigureProps> = ({
       </div>
 
       {/* Caption under the figure */}
-      <p className="text-[12px] text-[#84796F] text-center max-w-xs mt-3 leading-relaxed">
+      <p className="text-[12px] text-[var(--ink-soft)] text-center max-w-xs mt-3 leading-relaxed">
         Highlighted areas show where a plan can support your health. It does not show results.
       </p>
 
       {/* Legend in compare mode */}
       {isCompareMode && (
-        <div className="mt-4 p-3 bg-white/80 border border-[#E2DBD0] rounded-xl text-xs space-y-2 w-full max-w-xs">
-          <div className="font-semibold text-[#1C1815] uppercase tracking-wider text-[10px] pb-1 border-b border-[#E2DBD0]">
+        <div className="mt-4 p-3 bg-[var(--field)] border border-[var(--line)] rounded-xl text-xs space-y-2 w-full max-w-xs">
+          <div className="font-semibold text-[var(--ink)] uppercase tracking-wider text-[10px] pb-1 border-b border-[var(--line)]">
             Comparison Legend
           </div>
           <div className="flex items-center gap-2">
@@ -746,7 +760,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                 borderWidth: '1.5px',
               }}
             />
-            <span className="text-[#1C1815] truncate font-medium">{planAName}</span>
+            <span className="text-[var(--ink)] truncate font-medium">{planAName}</span>
           </div>
           <div className="flex items-center gap-2">
             <span
@@ -757,7 +771,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                 borderWidth: '1.5px',
               }}
             />
-            <span className="text-[#1C1815] truncate font-medium">{planBName}</span>
+            <span className="text-[var(--ink)] truncate font-medium">{planBName}</span>
           </div>
           <div className="flex items-center gap-2">
             <span
@@ -769,7 +783,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({
                 outline: `1px dashed ${SAGE_COLOR}`,
               }}
             />
-            <span className="text-[#585048]">Supported by both plans</span>
+            <span className="text-[var(--ink-soft)]">Supported by both plans</span>
           </div>
         </div>
       )}

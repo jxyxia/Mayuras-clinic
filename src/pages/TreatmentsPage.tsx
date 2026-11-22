@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { TREATMENTS_DATA, TreatmentItem } from '../config/clinicData';
 import { AppLink, useRouter } from '../utils/router';
+import { Reveal } from '../components/Reveal';
 
 export const TreatmentsPage: React.FC = () => {
   const { search } = useRouter();
@@ -32,85 +33,93 @@ export const TreatmentsPage: React.FC = () => {
   const totalSkinCount = TREATMENTS_DATA.filter((t) => t.category === 'skin').length;
   const totalHairCount = TREATMENTS_DATA.filter((t) => t.category === 'hair').length;
 
+  const filterKey = `${selectedCategory}-${searchQuery.trim().toLowerCase()}`;
+
   return (
-    <div className="min-h-screen py-12 sm:py-16">
+    <div className="min-h-screen py-12 sm:py-16 bg-[var(--bg)]">
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header Title */}
-        <div className="max-w-2xl mb-12">
-          <div className="text-xs uppercase tracking-widest text-[#4F5D3A] font-semibold mb-2">
+        <Reveal variant="up" immediate className="max-w-2xl mb-12">
+          <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-2">
             Our Services
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#1C1815] font-normal tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[var(--ink)] font-normal tracking-tight">
             Skin and Hair Treatments
           </h1>
-          <p className="text-base text-[#585048] mt-4 leading-relaxed font-normal">
+          <p className="text-base text-[var(--ink-soft)] mt-4 leading-relaxed font-normal">
             Every treatment begins with a careful examination by Dr. Mayura. We look closely at what is happening and recommend care suited to your skin and hair goals.
           </p>
-        </div>
+        </Reveal>
 
         {/* Category Filter and Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DBD0] pb-5 mb-10">
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { id: 'all', label: `All Treatments (${TREATMENTS_DATA.length})` },
-              { id: 'skin', label: `Skin Treatments (${totalSkinCount})` },
-              { id: 'hair', label: `Hair Treatments (${totalHairCount})` },
-            ].map((tab) => {
-              const active = selectedCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(tab.id as 'all' | 'skin' | 'hair')}
-                  className={`px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all border rounded-xl ${
-                    active
-                      ? 'bg-[#1C1815] text-white border-[#1C1815] shadow-xs'
-                      : 'bg-white text-[#585048] border-[#E2DBD0] hover:bg-[#EFE9DE]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+        <Reveal variant="up" delay={100} immediate>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-5 mb-10">
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'all', label: `All Treatments (${TREATMENTS_DATA.length})` },
+                { id: 'skin', label: `Skin Treatments (${totalSkinCount})` },
+                { id: 'hair', label: `Hair Treatments (${totalHairCount})` },
+              ].map((tab) => {
+                const active = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab.id as 'all' | 'skin' | 'hair')}
+                    className={`motion-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all border rounded-xl cursor-pointer ${
+                      active
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                        : 'bg-[var(--field)] text-[var(--ink-soft)] border-[var(--line)] hover:bg-[var(--bg-alt)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="flex items-center gap-3">
-            {/* Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search treatment..."
-                className="w-56 sm:w-64 px-3.5 py-2 text-xs bg-white border border-[#E2DBD0] rounded-xl text-[#1C1815] focus:outline-none focus:border-[#4F5D3A] transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#84796F] hover:text-[#1C1815]"
-                >
-                  ✕
-                </button>
-              )}
+            <div className="flex items-center gap-3">
+              {/* Search Input */}
+              <div className="relative motion-field-wrap">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search treatment..."
+                  className="w-56 sm:w-64 px-3.5 py-2 text-xs bg-[var(--field)] border border-[var(--line)] rounded-xl text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Filtered Treatments Lists */}
-        <div className="space-y-16">
+        {/* Filtered Treatments Lists (crossfade over 300ms on filter switch) */}
+        <div key={filterKey} className="space-y-16 motion-crossfade-300">
           {/* 1. SKIN SECTION */}
           {(selectedCategory === 'all' || selectedCategory === 'skin') && skinTreatments.length > 0 && (
             <div>
-              <div className="flex items-baseline gap-3 mb-6 pb-2 border-b border-[#E2DBD0]">
-                <span className="font-mono text-xs text-[#4F5D3A] font-semibold">01</span>
-                <h2 className="font-serif text-2xl text-[#1C1815]">Skin treatments</h2>
-                <span className="text-xs text-[#84796F]">({skinTreatments.length})</span>
-              </div>
+              <Reveal variant="up" className="flex items-baseline gap-3 mb-6 pb-2 border-b border-[var(--line)]">
+                <div>
+                  <span className="font-mono text-xs text-[var(--accent)] font-semibold block">01</span>
+                  <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
+                </div>
+                <h2 className="font-serif text-2xl text-[var(--ink)]">Skin treatments</h2>
+                <span className="text-xs text-[var(--ink-soft)]">({skinTreatments.length})</span>
+              </Reveal>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {skinTreatments.map((t) => (
-                  <TreatmentCard key={t.id} treatment={t} />
+                {skinTreatments.map((t, idx) => (
+                  <TreatmentCard key={t.id} treatment={t} index={idx} />
                 ))}
               </div>
             </div>
@@ -119,15 +128,18 @@ export const TreatmentsPage: React.FC = () => {
           {/* 2. HAIR SECTION */}
           {(selectedCategory === 'all' || selectedCategory === 'hair') && hairTreatments.length > 0 && (
             <div>
-              <div className="flex items-baseline gap-3 mb-6 pb-2 border-b border-[#E2DBD0]">
-                <span className="font-mono text-xs text-[#4F5D3A] font-semibold">02</span>
-                <h2 className="font-serif text-2xl text-[#1C1815]">Hair and scalp treatments</h2>
-                <span className="text-xs text-[#84796F]">({hairTreatments.length})</span>
-              </div>
+              <Reveal variant="up" className="flex items-baseline gap-3 mb-6 pb-2 border-b border-[var(--line)]">
+                <div>
+                  <span className="font-mono text-xs text-[var(--accent)] font-semibold block">02</span>
+                  <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
+                </div>
+                <h2 className="font-serif text-2xl text-[var(--ink)]">Hair and scalp treatments</h2>
+                <span className="text-xs text-[var(--ink-soft)]">({hairTreatments.length})</span>
+              </Reveal>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {hairTreatments.map((t) => (
-                  <TreatmentCard key={t.id} treatment={t} />
+                {hairTreatments.map((t, idx) => (
+                  <TreatmentCard key={t.id} treatment={t} index={idx} />
                 ))}
               </div>
             </div>
@@ -135,16 +147,16 @@ export const TreatmentsPage: React.FC = () => {
 
           {/* Empty state */}
           {filteredTreatments.length === 0 && (
-            <div className="py-16 text-center bg-white border border-[#E2DBD0] rounded-xl p-8">
-              <p className="font-serif text-xl text-[#1C1815]">No treatments matched "{searchQuery}".</p>
-              <p className="text-xs text-[#585048] mt-2">Try clearing your search query or switching categories.</p>
+            <div className="motion-panel-slide py-16 text-center bg-[var(--field)] border border-[var(--line)] rounded-xl p-8">
+              <p className="font-serif text-xl text-[var(--ink)]">No treatments matched "{searchQuery}".</p>
+              <p className="text-xs text-[var(--ink-soft)] mt-2">Try clearing your search query or switching categories.</p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategory('all');
                   setSearchQuery('');
                 }}
-                className="mt-4 px-4 py-2 text-xs uppercase tracking-wider text-white bg-[#4F5D3A] hover:bg-[#3E492D] font-semibold rounded-xl transition-colors"
+                className="motion-btn mt-4 px-4 py-2 text-xs uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold rounded-xl transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
@@ -153,22 +165,23 @@ export const TreatmentsPage: React.FC = () => {
         </div>
 
         {/* Medical Consultation Note */}
-        <div className="mt-20 pt-8 border-t border-[#E2DBD0] max-w-2xl flex flex-col gap-2">
-          <h3 className="font-serif text-xl text-[#1C1815] font-normal">
+        <Reveal variant="up" className="mt-20 pt-8 border-t border-[var(--line)] max-w-2xl flex flex-col gap-2">
+          <h3 className="font-serif text-xl text-[var(--ink)] font-normal">
             Why treatment fees are decided after examination
           </h3>
-          <p className="text-xs text-[#585048] leading-relaxed">
+          <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
             Treatment plans vary depending on the condition, number of sessions, and whether medicines or in-clinic procedures are needed. Dr. Mayura explains the complete plan and expected timeline in person before starting any care.
           </p>
           <div className="pt-3">
             <AppLink
               to="/book"
-              className="inline-block px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#4F5D3A] hover:bg-[#3E492D] rounded-xl transition-colors shadow-xs"
+              className="motion-btn inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl transition-colors"
             >
-              Book consultation with Dr. Mayura →
+              <span>Book consultation with Dr. Mayura</span>
+              <span className="btn-arrow">→</span>
             </AppLink>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );
@@ -176,18 +189,26 @@ export const TreatmentsPage: React.FC = () => {
 
 interface TreatmentCardProps {
   treatment: TreatmentItem;
+  index: number;
 }
 
-const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
+const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, index }) => {
   const [imageError, setImageError] = useState(false);
   const askUrl = `/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
 
   return (
-    <div className="bg-white border border-[#E2DBD0] p-5 sm:p-6 flex flex-col justify-between hover:border-[#4F5D3A]/40 transition-colors rounded-xl shadow-xs group">
+    <div
+      className="motion-row motion-row-enter bg-[var(--field)] border border-[var(--line)] p-5 sm:p-6 flex flex-col justify-between hover:border-[var(--accent)] transition-colors rounded-xl group"
+      style={
+        {
+          '--row-delay': `${Math.min(index, 7) * 30}ms`,
+        } as React.CSSProperties
+      }
+    >
       <div>
         {/* Treatment visual with button-rounded curve (rounded-xl) and 1px hairline border */}
         {treatment.image && !imageError && (
-          <div className="mb-4 overflow-hidden rounded-xl border border-[#E2DBD0] aspect-[16/10] bg-[#FAF8F5]">
+          <div className="motion-img-frame mb-4 overflow-hidden rounded-xl border border-[var(--line)] aspect-[16/10] bg-[var(--bg-alt)]">
             <img
               src={treatment.image}
               alt={treatment.imageAlt || treatment.name}
@@ -195,41 +216,42 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment }) => {
               height={375}
               loading="lazy"
               onError={() => setImageError(true)}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+              className="w-full h-full object-cover"
             />
           </div>
         )}
 
-        {/* Category Pill and Layer */}
+        {/* Category Label and Layer */}
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-[10px] uppercase font-semibold text-[#4F5D3A] bg-[#F0F3EC] px-2.5 py-0.5 border border-[#4F5D3A]/20 rounded-md">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--secondary-ink)] bg-[var(--secondary-tint)] px-2.5 py-0.5 border border-[var(--secondary)]/40 rounded-md">
             {treatment.category === 'skin' ? 'Skin Care' : 'Hair Therapy'}
           </span>
           {treatment.layerLabel && (
-            <span className="text-[10px] text-[#84796F]">
+            <span className="text-[10px] text-[var(--ink-soft)]">
               {treatment.layerLabel}
             </span>
           )}
         </div>
 
-        <h3 className="font-serif text-lg font-medium text-[#1C1815] mb-2 leading-snug">
+        <h3 className="row-title font-serif text-lg font-medium text-[var(--ink)] mb-2 leading-snug">
           {treatment.name}
         </h3>
 
-        <p className="text-xs text-[#585048] leading-relaxed font-normal">
+        <p className="text-xs text-[var(--ink-soft)] leading-relaxed font-normal">
           {treatment.summary}
         </p>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-[#E2DBD0]/60 flex items-center justify-between">
+      <div className="mt-6 pt-4 border-t border-[var(--line)] flex items-center justify-between">
         <AppLink
           to={askUrl}
-          className="text-xs font-semibold tracking-wider text-[#4F5D3A] hover:text-[#3E492D] inline-flex items-center gap-1.5 group/btn py-1.5 px-3 bg-[#FAF8F5] hover:bg-[#F0F3EC] border border-[#E2DBD0] hover:border-[#4F5D3A]/30 rounded-xl transition-colors"
+          className="motion-btn text-xs font-semibold tracking-wider text-[var(--accent)] hover:text-[var(--accent-hover)] inline-flex items-center gap-1.5 py-1.5 px-3 bg-[var(--bg)] hover:bg-[var(--accent-tint)] border border-[var(--line)] hover:border-[var(--accent)] rounded-xl transition-colors"
         >
           <span>Ask about this</span>
-          <span className="transition-transform group-hover/btn:translate-x-0.5">→</span>
+          <span className="btn-arrow">→</span>
         </AppLink>
       </div>
     </div>
   );
 };
+

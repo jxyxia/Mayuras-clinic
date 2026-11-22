@@ -43,7 +43,7 @@ export const HairStrandScroll: React.FC = () => {
         {/* Soft ghost background guide */}
         <path
           d="M 16,0 C 8,200 24,400 16,600 C 8,800 24,1000 16,1200"
-          stroke="#E2DBD0"
+          stroke="var(--line)"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
@@ -51,7 +51,7 @@ export const HairStrandScroll: React.FC = () => {
         {/* Dynamic drawn hair strand line */}
         <path
           d="M 16,0 C 8,200 24,400 16,600 C 8,800 24,1000 16,1200"
-          stroke="#4F5D3A"
+          stroke="var(--accent)"
           strokeWidth="1.25"
           strokeLinecap="round"
           strokeDasharray={pathLength}
@@ -60,7 +60,7 @@ export const HairStrandScroll: React.FC = () => {
         />
 
         {/* Small microscopic bulb marker at top */}
-        <circle cx="16" cy="12" r="3.5" fill="#4F5D3A" opacity={scrollProgress > 0.02 ? 1 : 0.4} />
+        <circle cx="16" cy="12" r="3.5" fill="var(--accent)" opacity={scrollProgress > 0.02 ? 1 : 0.4} />
       </svg>
     </div>
   );

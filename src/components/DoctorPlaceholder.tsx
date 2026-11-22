@@ -17,22 +17,19 @@ export const DoctorPlaceholder: React.FC<DoctorPlaceholderProps> = ({
 
   return (
     <div
-      className={`relative w-full ${aspectClass} bg-[#EFE9DE] border border-[#E2DBD0] overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none rounded-xl shadow-xs ${className}`}
+      className={`relative w-full ${aspectClass} bg-[var(--bg-alt)] border border-[var(--line)] overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none rounded-xl ${className}`}
       role="img"
       aria-label={`${label} placeholder slot`}
     >
-      {/* Editorial linen/bone micro-texture */}
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#CFC4B5_1px,transparent_1px)] [background-size:16px_16px]" />
-
       {/* Frame hairline brackets at corners */}
-      <div className="absolute top-3 left-3 w-4 h-4 border-t border-l border-[#84796F]" />
-      <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#84796F]" />
-      <div className="absolute bottom-3 left-3 w-4 h-3 border-b border-l border-[#84796F]" />
-      <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-[#84796F]" />
+      <div className="absolute top-3 left-3 w-4 h-4 border-t border-l border-[var(--line)]" />
+      <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[var(--line)]" />
+      <div className="absolute bottom-3 left-3 w-4 h-3 border-b border-l border-[var(--line)]" />
+      <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-[var(--line)]" />
 
       {/* Center Dignified Clinical Silhouette / Emblem */}
       <div className="relative z-10 flex flex-col items-center gap-3">
-        <div className="w-16 h-16 rounded-full border border-[#CFC4B5] bg-[#FAF8F5] flex items-center justify-center text-[#585048]">
+        <div className="w-16 h-16 rounded-full border border-[var(--line)] bg-[var(--field)] flex items-center justify-center text-[var(--ink-soft)]">
           {/* Subtle medical crosshair & clinic monogram */}
           <svg
             className="w-8 h-8 stroke-current"
@@ -46,15 +43,15 @@ export const DoctorPlaceholder: React.FC<DoctorPlaceholderProps> = ({
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="text-xs uppercase tracking-widest font-semibold text-[#1C1815]">
+          <span className="text-xs uppercase tracking-widest font-semibold text-[var(--ink)]">
             {label}
           </span>
-          <span className="text-[11px] text-[#585048] max-w-xs font-serif italic">
+          <span className="text-[11px] text-[var(--ink-soft)] max-w-xs font-serif italic">
             {sublabel}
           </span>
         </div>
 
-        <div className="mt-2 text-[10px] text-[#84796F] font-mono border-t border-[#E2DBD0] pt-2 px-4">
+        <div className="mt-2 text-[10px] text-[var(--ink-soft)] font-mono border-t border-[var(--line)] pt-2 px-4">
           Replace with real portrait (4:5 ratio)
         </div>
       </div>

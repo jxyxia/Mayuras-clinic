@@ -43,11 +43,11 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
   if (!src || hasError) {
     return (
       <div
-        className={`w-full ${aspectClass} relative overflow-hidden bg-[#EFECE6]/70 border border-[#E2DBD0] rounded-xl flex flex-col items-center justify-center p-6 text-center select-none ${className}`}
+        className={`w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl flex flex-col items-center justify-center p-6 text-center select-none ${className}`}
       >
-        <div className="w-10 h-10 rounded-full border border-[#D5CCC0] flex items-center justify-center text-[#84796F] mb-3 bg-white/70">
+        <div className="w-10 h-10 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink-soft)] mb-3 bg-[var(--field)]">
           <svg
-            className="w-4 h-4 text-[#4F5D3A]/80"
+            className="w-4 h-4 text-[var(--accent)]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -67,11 +67,11 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
             />
           </svg>
         </div>
-        <span className="font-serif text-base text-[#1C1815] font-normal tracking-tight">
+        <span className="font-serif text-base text-[var(--ink)] font-normal tracking-tight">
           {fallbackLabel}
         </span>
         {fallbackSublabel && (
-          <span className="text-[11px] text-[#84796F] max-w-[200px] mt-1 leading-snug">
+          <span className="text-[11px] text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
             {fallbackSublabel}
           </span>
         )}
@@ -81,7 +81,7 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#FAF8F5] border border-[#E2DBD0] rounded-xl ${aspectClass} ${className}`}
+      className={`motion-img-frame relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl ${aspectClass} ${className}`}
     >
       <img
         src={src}

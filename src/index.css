@@ -1,54 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --accent: #4F5D3A;
-  --accent-hover: #3E492D;
-  --accent-tint: #F0F3EC;
+:root,
+[data-theme="mulberry"] {
+  --bg: #F5EFE8;
+  --bg-alt: #EFE1D8;
+  --bg-deep: #401A34;
+  --ink: #292329;
+  --ink-soft: #796D73;
+  --accent: #401A34;
+  --accent-hover: #311227;
+  --accent-ink: #FFFCF9;
+  --secondary: #89917B;
+  --secondary-ink: #4E5743;
+  --detail: #89917B;
+  --on-deep: #F5EFE8;
+  --on-deep-soft: #DCD0D4;
+  --field: #FFFCF9;
+  --danger: #9E2A2B;
+  --line: #DCCFC7;
+  --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --secondary-tint: color-mix(in srgb, var(--secondary) 16%, transparent);
+  --shared-tint: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+[data-theme="bottleGreen"] {
+  --bg: #F5EFE4;
+  --bg-alt: #EBE2D1;
+  --bg-deep: #1F3328;
+  --ink: #1F1B16;
+  --ink-soft: #4F4639;
+  --accent: #2F4A3A;
+  --accent-hover: #2B4435;
+  --accent-ink: #F5EFE4;
+  --secondary: #A4533B;
+  --secondary-ink: #7A3B28;
+  --detail: #B49152;
+  --on-deep: #F5EFE4;
+  --on-deep-soft: #D3CDBE;
+  --field: #FFFDFA;
+  --danger: #9E2A2B;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 15%, transparent);
+  --secondary-tint: color-mix(in srgb, var(--secondary) 15%, transparent);
+  --shared-tint: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+[data-theme="tealBlush"] {
+  --bg: #F7F1EC;
+  --bg-alt: #F0DFD8;
+  --bg-deep: #12302F;
+  --ink: #1C2326;
+  --ink-soft: #4A5558;
+  --accent: #1F4D4F;
+  --accent-hover: #1C4748;
+  --accent-ink: #F7F1EC;
+  --secondary: #A8643F;
+  --secondary-ink: #7B4527;
+  --detail: #B58A4C;
+  --on-deep: #F7F1EC;
+  --on-deep-soft: #CFD8D4;
+  --field: #FFFDFA;
+  --danger: #9E2A2B;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 15%, transparent);
+  --secondary-tint: color-mix(in srgb, var(--secondary) 15%, transparent);
+  --shared-tint: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 @theme {
   --font-serif: "Newsreader", Georgia, Cambria, serif;
   --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  
-  --color-bone: #F7F4EE;
-  --color-bone-light: #FAF8F5;
-  --color-bone-warm: #EFE9DE;
-  --color-bone-dark: #E4DDD1;
-  --color-ink: #1C1815;
-  --color-ink-muted: #585048;
-  --color-ink-subtle: #84796F;
-  --color-accent: #4F5D3A;
-  --color-accent-hover: #3E492D;
-  --color-accent-tint: #F0F3EC;
-  --color-hairline: #E2DBD0;
-  --color-hairline-dark: #CFC4B5;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-bone);
+    color: var(--ink);
+    background-color: var(--bg);
+  }
+
+  body {
+    color: var(--ink);
+    background-color: var(--bg);
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-serif {
     font-family: var(--font-serif);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-}
 
-/* Custom subtle micro-textures */
-.bg-dermal-grid {
-  background-image: 
-    radial-gradient(circle at 1px 1px, rgba(79, 93, 58, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
 }
 
 /* Accessible focus state */
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.band-deep :focus-visible {
+  outline: 2px solid var(--on-deep);
+  outline-offset: 3px;
 }
 
 /* Clean scrollbar for review scroller */
@@ -69,9 +129,530 @@
   }
 }
 
-/* Ensure ruler year labels strictly match body text color at 70% opacity without blue tint */
+/* Ensure ruler year labels stay crisp in --on-deep-soft without blue tint */
 [data-ruler-year] {
-  color: rgba(28, 24, 21, 0.7) !important;
-  -webkit-text-fill-color: rgba(28, 24, 21, 0.7) !important;
+  color: var(--on-deep-soft) !important;
+  -webkit-text-fill-color: var(--on-deep-soft) !important;
   text-decoration: none !important;
+}
+
+/* ========================================================
+   SITE-WIDE EDITORIAL MOTION SYSTEM
+   ======================================================== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 600ms;
+  --dur-slow: 900ms;
+  --dist: 24px;
+  --dist-x: 40px;
+  --stagger: 70ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --dist: 12px;
+    --dist-x: 0px;
+  }
+}
+
+/* Progressive enhancement: hidden start states ONLY when JS has added .js to <html> */
+html.js [data-reveal] {
+  transition-property: opacity, transform, clip-path;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal="up"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(0, var(--dist), 0);
+}
+
+html.js [data-reveal="left"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(calc(var(--dist-x) * -1), 0, 0);
+}
+
+html.js [data-reveal="right"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(var(--dist-x), 0, 0);
+}
+
+html.js [data-reveal="fade"][data-revealed="false"] {
+  opacity: 0;
+}
+
+html.js [data-reveal="scale"][data-revealed="false"] {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+html.js [data-reveal="image"] {
+  transition-duration: var(--dur-slow);
+  transition-property: clip-path, opacity;
+}
+
+html.js [data-reveal="image"][data-revealed="false"] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.99;
+}
+
+html.js [data-reveal="image"][data-revealed="true"] {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+html.js [data-reveal="image"] img {
+  transition: transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal="image"][data-revealed="false"] img {
+  transform: scale(1.06);
+}
+
+html.js [data-reveal="image"][data-revealed="true"] img {
+  transform: none;
+}
+
+/* Masked line-by-line heading reveal */
+.reveal-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.reveal-line-inner {
+  display: block;
+}
+
+html.js [data-reveal="line"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+}
+
+/* Final revealed state removes transform so pointer coordinates stay exact */
+html.js [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Below 768px: side slide-ins become plain up, clip-path wipes become simple fade */
+@media (max-width: 767px) {
+  html.js [data-reveal="left"][data-revealed="false"],
+  html.js [data-reveal="right"][data-revealed="false"] {
+    opacity: 0;
+    transform: translate3d(0, var(--dist), 0);
+  }
+
+  html.js [data-reveal="image"] {
+    transition-duration: var(--dur-base);
+    transition-property: opacity;
+  }
+
+  html.js [data-reveal="image"][data-revealed="false"] {
+    clip-path: none;
+    opacity: 0;
+  }
+
+  html.js [data-reveal="image"][data-revealed="false"] img {
+    transform: none;
+  }
+}
+
+/* Page enter transition: fade + 12px rise over 350ms */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-transition-enter {
+  animation: pageEnter 350ms var(--ease-out) both;
+}
+
+/* Header load fade */
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.header-load-fade {
+  animation: headerFadeIn 350ms var(--ease-out) both;
+}
+
+/* Floating WhatsApp button: fade in + scale from 0.9 after 1.5s, gentle double pulse, then still */
+@keyframes waEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes waGentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.wa-motion-enter {
+  opacity: 0;
+  transform: scale(0.9);
+  animation:
+    waEnter 420ms var(--ease-out) 1500ms forwards,
+    waGentlePulse 750ms var(--ease-out) 2100ms 2;
+}
+
+/* Smooth accordion height & opacity over 350ms */
+.motion-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 350ms var(--ease-out),
+    opacity 350ms var(--ease-out);
+}
+
+.motion-accordion-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.motion-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Crossfade + subtle list/detail transitions */
+@keyframes softCrossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes softSlideFade6 {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rowFadeStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes errorFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lightboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideFromRight24 {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideFromLeft24 {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkDrawSlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes calmPulseText {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.motion-crossfade-250 {
+  animation: softCrossfade 250ms var(--ease-out) both;
+}
+
+.motion-crossfade-300 {
+  animation: softCrossfade 300ms var(--ease-out) both;
+}
+
+.motion-panel-slide {
+  animation: softSlideFade6 300ms var(--ease-out) both;
+}
+
+.motion-row-enter {
+  animation: rowFadeStagger 260ms var(--ease-out) var(--row-delay, 0ms) both;
+}
+
+.motion-error-enter {
+  animation: errorFadeRise 200ms var(--ease-out) both;
+}
+
+.motion-lightbox-enter {
+  animation: lightboxEnter 250ms var(--ease-out) both;
+}
+
+.motion-slide-next {
+  animation: slideFromRight24 250ms var(--ease-out) both;
+}
+
+.motion-slide-prev {
+  animation: slideFromLeft24 250ms var(--ease-out) both;
+}
+
+.motion-check-path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  transition: stroke-dashoffset 200ms var(--ease-out);
+}
+
+.motion-check-path-checked {
+  stroke-dashoffset: 0;
+}
+
+.motion-confirm-check {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 0;
+  animation: checkDrawSlow 600ms var(--ease-out) 120ms both;
+}
+
+.motion-loading-calm {
+  animation: calmPulseText 1200ms var(--ease-out) infinite;
+}
+
+/* Book form field 1px accent underline draw on focus */
+.motion-field-wrap {
+  position: relative;
+}
+
+.motion-field-wrap::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.motion-field-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Selected tests bar slide up 12px & fade */
+.motion-bar-reveal {
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+/* Pointer-only hover & press polish */
+@media (hover: hover) and (pointer: fine) {
+  .motion-btn {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .motion-btn .btn-arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .motion-btn:hover .btn-arrow {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .motion-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Editorial left-to-right growing underline for text links */
+  .motion-link {
+    position: relative;
+    text-decoration: none !important;
+  }
+
+  .motion-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .motion-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Numbered rows & list items: hairline darkens and title shifts 6px right */
+  .motion-row {
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .motion-row:hover {
+    border-color: var(--ink-soft);
+  }
+
+  .motion-row .row-title {
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .motion-row:hover .row-title {
+    transform: translate3d(6px, 0, 0);
+  }
+
+  /* Image frames scale inner img to 1.03 over 600ms (excluded on Results slider) */
+  .motion-img-frame img {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .motion-img-frame:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Reduced motion: final state immediately, no transitions/animations except 150ms page opacity fade */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal],
+  html.js [data-reveal][data-revealed="false"],
+  html.js [data-reveal="image"] img,
+  html.js [data-reveal="line"][data-revealed="false"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .header-load-fade,
+  .wa-motion-enter,
+  .motion-crossfade-250,
+  .motion-crossfade-300,
+  .motion-panel-slide,
+  .motion-row-enter,
+  .motion-error-enter,
+  .motion-lightbox-enter,
+  .motion-slide-next,
+  .motion-slide-prev,
+  .motion-confirm-check,
+  .motion-loading-calm {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-accordion,
+  .motion-bar-reveal,
+  .motion-check-path,
+  .motion-field-wrap::after,
+  .motion-btn,
+  .motion-btn .btn-arrow,
+  .motion-link::after,
+  .motion-row,
+  .motion-row .row-title,
+  .motion-img-frame img {
+    transition: none !important;
+  }
+
+  @keyframes pageEnterReduced {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .page-transition-enter {
+    animation: pageEnterReduced 150ms ease-out both !important;
+  }
 }
