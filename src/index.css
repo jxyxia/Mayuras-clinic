@@ -120,8 +120,40 @@
   scrollbar-width: none;
 }
 
-/* Sized-to-content stat grid on desktop (min-width: 1100px) with space-between */
-@media (min-width: 1100px) {
+/* Responsive Experience stat numbers & 4-column desktop grid from 1024px up */
+.experience-stat-number {
+  font-size: clamp(2rem, 9.5vw, 2.75rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.experience-stat-suffix {
+  font-size: 0.55em;
+  vertical-align: top;
+  margin-left: 2px;
+  line-height: 1;
+}
+
+/* Guarantee full "10,000+" fits without clipping on 320px–359px screens */
+@media (max-width: 359px) {
+  .experience-stat-number {
+    font-size: clamp(1.625rem, 8vw, 1.95rem);
+  }
+}
+
+/* Tablet & Desktop (640px+): preserve original larger editorial stat numbers */
+@media (min-width: 640px) {
+  .experience-stat-number {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .experience-stat-suffix {
+    font-size: 0.6em;
+  }
+}
+
+/* Sized-to-content 4-column stat grid on desktop (min-width: 1024px) with space-between */
+@media (min-width: 1024px) {
   .experience-stat-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, auto)) !important;
