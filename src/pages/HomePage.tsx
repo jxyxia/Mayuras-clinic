@@ -13,7 +13,6 @@ import {
   CLINIC_HOURS_SUMMARY_LINES,
 } from '../config/clinicData';
 import { DermoscopyMagnifier } from '../components/DermoscopyMagnifier';
-import { HairStrandScroll } from '../components/HairStrandScroll';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { AppLink } from '../utils/router';
@@ -23,7 +22,13 @@ import { useReveal } from '../utils/motion';
 export const HomePage: React.FC = () => {
   const reviewsContainerRef = useRef<HTMLDivElement>(null);
   const [isEducationModalOpen, setIsEducationModalOpen] = useState(false);
+  const [concernFilter, setConcernFilter] = useState<'All' | 'Skin' | 'Hair'>('All');
   const { ref: visitStepsRef, revealed: visitStepsRevealed } = useReveal<HTMLDivElement>({ threshold: 0.15 });
+
+  const filteredConcerns =
+    concernFilter === 'All'
+      ? COMMON_PATIENT_CONCERNS
+      : COMMON_PATIENT_CONCERNS.filter((item) => item.category === concernFilter);
 
   const scrollReviews = (direction: 'left' | 'right') => {
     if (reviewsContainerRef.current) {
@@ -34,9 +39,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="relative min-h-screen">
-      {/* Decorative fine organic hair strand scroll guide */}
-      <HairStrandScroll />
-
       {/* ========================================================
           HERO SECTION: LOOK CLOSER (--bg)
          ======================================================== */}
@@ -136,114 +138,149 @@ export const HomePage: React.FC = () => {
          ======================================================== */}
       <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Heading, Subhead, Link, and 4:5 Image Slot (Sticky on Desktop) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 self-start flex flex-col gap-6">
-              <Reveal variant="up">
-                <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal tracking-tight">
-                  What most patients come to us for
-                </h2>
-                <p className="text-sm text-[var(--ink-soft)] mt-3 leading-relaxed">
-                  A few of the concerns we see every week, and how we approach them.
-                </p>
-                <div className="mt-4">
+          {/* Editorial Section Header + Interactive Skin / Hair Filter */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[var(--line)]">
+            <Reveal variant="up" className="max-w-2xl">
+              <p className="text-xs uppercase tracking-widest text-[var(--secondary-ink)] font-semibold mb-2.5">
+                Common Clinical Concerns
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-[var(--ink)] font-normal tracking-tight leading-[1.14] text-balance">
+                What most patients come to us for
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--ink-soft)] mt-3 leading-relaxed">
+                A few of the concerns we see every week, and how we approach them.
+              </p>
+            </Reveal>
+
+            <Reveal variant="up" delay={80} className="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6">
+              {/* Interactive Category Filter */}
+              <div
+                role="group"
+                aria-label="Filter patient concerns by category"
+                className="inline-flex items-center p-1 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl"
+              >
+                {(['All', 'Skin', 'Hair'] as const).map((tab) => {
+                  const isSelected = concernFilter === tab;
+                  const count =
+                    tab === 'All'
+                      ? COMMON_PATIENT_CONCERNS.length
+                      : COMMON_PATIENT_CONCERNS.filter((item) => item.category === tab).length;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setConcernFilter(tab)}
+                      aria-pressed={isSelected}
+                      className={`px-3.5 py-2 min-h-[38px] text-xs font-semibold tracking-wide rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      {tab}{' '}
+                      <span
+                        className={`tabular-nums ${
+                          isSelected ? 'text-[var(--accent-ink)]/80' : 'text-[var(--ink-soft)]'
+                        }`}
+                      >
+                        ({count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <AppLink
+                to="/treatments"
+                className="motion-link motion-btn group text-xs uppercase tracking-wider font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] inline-flex items-center gap-1.5 underline decoration-[var(--accent)] decoration-1 underline-offset-4 whitespace-nowrap shrink-0"
+              >
+                <span>See all treatments</span>
+                <span className="btn-arrow">→</span>
+              </AppLink>
+            </Reveal>
+          </div>
+
+          {/* 3-Column Editorial Concern Grid (3x2 for All, 3x1 for Skin or Hair) */}
+          <Reveal variant="up" delay={100}>
+            <div
+              key={concernFilter}
+              className="motion-crossfade-250 mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+            >
+              {filteredConcerns.map((item: PatientConcernItem, idx: number) => (
+                <div
+                  key={item.id}
+                  className="motion-row-enter h-full min-w-0"
+                  style={{ '--row-delay': `${idx * 45}ms` } as React.CSSProperties}
+                >
                   <AppLink
-                    to="/treatments"
-                    className="motion-link motion-btn group text-xs uppercase tracking-wider font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] inline-flex items-center gap-1.5 underline decoration-[var(--accent)] decoration-1 underline-offset-4"
+                    to={`/book?treatment=${encodeURIComponent(item.bookingParam)}&concern=${encodeURIComponent(item.category)}`}
+                    className="motion-row motion-btn group h-full flex flex-col justify-between p-6 sm:p-7 bg-[var(--field)] border border-[var(--line)] hover:border-[var(--accent)] rounded-xl transition-colors"
                   >
-                    <span>See all treatments</span>
-                    <span className="btn-arrow">→</span>
+                    <div>
+                      {/* Top Index + Quiet Unboxed Category Metadata */}
+                      <div className="flex items-center justify-between gap-4 pb-5">
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-xs text-[var(--accent)] font-semibold tabular-nums">
+                            {item.number}
+                          </span>
+                          <span className="block w-8 h-px bg-[var(--detail)]" aria-hidden="true" />
+                        </div>
+                        <span className="text-[11px] uppercase tracking-widest text-[var(--secondary-ink)] font-semibold">
+                          {item.category}
+                        </span>
+                      </div>
+
+                      {/* Title & Concise Clinical Description */}
+                      <h3 className="row-title font-serif text-xl sm:text-2xl text-[var(--ink)] font-normal tracking-tight leading-snug group-hover:text-[var(--accent)] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-[var(--ink-soft)] mt-2.5 leading-relaxed font-normal">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {/* Quiet Footer Link Row */}
+                    <div className="pt-5 mt-6 border-t border-[var(--line)] flex items-center justify-between text-xs font-semibold text-[var(--accent)] group-hover:text-[var(--accent-hover)]">
+                      <span className="underline decoration-[var(--accent)]/60 group-hover:decoration-[var(--accent)] decoration-1 underline-offset-4">
+                        Ask about this
+                      </span>
+                      <span className="btn-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
                   </AppLink>
                 </div>
-              </Reveal>
+              ))}
+            </div>
+          </Reveal>
 
-              {/* 4:5 Labelled Image Slot: "Consultation room" (visible on desktop here) */}
-              <div className="hidden lg:block pt-2">
-                <Reveal variant="image">
-                  <ClinicPhoto
-                    src="/images/clinic-desk.webp"
-                    alt="Doctor's desk against a green wall in the consultation room"
-                    width={1200}
-                    height={1600}
-                    aspect="4:5"
-                    loading="lazy"
-                    objectPosition="center"
-                    className="w-full rounded-xl"
-                    fallbackLabel="Consultation room"
-                    fallbackSublabel="Doctor's desk against a green wall"
-                  />
-                </Reveal>
-                <p className="mt-2 text-xs text-[var(--ink-soft)]">
-                  Consultation room
-                </p>
+          {/* Quiet Editorial Clinical Guidance Strip */}
+          <Reveal variant="up" delay={120} className="mt-8 sm:mt-10">
+            <div className="bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl px-6 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <p className="text-sm text-[var(--ink)] leading-relaxed max-w-2xl">
+                <span className="font-semibold">Not sure which treatment fits your concern?</span>{' '}
+                <span className="text-[var(--ink-soft)]">
+                  Every visit starts with an in-person consultation by Dr. Mayura, with in-house pathology testing if underlying causes need to be checked.
+                </span>
+              </p>
+              <div className="flex flex-wrap items-center gap-5 shrink-0">
+                <AppLink
+                  to="/patient-results"
+                  className="motion-link motion-btn text-xs uppercase tracking-wider font-semibold text-[var(--ink)] hover:text-[var(--accent)] underline decoration-[var(--line)] hover:decoration-[var(--accent)] decoration-1 underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                >
+                  <span>Patient results</span>
+                  <span className="btn-arrow">→</span>
+                </AppLink>
+                <AppLink
+                  to="/book"
+                  className="motion-btn px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] rounded-xl inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                >
+                  <span>Book a consultation</span>
+                  <span className="btn-arrow">→</span>
+                </AppLink>
               </div>
             </div>
-
-            {/* Right Column: Clean Editorial List of 6 Concerns */}
-            <div className="lg:col-span-7 flex flex-col">
-              <div className="border-t border-[var(--line)]">
-                {COMMON_PATIENT_CONCERNS.map((item: PatientConcernItem, idx: number) => (
-                  <Reveal key={item.id} variant="up" staggerIndex={idx}>
-                    <AppLink
-                      to={`/book?treatment=${encodeURIComponent(item.bookingParam)}&concern=${encodeURIComponent(item.category)}`}
-                      className="motion-row motion-btn group block py-6 sm:py-7 border-b border-[var(--line)] transition-colors"
-                    >
-                      <div className="flex items-start justify-between gap-4 sm:gap-6">
-                        <div className="flex items-start gap-4 sm:gap-6 flex-1 min-w-0">
-                          {/* Index number with 40px --detail hairline */}
-                          <div className="pt-1 shrink-0">
-                            <span className="font-mono text-xs text-[var(--accent)] font-semibold block">
-                              {item.number}
-                            </span>
-                            <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
-                          </div>
-
-                          {/* Title and one-sentence description */}
-                          <div className="flex-1 min-w-0">
-                            <h3 className="row-title font-serif text-xl sm:text-2xl text-[var(--ink)] font-normal tracking-tight group-hover:underline group-hover:decoration-[var(--accent)] group-hover:decoration-1 group-hover:underline-offset-4">
-                              {item.title}
-                            </h3>
-                            <p className="text-sm text-[var(--ink-soft)] mt-1.5 leading-relaxed font-normal">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Small quiet link with arrow that shifts subtly on hover */}
-                        <div className="shrink-0 pt-1 text-xs font-medium text-[var(--accent)] group-hover:text-[var(--accent-hover)] inline-flex items-center gap-1 underline decoration-[var(--accent)] decoration-1 underline-offset-4">
-                          <span className="hidden sm:inline">Ask about this</span>
-                          <span className="btn-arrow">→</span>
-                        </div>
-                      </div>
-                    </AppLink>
-                  </Reveal>
-                ))}
-              </div>
-
-              {/* 4:5 Image Slot on Mobile (placed at the bottom of the list) */}
-              <div className="block lg:hidden mt-10">
-                <div className="max-w-md mx-auto">
-                  <Reveal variant="image">
-                    <ClinicPhoto
-                      src="/images/clinic-desk.webp"
-                      alt="Doctor's desk against a green wall in the consultation room"
-                      width={1200}
-                      height={1600}
-                      aspect="4:5"
-                      loading="lazy"
-                      objectPosition="center"
-                      className="w-full rounded-xl"
-                      fallbackLabel="Consultation room"
-                      fallbackSublabel="Doctor's desk against a green wall"
-                    />
-                  </Reveal>
-                  <p className="mt-2 text-xs text-[var(--ink-soft)] text-center">
-                    Consultation room
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

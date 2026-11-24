@@ -71,27 +71,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
       }`}
     >
       {/* Top Utility Information Bar */}
-      <div className="border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs text-[var(--ink-soft)]">
+      <div className="border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs text-[var(--ink)] font-semibold">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-[12px]">
           {/* Left: Timing Notice & Clinic Locality */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 text-center sm:text-left">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--detail)] shrink-0 hidden sm:inline-block" aria-hidden="true" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0 hidden sm:inline-block" aria-hidden="true" />
             <span>{CLINIC_CONFIG.timingsNotice}</span>
-            <span className="text-[var(--ink-soft)] text-[10px]">·</span>
-            <span className="text-[var(--ink-soft)]">Kondhwa Budruk, Pune</span>
+            <span className="text-[var(--ink)] text-[10px]">·</span>
+            <span>Kondhwa Budruk, Pune</span>
           </div>
 
           {/* Right: Google Rating & Direct Call Link */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[var(--ink-soft)]">
+          <div className="flex items-center gap-3 sm:gap-4 text-[var(--ink)]">
             <div className="flex items-center gap-1.5">
-              <span className="text-[var(--ink-soft)]">Google Rating:</span>
-              <span className="font-semibold text-[var(--ink)]">4.9 / 5</span>
-              <span className="text-[var(--ink-soft)] text-[11px]">(16 reviews)</span>
+              <span>Google Rating:</span>
+              <span className="font-bold text-[var(--ink)]">4.9 / 5</span>
+              <span className="text-[11px]">(16 reviews)</span>
             </div>
-            <span className="text-[var(--line)] hidden sm:inline" aria-hidden="true">|</span>
+            <span className="text-[var(--ink)]/30 hidden sm:inline" aria-hidden="true">|</span>
             <a
               href={`tel:${CLINIC_CONFIG.phoneTel}`}
-              className="motion-link font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors underline decoration-[var(--accent)] decoration-1 underline-offset-4 inline-flex items-center gap-1"
+              className="motion-link font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors underline decoration-[var(--ink)] decoration-1 underline-offset-4 inline-flex items-center gap-1"
             >
               <span>Call: {CLINIC_CONFIG.phoneDisplay}</span>
             </a>

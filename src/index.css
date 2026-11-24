@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="mulberry"] {
+:root {
   --bg: #F5EFE8;
   --bg-alt: #EFE1D8;
   --bg-deep: #401A34;
@@ -22,52 +21,6 @@
   --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
   --secondary-tint: color-mix(in srgb, var(--secondary) 16%, transparent);
   --shared-tint: color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
-[data-theme="bottleGreen"] {
-  --bg: #F5EFE4;
-  --bg-alt: #EBE2D1;
-  --bg-deep: #1F3328;
-  --ink: #1F1B16;
-  --ink-soft: #4F4639;
-  --accent: #2F4A3A;
-  --accent-hover: #2B4435;
-  --accent-ink: #F5EFE4;
-  --secondary: #A4533B;
-  --secondary-ink: #7A3B28;
-  --detail: #B49152;
-  --on-deep: #F5EFE4;
-  --on-deep-soft: #D3CDBE;
-  --field: #FFFDFA;
-  --danger: #9E2A2B;
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
-  --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
-  --accent-tint: color-mix(in srgb, var(--accent) 15%, transparent);
-  --secondary-tint: color-mix(in srgb, var(--secondary) 15%, transparent);
-  --shared-tint: color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-[data-theme="tealBlush"] {
-  --bg: #F7F1EC;
-  --bg-alt: #F0DFD8;
-  --bg-deep: #12302F;
-  --ink: #1C2326;
-  --ink-soft: #4A5558;
-  --accent: #1F4D4F;
-  --accent-hover: #1C4748;
-  --accent-ink: #F7F1EC;
-  --secondary: #A8643F;
-  --secondary-ink: #7B4527;
-  --detail: #B58A4C;
-  --on-deep: #F7F1EC;
-  --on-deep-soft: #CFD8D4;
-  --field: #FFFDFA;
-  --danger: #9E2A2B;
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
-  --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
-  --accent-tint: color-mix(in srgb, var(--accent) 15%, transparent);
-  --secondary-tint: color-mix(in srgb, var(--secondary) 15%, transparent);
-  --shared-tint: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 @theme {

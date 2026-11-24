@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { ThemePreviewSwitch } from './components/ThemePreviewSwitch';
 import { HomePage } from './pages/HomePage';
 import { TreatmentsPage } from './pages/TreatmentsPage';
 import { LabPage } from './pages/LabPage';
@@ -15,18 +14,10 @@ import {
   CLINIC_HOURS,
   CLINIC_HOURS_SUMMARY_LINES,
   PHONE_TEL,
-  SHOW_THEME_PREVIEW,
   SITE_URL,
-  ThemeName,
 } from './config/clinicData';
 import { getOpeningHoursSpecification } from './utils/clinicHours';
 import { RouterProvider, useRouter } from './utils/router';
-import {
-  applyThemeToDocument,
-  parseThemeName,
-  persistThemeChoice,
-  resolveInitialTheme,
-} from './utils/theme';
 
 interface RouteSeoMeta {
   title: string;
@@ -104,31 +95,7 @@ function upsertCanonicalLink(href: string) {
 }
 
 const AppShell: React.FC = () => {
-  const { pathname, search } = useRouter();
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(() =>
-    typeof window === 'undefined' ? resolveInitialTheme('') : resolveInitialTheme(window.location.search)
-  );
-
-  // Sync URL ?theme=... override when preview switching is enabled
-  useEffect(() => {
-    if (!SHOW_THEME_PREVIEW) return;
-    const params = new URLSearchParams(search);
-    const paramTheme = parseThemeName(params.get('theme'));
-    if (paramTheme) {
-      persistThemeChoice(paramTheme);
-      setActiveTheme(paramTheme);
-    }
-  }, [search]);
-
-  // Apply data-theme, theme-color meta, and dynamic SVG favicon whenever theme updates
-  useEffect(() => {
-    applyThemeToDocument(activeTheme);
-  }, [activeTheme]);
-
-  const handleSelectTheme = (theme: ThemeName) => {
-    persistThemeChoice(theme);
-    setActiveTheme(theme);
-  };
+  const { pathname } = useRouter();
 
   // Keep JSON-LD openingHoursSpecification and url synchronized with config
   useEffect(() => {
@@ -208,9 +175,6 @@ const AppShell: React.FC = () => {
 
       {/* Shared Footer */}
       <Footer />
-
-      {/* Floating Theme Preview Switcher (only shown when SHOW_THEME_PREVIEW && ?preview=1) */}
-      <ThemePreviewSwitch activeTheme={activeTheme} onSelectTheme={handleSelectTheme} />
 
       {/* Floating WhatsApp Action Button */}
       <FloatingWhatsApp />
