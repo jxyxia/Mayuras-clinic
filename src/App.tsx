@@ -25,54 +25,67 @@ interface RouteSeoMeta {
   noindex?: boolean;
 }
 
+const DEFAULT_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const OG_IMAGE_PATH = '/images/dr-mayura.jpeg';
+const OG_SITE_NAME = "Mayura's Skin & Hair Clinic";
+
 const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
-    title: "Dr. Mayura's Skin, Hair & General Health Clinic | Kondhwa, Pune",
+    title: "Mayura's Skin & Hair Clinic – Kondhwa, Pune",
     description:
-      "Boutique skin, hair, cosmetology, and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura, with in-house Rudhira Pathology Lab testing.",
+      "Boutique cosmetology and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura. Skin treatments, hair therapies, and in-house pathology lab.",
   },
   '/treatments': {
-    title: "Treatments | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Treatments – Mayura's Skin & Hair Clinic",
     description:
       "Skin and hair treatments at Dr. Mayura's clinic in Kondhwa, Pune, including acne care, melasma, peels, PRP, GFC, and laser therapies.",
   },
   '/pathology-lab': {
-    title: "Pathology Lab | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Pathology Lab – Mayura's Skin & Hair Clinic",
     description:
       "In-house Rudhira Pathology Lab at Dr. Mayura's clinic in Kondhwa, Pune for blood, hair fall, hormonal, thyroid, allergy, and skin tests.",
   },
   '/diet-plans': {
-    title: "Diet Plans | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Diet Plans – Mayura's Skin & Hair Clinic",
     description:
       "Clinical nutrition and diet guidance from Dr. Mayura's clinic for skin, hair, blood sugar, heart health, iron levels, and weight.",
   },
   '/gallery': {
-    title: "Gallery | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Clinic Gallery – Mayura's Skin & Hair Clinic",
     description:
       "Photos of Dr. Mayura's consultation room, procedure units, and in-house Rudhira Pathology Lab in Kondhwa Budruk, Pune.",
   },
   '/patient-results': {
-    title: "Patient Results | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Dr. Mayura's Skin, Hair & General Health Clinic in Kondhwa, Pune.",
+      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic in Kondhwa, Pune.",
   },
   '/results': {
-    title: "Patient Results | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Dr. Mayura's Skin, Hair & General Health Clinic in Kondhwa, Pune.",
+      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic in Kondhwa, Pune.",
   },
   '/book': {
-    title: "Book Appointment | Dr. Mayura's Skin, Hair & General Health Clinic",
+    title: "Book Appointment – Mayura's Skin & Hair Clinic",
     description: `Book an in-person consultation or lab test with Dr. Mayura in Kondhwa, Pune. ${CLINIC_HOURS_SUMMARY_LINES.join('. ')}.`,
   },
 };
 
 const NOT_FOUND_SEO: RouteSeoMeta = {
-  title: "Page Not Found | Dr. Mayura's Skin, Hair & General Health Clinic",
+  title: "Page Not Found – Mayura's Skin & Hair Clinic",
   description:
-    "The page you are looking for could not be found on Dr. Mayura's Skin, Hair & General Health Clinic website.",
+    "The page you are looking for could not be found on Mayura's Skin & Hair Clinic website.",
   noindex: true,
 };
+
+function resolveBaseUrl(): string {
+  const configured = SITE_URL.replace(/\/+$/, '');
+  if (configured && configured !== 'https://www.example.com') {
+    return configured;
+  }
+  return typeof window !== 'undefined' ? window.location.origin : configured;
+}
 
 function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -102,9 +115,11 @@ const AppShell: React.FC = () => {
     const ldEl = document.getElementById('clinic-jsonld');
     if (ldEl && ldEl.textContent) {
       try {
+        const baseUrl = resolveBaseUrl();
         const parsed = JSON.parse(ldEl.textContent);
         parsed['@type'] = 'MedicalClinic';
-        parsed.url = SITE_URL;
+        parsed.url = baseUrl;
+        parsed.image = `${baseUrl}${OG_IMAGE_PATH}`;
         parsed.telephone = PHONE_TEL.replace(/^\+(\d{2})(\d+)$/, '+$1-$2');
         parsed.openingHoursSpecification = getOpeningHoursSpecification(CLINIC_HOURS);
         delete parsed.medicalSpecialty;
@@ -115,28 +130,33 @@ const AppShell: React.FC = () => {
     }
   }, []);
 
-  // Update document title, meta description, canonical link, Open Graph tags, and robots on route changes
+  // Update document title, meta description, canonical link, Open Graph, Twitter Card, and robots on route changes
   useEffect(() => {
-    const baseUrl = SITE_URL.replace(/\/+$/, '');
+    const baseUrl = resolveBaseUrl();
     const seo = ROUTE_SEO[pathname] || NOT_FOUND_SEO;
-    const canonicalUrl = `${baseUrl}${pathname}`;
-    const ogImageUrl = `${baseUrl}/og-image.jpg`;
+    const normalizedPath = pathname === '/' ? '/' : pathname;
+    const canonicalUrl = `${baseUrl}${normalizedPath}`;
+    const ogImageUrl = `${baseUrl}${OG_IMAGE_PATH}`;
 
     document.title = seo.title;
     upsertMetaTag('name', 'description', seo.description);
     upsertCanonicalLink(canonicalUrl);
+
+    upsertMetaTag('property', 'og:site_name', OG_SITE_NAME);
     upsertMetaTag('property', 'og:title', seo.title);
     upsertMetaTag('property', 'og:description', seo.description);
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:type', 'website');
     upsertMetaTag('property', 'og:image', ogImageUrl);
 
-    const existingRobots = document.querySelector('meta[name="robots"]');
-    if (seo.noindex) {
-      upsertMetaTag('name', 'robots', 'noindex');
-    } else if (existingRobots) {
-      existingRobots.remove();
-    }
+    upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    upsertMetaTag('name', 'twitter:title', seo.title);
+    upsertMetaTag('name', 'twitter:description', seo.description);
+    upsertMetaTag('name', 'twitter:image', ogImageUrl);
+
+    const robotsValue = seo.noindex ? 'noindex, nofollow' : DEFAULT_ROBOTS;
+    upsertMetaTag('name', 'robots', robotsValue);
+    upsertMetaTag('name', 'googlebot', robotsValue);
   }, [pathname]);
 
   const renderCurrentPage = () => {
