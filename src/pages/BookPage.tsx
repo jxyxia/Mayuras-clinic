@@ -4,7 +4,6 @@ import {
   CLINIC_HOURS,
   SLOT_MINUTES,
   CLINIC_HOURS_SUMMARY_LINES,
-  DOCTOR_EDUCATION,
   LAB_TESTS_DATA,
 } from '../config/clinicData';
 import {
@@ -834,61 +833,6 @@ export const BookPage: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* ========================================================
-            DOCTOR'S EDUCATIONAL BACKGROUND & MEDICAL TRAINING
-           ======================================================== */}
-        <section id="credentials" className="mt-20 pt-12 border-t border-[var(--line)]">
-          <Reveal variant="up" className="max-w-2xl mb-10">
-            <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-2">
-              Credentials & Clinical Training
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal tracking-tight">
-              Educational Background of Dr. Mayura
-            </h2>
-            <p className="text-sm text-[var(--ink-soft)] mt-3 leading-relaxed font-normal">
-              Over two decades of clinical practice in Pune, combining foundational medical education with modern pharmacology, clinical nutrition, cosmetology, and trichology.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DOCTOR_EDUCATION.map((item, idx) => (
-              <Reveal
-                key={item.degree + item.year}
-                variant="up"
-                staggerIndex={idx}
-                className="bg-[var(--field)] border border-[var(--line)] p-6 rounded-xl flex flex-col justify-between hover:border-[var(--accent)] transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-xs text-[var(--accent)] font-semibold bg-[var(--accent-tint)] px-2.5 py-0.5 border border-[var(--accent)]/25 rounded-md">
-                      {item.year}
-                    </span>
-                    <span className="text-[11px] text-[var(--ink-soft)]">
-                      {item.city}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-medium text-[var(--ink)] mb-1 leading-snug">
-                    {item.degree}
-                  </h3>
-
-                  <div className="text-xs font-semibold text-[var(--accent)] mb-2 leading-snug">
-                    {item.institution}
-                  </div>
-
-                  <div className="text-xs font-medium text-[var(--ink)] mb-3">
-                    {item.fullTitle}
-                  </div>
-
-                  <p className="text-xs text-[var(--ink-soft)] leading-relaxed font-normal">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EXPERIENCE_CONFIG, TREATMENTS_DATA } from '../config/clinicData';
-import { AppLink, useRouter } from '../utils/router';
+import { AppLink } from '../utils/router';
 
 interface ExperienceSectionProps {
   variant?: 'full' | 'compact';
@@ -23,7 +23,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   variant = 'full',
   className = '',
 }) => {
-  const { navigate } = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const rulerRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -181,17 +180,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     }
     const currentInt = Math.round(progress * stat.targetNumber);
     return currentInt.toLocaleString('en-IN');
-  };
-
-  const handleScrollToReviews = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const reviewsEl = document.getElementById('reviews');
-    if (reviewsEl) {
-      reviewsEl.scrollIntoView({ behavior: 'smooth' });
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#reviews`);
-    } else {
-      navigate('/#reviews');
-    }
   };
 
   // Tick count computed dynamically from PRACTICE_START_YEAR to currentYear inclusive (one tick per year)
@@ -393,82 +381,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 >
                   Today
                 </span>
-              </div>
-            </div>
-
-            {/* ========================================================
-                ROW OF 3 STATEMENTS WITH 01, 02, 03 AND HAIRLINE DIVIDERS
-                No boxes, flat editorial style.
-                Mobile (<640px): fixed 28px number column, 16px row padding, 1.5 line-height.
-               ======================================================== */}
-            <div className="pt-4 border-t border-[var(--line)] min-w-0">
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
-                {EXPERIENCE_CONFIG.statements.map((stmt, idx) => (
-                  <div
-                    key={stmt.number}
-                    data-reveal="up"
-                    data-revealed={hasAnimated ? 'true' : 'false'}
-                    style={
-                      {
-                        '--reveal-delay': `${220 + idx * 90}ms`,
-                      } as React.CSSProperties
-                    }
-                    className={`min-w-0 grid grid-cols-[28px_minmax(0,1fr)] gap-3 sm:flex sm:items-start sm:gap-4 items-start ${
-                      idx === 0
-                        ? 'pt-0 pb-4 sm:py-4 md:py-0 md:pr-8 md:pl-0'
-                        : idx === EXPERIENCE_CONFIG.statements.length - 1
-                        ? 'pt-4 pb-0 sm:py-4 md:py-0 md:pl-8 md:pr-0'
-                        : 'py-4 md:py-0 md:px-8'
-                    }`}
-                  >
-                    <div className="shrink-0 pt-0.5 min-w-0">
-                      <span className="font-mono text-xs text-[var(--accent)] font-semibold block">
-                        {stmt.number}
-                      </span>
-                      <span className="block w-6 sm:w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
-                    </div>
-                    <p className="min-w-0 text-sm text-[var(--ink)] leading-[1.5] sm:leading-relaxed font-normal">
-                      {stmt.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* ========================================================
-                PULL QUOTE IN SERIF WITH REVIEWER NAME & LINK
-                Mobile (<640px): 22px italic serif, attribution below, 44px tap link.
-               ======================================================== */}
-            <div
-              data-reveal="up"
-              data-revealed={hasAnimated ? 'true' : 'false'}
-              style={{ '--reveal-delay': '340ms' } as React.CSSProperties}
-              className="pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 min-w-0"
-            >
-              <div className="max-w-2xl min-w-0">
-                <blockquote className="font-serif text-[22px] sm:text-2xl text-[var(--ink)] italic leading-snug">
-                  "{EXPERIENCE_CONFIG.pullQuote.quote}"
-                </blockquote>
-                <div className="mt-2.5 sm:mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--ink-soft)]">
-                  <span className="font-medium text-[var(--ink)]">
-                    {EXPERIENCE_CONFIG.pullQuote.author}
-                  </span>
-                  <span className="text-[var(--ink-soft)]">·</span>
-                  <span className="text-[var(--ink-soft)]">Verified patient review</span>
-                </div>
-              </div>
-
-              <div className="min-w-0">
-                <button
-                  type="button"
-                  onClick={handleScrollToReviews}
-                  className="min-h-[44px] sm:min-h-0 inline-flex items-center cursor-pointer text-left"
-                >
-                  <span className="motion-link motion-btn text-xs uppercase tracking-wider font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-4 decoration-[var(--accent)] decoration-1 transition-colors inline-flex items-center gap-1">
-                    <span>Read patient reviews</span>
-                    <span className="btn-arrow">→</span>
-                  </span>
-                </button>
               </div>
             </div>
 

@@ -542,11 +542,11 @@ export const HomePage: React.FC = () => {
 
               <div className="mt-8 pt-4 border-t border-[var(--line)] flex items-center justify-between">
                 <AppLink
-                  to="/book#credentials"
+                  to="/book"
                   onClick={() => setIsEducationModalOpen(false)}
                   className="text-xs font-semibold text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)]"
                 >
-                  View full section on Appointment page →
+                  Book a consultation →
                 </AppLink>
                 <button
                   type="button"
