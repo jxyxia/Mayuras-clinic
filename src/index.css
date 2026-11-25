@@ -114,10 +114,10 @@
   }
 }
 
-/* Ensure ruler year labels stay crisp in --on-deep-soft without blue tint */
+/* Ensure ruler year labels stay crisp in --ink-soft without blue tint */
 [data-ruler-year] {
-  color: var(--on-deep-soft) !important;
-  -webkit-text-fill-color: var(--on-deep-soft) !important;
+  color: var(--ink-soft) !important;
+  -webkit-text-fill-color: var(--ink-soft) !important;
   text-decoration: none !important;
 }
 
