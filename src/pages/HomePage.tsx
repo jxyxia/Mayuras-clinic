@@ -65,7 +65,8 @@ export const HomePage: React.FC = () => {
               <Reveal variant="fade" delay={0} immediate>
                 <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--detail)]" aria-hidden="true"></span>
-                  <span>Kondhwa Budruk, Pune</span>
+                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}, Pune</span>
                 </div>
               </Reveal>
 
@@ -85,7 +86,9 @@ export const HomePage: React.FC = () => {
 
               <Reveal variant="up" delay={180} immediate>
                 <p className="text-base sm:text-lg text-[var(--ink-soft)] leading-relaxed max-w-2xl font-normal">
-                  Mayura's Skin & Hair Clinic is a skin, hair, and cosmetology clinic in Kondhwa Budruk, Pune. We look closely at what is happening and run lab tests right here to find the cause.
+                  Mayura's Skin &amp; Hair Clinic is a skin, hair, and cosmetology clinic in{' '}
+                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>, Pune. We look closely at what is happening and run lab tests right here to find the cause.
                 </p>
               </Reveal>
 
@@ -680,7 +683,9 @@ export const HomePage: React.FC = () => {
               </Reveal>
               <Reveal variant="up" delay={70}>
                 <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal">
-                  From patients in Kondhwa and Pune
+                  From patients in{' '}
+                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span> and Pune
                 </h2>
               </Reveal>
             </div>
@@ -829,7 +834,11 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
           <div className="pt-4 text-xs text-[var(--on-deep-soft)]">
-            <span>{CLINIC_CONFIG.address.shop}, {CLINIC_CONFIG.address.street}, {CLINIC_CONFIG.address.city}</span>
+            <span>
+              {CLINIC_CONFIG.address.shop},{' '}
+              <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+              <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>, {CLINIC_CONFIG.address.city}
+            </span>
             <span className="mx-2">·</span>
             <a
               href={CLINIC_CONFIG.mapsDirectionsUrl}

@@ -26,6 +26,9 @@ export const PHONE_DISPLAY = PHONES[0].display;
 export const PHONE_TEL = PHONES[0].tel;
 export const WHATSAPP_NUMBER = "918446050804";
 
+export const LOCATION_SHORT = "Kamthe Nagar";
+export const LOCATION_FULL = "Kamthe Nagar, Yewalewadi Road";
+
 export const CLINIC_HOURS: ClinicHoursMap = {
   mon: ["17:00", "20:00"],
   tue: ["17:00", "20:00"],
@@ -226,20 +229,22 @@ export const CLINIC_CONFIG = {
   phoneRaw: PHONE_TEL,
   phoneTel: PHONE_TEL,
   whatsappNumber: WHATSAPP_NUMBER,
+  locationShort: LOCATION_SHORT,
+  locationFull: LOCATION_FULL,
   email: "[CLIENT_EMAIL: appointments@mayuraclinic.com]", // Editable clinic email
   address: {
     shop: "Shop no 3, Nirman Square",
-    street: "Kamthe Nagar, Yewalewadi Rd, Yewalewadi",
-    locality: "Kondhwa Budruk",
+    street: LOCATION_FULL,
+    locality: LOCATION_SHORT,
     city: "Pune",
     state: "Maharashtra",
     pincode: "411048",
-    full: "Shop no 3, Nirman Square, Kamthe Nagar, Yewalewadi Rd, Yewalewadi, Kondhwa Budruk, Pune, Maharashtra 411048"
+    full: `Shop no 3, Nirman Square, ${LOCATION_FULL}, Pune, Maharashtra 411048`
   },
   
   // Google Maps Integration
   mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.6063510505193!2d73.89451157497175!3d18.448559082631502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eb9950a41d01%3A0xe9f54668ba5b00c3!2sNirman%20Square!5e0!3m2!1sen!2sin!4v1713000000000!5m2!1sen!2sin",
-  mapsDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Nirman+Square+Yewalewadi+Rd+Kondhwa+Budruk+Pune+411048",
+  mapsDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Nirman+Square+Kamthe+Nagar+Yewalewadi+Road+Pune+411048",
 
   // Ratings & Social proof
   rating: 4.9,

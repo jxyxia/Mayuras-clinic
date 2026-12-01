@@ -97,9 +97,8 @@ export const Footer: React.FC = () => {
             <address className="not-italic text-sm text-[var(--on-deep-soft)] leading-relaxed">
               {CLINIC_CONFIG.address.shop}
               <br />
-              {CLINIC_CONFIG.address.street}
-              <br />
-              {CLINIC_CONFIG.address.locality}
+              <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+              <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>
               <br />
               {CLINIC_CONFIG.address.city}, {CLINIC_CONFIG.address.state} {CLINIC_CONFIG.address.pincode}
             </address>

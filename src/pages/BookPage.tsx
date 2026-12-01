@@ -793,7 +793,10 @@ export const BookPage: React.FC = () => {
                 </div>
 
                 <address className="not-italic text-xs text-[var(--ink-soft)] leading-relaxed mb-4">
-                  <strong className="text-[var(--ink)]">{CLINIC_CONFIG.address.shop}</strong>, {CLINIC_CONFIG.address.street}, {CLINIC_CONFIG.address.locality}, {CLINIC_CONFIG.address.city}, {CLINIC_CONFIG.address.state} {CLINIC_CONFIG.address.pincode}
+                  <strong className="text-[var(--ink)]">{CLINIC_CONFIG.address.shop}</strong>,{' '}
+                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>,{' '}
+                  {CLINIC_CONFIG.address.city}, {CLINIC_CONFIG.address.state} {CLINIC_CONFIG.address.pincode}
                 </address>
               </Reveal>
 

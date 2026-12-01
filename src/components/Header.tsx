@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span className="uppercase truncate">Kondhwa, Pune</span>
+            <span className="uppercase truncate">{CLINIC_CONFIG.locationShort}</span>
           </div>
 
           <a
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0 hidden sm:inline-block" aria-hidden="true" />
             <span>{CLINIC_CONFIG.timingsNotice}</span>
             <span className="text-[var(--ink)] text-[10px]">·</span>
-            <span>Kondhwa Budruk, Pune</span>
+            <span>{CLINIC_CONFIG.locationFull}, Pune</span>
           </div>
 
           {/* Right: Google Rating & Direct Call Link */}

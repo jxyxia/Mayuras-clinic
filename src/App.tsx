@@ -32,19 +32,19 @@ const OG_SITE_NAME = "Mayura's Skin & Hair Clinic";
 
 const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
-    title: "Mayura's Skin & Hair Clinic – Kondhwa, Pune",
+    title: "Mayura's Skin & Hair Clinic – Kamthe Nagar, Pune",
     description:
-      "Boutique cosmetology and trichology clinic in Kondhwa Budruk, Pune by Dr. Mayura. Skin treatments, hair therapies, and in-house pathology lab.",
+      "Boutique cosmetology and trichology clinic at Kamthe Nagar, Yewalewadi Road, Pune by Dr. Mayura. Skin treatments, hair therapies, and in-house pathology lab.",
   },
   '/treatments': {
     title: "Treatments – Mayura's Skin & Hair Clinic",
     description:
-      "Skin and hair treatments at Dr. Mayura's clinic in Kondhwa, Pune, including acne care, melasma, peels, PRP, GFC, and laser therapies.",
+      "Skin and hair treatments at Dr. Mayura's clinic at Kamthe Nagar, Yewalewadi Road, Pune, including acne care, melasma, peels, PRP, GFC, and laser therapies.",
   },
   '/pathology-lab': {
     title: "Pathology Lab – Mayura's Skin & Hair Clinic",
     description:
-      "In-house Rudhira Pathology Lab at Dr. Mayura's clinic in Kondhwa, Pune for blood, hair fall, hormonal, thyroid, allergy, and skin tests.",
+      "In-house Rudhira Pathology Lab at Dr. Mayura's clinic at Kamthe Nagar, Yewalewadi Road, Pune for blood, hair fall, hormonal, thyroid, allergy, and skin tests.",
   },
   '/diet-plans': {
     title: "Diet Plans – Mayura's Skin & Hair Clinic",
@@ -54,21 +54,21 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/gallery': {
     title: "Clinic Gallery – Mayura's Skin & Hair Clinic",
     description:
-      "Photos of Dr. Mayura's consultation room, procedure units, and in-house Rudhira Pathology Lab in Kondhwa Budruk, Pune.",
+      "Photos of Dr. Mayura's consultation room, procedure units, and in-house Rudhira Pathology Lab at Kamthe Nagar, Yewalewadi Road, Pune.",
   },
   '/patient-results': {
     title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic in Kondhwa, Pune.",
+      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
   },
   '/results': {
     title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic in Kondhwa, Pune.",
+      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
   },
   '/book': {
     title: "Book Appointment – Mayura's Skin & Hair Clinic",
-    description: `Book an in-person consultation or lab test with Dr. Mayura in Kondhwa, Pune. ${CLINIC_HOURS_SUMMARY_LINES.join('. ')}.`,
+    description: `Book an in-person consultation or lab test with Dr. Mayura at Kamthe Nagar, Yewalewadi Road, Pune. ${CLINIC_HOURS_SUMMARY_LINES.join('. ')}.`,
   },
 };
 
