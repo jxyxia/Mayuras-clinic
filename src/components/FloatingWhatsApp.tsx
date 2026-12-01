@@ -3,10 +3,7 @@ import { CLINIC_CONFIG } from '../config/clinicData';
 
 export const FloatingWhatsApp: React.FC = () => {
   const [hovered, setHovered] = useState(false);
-  const message = encodeURIComponent(
-    "Hello Dr. Mayura, I would like to inquire about a consultation at Mayura's Skin & Hair Clinic."
-  );
-  const waUrl = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${message}`;
+  const waUrl = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}`;
 
   return (
     <aside

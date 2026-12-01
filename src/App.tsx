@@ -13,7 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import {
   CLINIC_HOURS,
   CLINIC_HOURS_SUMMARY_LINES,
-  PHONE_TEL,
+  PHONES,
   SITE_URL,
 } from './config/clinicData';
 import { getOpeningHoursSpecification } from './utils/clinicHours';
@@ -120,7 +120,9 @@ const AppShell: React.FC = () => {
         parsed['@type'] = 'MedicalClinic';
         parsed.url = baseUrl;
         parsed.image = `${baseUrl}${OG_IMAGE_PATH}`;
-        parsed.telephone = PHONE_TEL.replace(/^\+(\d{2})(\d+)$/, '+$1-$2');
+        parsed.telephone = PHONES.map((phone) =>
+          phone.tel.replace(/^\+(\d{2})(\d+)$/, '+$1-$2')
+        );
         parsed.openingHoursSpecification = getOpeningHoursSpecification(CLINIC_HOURS);
         delete parsed.medicalSpecialty;
         ldEl.textContent = JSON.stringify(parsed, null, 2);

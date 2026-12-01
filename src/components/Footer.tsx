@@ -136,19 +136,37 @@ export const Footer: React.FC = () => {
                 {clinicStatus}
               </p>
             </div>
-            <div className="pt-1 sm:pt-2 text-sm space-y-1 min-w-0">
-              <div className="flex items-center flex-wrap gap-x-1.5">
-                <span className="text-xs text-[var(--on-deep-soft)]">Phone:</span>
+            <div className="pt-1 sm:pt-2 text-sm space-y-2 min-w-0">
+              <div className="min-w-0">
+                <span className="text-xs text-[var(--on-deep-soft)] block mb-0.5">Phone:</span>
+                <div className="flex flex-col items-start">
+                  {CLINIC_CONFIG.phones.map((phone) => (
+                    <a
+                      key={phone.tel}
+                      href={`tel:${phone.tel}`}
+                      aria-label={`Call ${phone.display}`}
+                      className="min-h-[44px] w-full sm:w-auto inline-flex items-center whitespace-nowrap font-medium text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] transition-colors"
+                    >
+                      <span className="motion-link underline decoration-[var(--on-deep)] decoration-1 underline-offset-4 tabular-nums">
+                        {phone.display}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="pt-1">
                 <a
-                  href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                  className="min-h-[44px] sm:min-h-0 inline-flex items-center font-medium text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] transition-colors"
+                  href={`https://wa.me/${CLINIC_CONFIG.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Message on WhatsApp"
+                  className="motion-btn min-h-[48px] w-full sm:w-auto px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--on-deep)] border border-[var(--line-deep)] bg-transparent hover:bg-[var(--line-deep)] transition-colors rounded-xl inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <span className="motion-link underline decoration-[var(--on-deep)] decoration-1 underline-offset-4">
-                    {CLINIC_CONFIG.phoneDisplay}
-                  </span>
+                  <span>Message on WhatsApp</span>
+                  <span className="btn-arrow">→</span>
                 </a>
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 pt-1">
                 <span className="text-xs text-[var(--on-deep-soft)]">Email: </span>
                 <span className="text-xs text-[var(--on-deep-soft)] font-mono max-sm:break-all">
                   {CLINIC_CONFIG.email}

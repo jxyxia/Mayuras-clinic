@@ -498,7 +498,7 @@ export const BookPage: React.FC = () => {
                             setFormData({ ...formData, phone: e.target.value });
                             if (errors.phone) setErrors({ ...errors, phone: undefined });
                           }}
-                          placeholder="e.g. 9876543210"
+                          placeholder="Enter 10-digit mobile number"
                           className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
                             errors.phone ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                           }`}
@@ -712,37 +712,43 @@ export const BookPage: React.FC = () => {
               </p>
 
               <div className="space-y-3">
-                {/* Call button */}
-                <a
-                  href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                  className="motion-btn w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-xl"
-                >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="font-semibold text-sm">Call {CLINIC_CONFIG.phoneDisplay}</span>
-                    <span className="font-sans text-xs font-normal text-[var(--ink)]">
-                      {clinicStatus}
+                {/* Call buttons (primary, then second) */}
+                {CLINIC_CONFIG.phones.map((phone, idx) => (
+                  <a
+                    key={phone.tel}
+                    href={`tel:${phone.tel}`}
+                    aria-label={`Call ${phone.display}`}
+                    className="motion-btn min-h-[44px] w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-xl"
+                  >
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                      <span className="font-semibold text-sm tabular-nums whitespace-nowrap">
+                        Call {phone.display}
+                      </span>
+                      {idx === 0 && (
+                        <span className="font-sans text-xs font-normal text-[var(--ink)]">
+                          {clinicStatus}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
+                      <span>Direct call</span>
+                      <span className="btn-arrow">→</span>
                     </span>
-                  </div>
-                  <span className="text-xs text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
-                    <span>Direct call</span>
-                    <span className="btn-arrow">→</span>
-                  </span>
-                </a>
+                  </a>
+                ))}
 
                 {/* WhatsApp button */}
                 <a
-                  href={`https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                    "Hello Dr. Mayura, I would like to check today's appointment availability."
-                  )}`}
+                  href={`https://wa.me/${CLINIC_CONFIG.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="motion-btn w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between rounded-xl"
+                  className="motion-btn min-h-[44px] w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-xl"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
                     <span className="font-semibold text-sm text-[var(--ink)]">Message on WhatsApp</span>
                   </div>
-                  <span className="text-xs text-[var(--accent)] inline-flex items-center gap-1">
+                  <span className="text-xs text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
                     <span>Chat</span>
                     <span className="btn-arrow">→</span>
                   </span>

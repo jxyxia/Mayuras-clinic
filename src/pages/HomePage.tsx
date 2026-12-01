@@ -6,8 +6,11 @@ import {
   COMMON_PATIENT_CONCERNS,
   PatientConcernItem,
   LAB_NAME,
+  DOCTOR_SECTION_LABEL,
+  DOCTOR_FULL_NAME,
   DOCTOR_TITLE,
   DOCTOR_QUALIFICATIONS,
+  DOCTOR_QUALIFICATIONS_FULL,
   DOCTOR_EDUCATION,
   DOCTOR_PORTRAIT_POSITION,
   CLINIC_HOURS_SUMMARY_LINES,
@@ -29,6 +32,18 @@ export const HomePage: React.FC = () => {
     concernFilter === 'All'
       ? COMMON_PATIENT_CONCERNS
       : COMMON_PATIENT_CONCERNS.filter((item) => item.category === concernFilter);
+
+  // Keep "Dr." bound to "Mayura" with a non-breaking space so 768px–1023px wraps only before "Tekade"
+  const doctorNameTokens = DOCTOR_FULL_NAME.replace(/\bDr\.\s+/g, 'Dr.\u00A0').split(' ');
+  const doctorFullNameNode =
+    doctorNameTokens.length > 1 ? (
+      <>
+        <span className="whitespace-nowrap">{doctorNameTokens.slice(0, -1).join(' ')}</span>{' '}
+        <span className="whitespace-nowrap">{doctorNameTokens[doctorNameTokens.length - 1]}</span>
+      </>
+    ) : (
+      DOCTOR_FULL_NAME
+    );
 
   const scrollReviews = (direction: 'left' | 'right') => {
     if (reviewsContainerRef.current) {
@@ -289,20 +304,27 @@ export const HomePage: React.FC = () => {
          ======================================================== */}
       <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg-alt)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+          {/* Mobile-only section heading above portrait (< 768px) */}
+          <Reveal variant="up" className="md:hidden mb-6">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal tracking-tight">
+              {DOCTOR_SECTION_LABEL}
+            </h2>
+          </Reveal>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Doctor Portrait & Fast Facts Card */}
             <div className="lg:col-span-5 flex flex-col gap-5 self-start">
               <Reveal variant="image" className="w-full">
                 <ClinicPhoto
                   src={CLINIC_CONFIG.doctorPhoto}
-                  alt="Dr. Mayura seated in her consultation room"
+                  alt={`${DOCTOR_FULL_NAME} seated in her consultation room`}
                   width={720}
                   height={960}
                   aspect="3:4"
                   loading="lazy"
                   objectPosition={DOCTOR_PORTRAIT_POSITION}
                   className="w-full max-h-[520px] self-start rounded-xl"
-                  fallbackLabel="Dr. Mayura"
+                  fallbackLabel={DOCTOR_FULL_NAME}
                   fallbackSublabel={DOCTOR_TITLE}
                 />
               </Reveal>
@@ -314,9 +336,19 @@ export const HomePage: React.FC = () => {
                     <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">Specialization</span>
                     <span className="font-medium text-[var(--ink)]">Cosmetology & Trichology</span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">Qualifications</span>
-                    <span className="font-medium text-[var(--ink)]">BHMS, CCH & CGO, CCMP</span>
+                  <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-2.5">
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold shrink-0">Qualifications</span>
+                    <span className="font-medium text-[var(--ink)] text-right">
+                      {DOCTOR_QUALIFICATIONS.split(/,\s+/).map((part, idx, arr) => (
+                        <React.Fragment key={part}>
+                          <span className="inline-block whitespace-nowrap">
+                            {part}
+                            {idx < arr.length - 1 ? ',' : ''}
+                          </span>
+                          {idx < arr.length - 1 ? ' ' : null}
+                        </React.Fragment>
+                      ))}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5">
                     <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">Consultation</span>
@@ -345,23 +377,42 @@ export const HomePage: React.FC = () => {
 
             {/* Right: Rich Narrative & Consultation Pillars */}
             <div className="lg:col-span-7 flex flex-col gap-6">
-              <Reveal variant="right" staggerIndex={0}>
-                <span className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold block mb-1">
-                  About your practitioner
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[var(--ink)] font-normal tracking-tight">
-                  Meet {CLINIC_CONFIG.doctorName}
-                </h2>
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-[var(--ink-soft)]">
-                  <span className="font-medium text-[var(--ink)]">{DOCTOR_TITLE}</span>
-                  {Boolean(DOCTOR_QUALIFICATIONS) && (
-                    <>
-                      <span className="text-[var(--ink-soft)]">·</span>
-                      <span className="font-mono text-xs text-[var(--ink-soft)]">{DOCTOR_QUALIFICATIONS}</span>
-                    </>
-                  )}
+              <div>
+                {/* Mobile-only full name heading (< 768px; desktop block is display:none) */}
+                <Reveal variant="right" staggerIndex={0} className="md:hidden">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[var(--ink)] font-normal tracking-tight">
+                    {doctorFullNameNode}
+                  </h3>
+                </Reveal>
+
+                {/* Tablet & Desktop label + full name heading (>= 768px; mobile headings are display:none) */}
+                <div className="hidden md:block">
+                  <Reveal variant="fade">
+                    <p className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">
+                      {DOCTOR_SECTION_LABEL}
+                    </p>
+                  </Reveal>
+                  <RevealLines
+                    as="h2"
+                    baseDelay={70}
+                    className="font-serif text-[length:clamp(2.25rem,4vw,3rem)] leading-[1.15] text-[var(--ink)] font-normal tracking-tight lg:whitespace-nowrap"
+                    lines={[doctorFullNameNode]}
+                  />
                 </div>
-              </Reveal>
+
+                {/* Title & qualifications line — unchanged spacing (mt-2) */}
+                <Reveal variant="right" staggerIndex={0}>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-[var(--ink-soft)]">
+                    <span className="font-medium text-[var(--ink)]">{DOCTOR_TITLE}</span>
+                    {Boolean(DOCTOR_QUALIFICATIONS_FULL) && (
+                      <>
+                        <span className="text-[var(--ink-soft)]">·</span>
+                        <span className="font-mono text-xs text-[var(--ink-soft)]">{DOCTOR_QUALIFICATIONS_FULL}</span>
+                      </>
+                    )}
+                  </div>
+                </Reveal>
+              </div>
 
               {/* Narrative paragraphs */}
               <div className="space-y-4 text-base text-[var(--ink-soft)] leading-relaxed">
@@ -748,19 +799,34 @@ export const HomePage: React.FC = () => {
           <p className="text-sm text-[var(--on-deep-soft)] max-w-lg leading-relaxed">
             Appointments run {CLINIC_HOURS_SUMMARY_LINES.join(', ')}. Book your slot online or send us a WhatsApp message to check availability.
           </p>
-          <div className="flex flex-wrap justify-center items-center gap-4 pt-2">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
             <AppLink
               to="/book"
-              className="motion-btn px-6 py-3.5 text-xs font-semibold tracking-wider uppercase bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--bg-alt)] transition-colors border border-[var(--bg)] rounded-xl"
+              className="motion-btn min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap px-6 py-3 text-xs font-semibold tracking-wider uppercase bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--bg-alt)] transition-colors border border-[var(--bg)] rounded-xl"
             >
               Book an appointment
             </AppLink>
-            <a
-              href={`tel:${CLINIC_CONFIG.phoneTel}`}
-              className="motion-btn px-6 py-3.5 text-xs font-medium tracking-wider text-[var(--on-deep)] border border-[var(--line-deep)] bg-transparent hover:bg-[var(--line-deep)] transition-colors rounded-xl"
-            >
-              Call {CLINIC_CONFIG.phoneDisplay}
-            </a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-2.5">
+              {CLINIC_CONFIG.phones.map((phone, idx) => (
+                <React.Fragment key={phone.tel}>
+                  {idx > 0 && (
+                    <span
+                      className="hidden sm:inline text-xs font-light text-[var(--on-deep-soft)] px-1"
+                      aria-hidden="true"
+                    >
+                      or
+                    </span>
+                  )}
+                  <a
+                    href={`tel:${phone.tel}`}
+                    aria-label={`Call ${phone.display}`}
+                    className="motion-btn min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap px-6 py-3 text-xs font-medium tracking-wider tabular-nums text-[var(--on-deep)] border border-[var(--line-deep)] bg-transparent hover:bg-[var(--line-deep)] transition-colors rounded-xl"
+                  >
+                    Call {phone.display}
+                  </a>
+                </React.Fragment>
+              ))}
+            </div>
           </div>
           <div className="pt-4 text-xs text-[var(--on-deep-soft)]">
             <span>{CLINIC_CONFIG.address.shop}, {CLINIC_CONFIG.address.street}, {CLINIC_CONFIG.address.city}</span>

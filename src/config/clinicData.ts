@@ -12,8 +12,18 @@ import {
 
 export const SITE_URL = "https://www.example.com";
 
-export const PHONE_DISPLAY = "+91 84460 50804";
-export const PHONE_TEL = "+918446050804";
+export interface ClinicPhone {
+  display: string;
+  tel: string;
+}
+
+export const PHONES: readonly ClinicPhone[] = [
+  { display: "+91 93701 30435", tel: "+919370130435" }, // primary
+  { display: "+91 84460 50804", tel: "+918446050804" }, // second
+];
+
+export const PHONE_DISPLAY = PHONES[0].display;
+export const PHONE_TEL = PHONES[0].tel;
 export const WHATSAPP_NUMBER = "918446050804";
 
 export const CLINIC_HOURS: ClinicHoursMap = {
@@ -34,8 +44,11 @@ export const CLINIC_WEEKLY_SCHEDULE = getWeeklyScheduleRows(CLINIC_HOURS);
 export const LAB_NAME = "Rudhira Pathology Lab";
 export const CLINIC_BOARD_NAME = "Skin, Hair & General Health Clinic";
 
+export const DOCTOR_SECTION_LABEL: string = "Meet Dr. Mayura";
+export const DOCTOR_FULL_NAME: string = "Dr. Mayura Tekade";
 export const DOCTOR_TITLE: string = "Cosmetologist and Trichologist";
-export const DOCTOR_QUALIFICATIONS: string = "BHMS, CCH, CGO, CCMP, Cosmetology (ICLHM), Clinical Nutrition (VLCC)";
+export const DOCTOR_QUALIFICATIONS: string = "BHMS, CCH & CGO, CCMP, Cosmetology";
+export const DOCTOR_QUALIFICATIONS_FULL: string = "BHMS, CCH, CGO, CCMP, Cosmetology (ICLHM), Clinical Nutrition (VLCC)";
 export const DOCTOR_QUALIFICATIONS_SHORT: string = "BHMS (Nagpur, 2002) · CCH & CGO (2014) · CCMP (2025) · Cosmetology (2025) · Clinical Nutrition (2013)";
 export const DOCTOR_PORTRAIT_POSITION: string = "50% 55%";
 
@@ -193,9 +206,11 @@ export const CLINIC_CONFIG = {
   clinicBoardName: CLINIC_BOARD_NAME,
   
   // Practitioner
+  doctorSectionLabel: DOCTOR_SECTION_LABEL,
+  doctorFullName: DOCTOR_FULL_NAME,
   doctorName: "Dr. Mayura",
   doctorTitle: DOCTOR_TITLE,
-  doctorQualifications: DOCTOR_QUALIFICATIONS,
+  doctorQualifications: DOCTOR_QUALIFICATIONS_FULL,
   doctorPortraitPosition: DOCTOR_PORTRAIT_POSITION,
   doctorPhoto: "/images/dr-mayura.webp",
   doctorIntroParagraphs: [
@@ -206,6 +221,7 @@ export const CLINIC_CONFIG = {
   ],
 
   // Contact & Location
+  phones: PHONES,
   phoneDisplay: PHONE_DISPLAY,
   phoneRaw: PHONE_TEL,
   phoneTel: PHONE_TEL,
