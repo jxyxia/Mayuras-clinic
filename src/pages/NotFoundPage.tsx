@@ -20,13 +20,13 @@ export const NotFoundPage: React.FC = () => {
         <div className="pt-2 flex flex-wrap justify-center items-center gap-4">
           <AppLink
             to="/"
-            className="px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors border border-[var(--accent)] rounded-xl"
+            className="px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen transition-colors border border-[var(--accent)] rounded-xl"
           >
             Back to Home
           </AppLink>
           <AppLink
             to="/book"
-            className="px-6 py-3.5 text-xs font-medium tracking-wider text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors rounded-xl"
+            className="px-6 py-3.5 text-xs font-medium tracking-wider text-[var(--ink)] border border-[var(--line-soft)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors rounded-2xl"
           >
             Book Appointment
           </AppLink>

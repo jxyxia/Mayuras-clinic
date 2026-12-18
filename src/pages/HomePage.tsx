@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   CLINIC_CONFIG,
   REVIEWS_DATA,
@@ -15,15 +15,17 @@ import {
   DOCTOR_PORTRAIT_POSITION,
   CLINIC_HOURS_SUMMARY_LINES,
 } from '../config/clinicData';
-import { DermoscopyMagnifier } from '../components/DermoscopyMagnifier';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { AppLink } from '../utils/router';
 import { Reveal, RevealLines } from '../components/Reveal';
-import { useReveal } from '../utils/motion';
+import { useReveal, useParallax } from '../utils/motion';
+import { ReviewsCarousel } from '../components/ReviewsCarousel';
+import { HeroCopy } from '../components/hero/HeroCopy';
+import { HeroLineArt } from '../components/hero/HeroLineArt';
 
 export const HomePage: React.FC = () => {
-  const reviewsContainerRef = useRef<HTMLDivElement>(null);
+  const { ref: portraitRef, offset: portraitOffset } = useParallax<HTMLDivElement>(20);
   const [isEducationModalOpen, setIsEducationModalOpen] = useState(false);
   const [concernFilter, setConcernFilter] = useState<'All' | 'Skin' | 'Hair'>('All');
   const { ref: visitStepsRef, revealed: visitStepsRevealed } = useReveal<HTMLDivElement>({ threshold: 0.15 });
@@ -45,108 +47,16 @@ export const HomePage: React.FC = () => {
       DOCTOR_FULL_NAME
     );
 
-  const scrollReviews = (direction: 'left' | 'right') => {
-    if (reviewsContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -380 : 380;
-      reviewsContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="relative min-h-screen">
       {/* ========================================================
           HERO SECTION: LOOK CLOSER (--bg)
          ======================================================== */}
-      <section className="pt-10 sm:pt-16 pb-16 sm:pb-24 border-b border-[var(--line)] bg-[var(--bg)]">
+      <section className="hero-section relative pt-10 sm:pt-16 pb-20 sm:pb-28 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Column: Headline & Overview */}
-            <div className="lg:col-span-6 flex flex-col items-start gap-6">
-              <Reveal variant="fade" delay={0} immediate>
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--detail)]" aria-hidden="true"></span>
-                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
-                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}, Pune</span>
-                </div>
-              </Reveal>
-
-              <RevealLines
-                as="h1"
-                immediate
-                baseDelay={60}
-                lineDelay={90}
-                className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[var(--ink)] font-normal tracking-tight leading-[1.12]"
-                lines={[
-                  'Skin and hair,',
-                  <span key="accent-line" className="italic font-serif text-[var(--accent)]">
-                    examined closely.
-                  </span>,
-                ]}
-              />
-
-              <Reveal variant="up" delay={180} immediate>
-                <p className="text-base sm:text-lg text-[var(--ink-soft)] leading-relaxed max-w-2xl font-normal">
-                  Mayura's Skin &amp; Hair Clinic is a skin, hair, and cosmetology clinic in{' '}
-                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
-                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>, Pune. We look closely at what is happening and run lab tests right here to find the cause.
-                </p>
-              </Reveal>
-
-              {/* Primary Actions */}
-              <Reveal variant="up" delay={250} immediate>
-                <div className="pt-2 flex flex-wrap items-center gap-6">
-                  <AppLink
-                    to="/book"
-                    className="motion-btn px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors border border-[var(--accent)] rounded-xl"
-                  >
-                    Book an appointment
-                  </AppLink>
-                  <AppLink
-                    to="/treatments"
-                    className="motion-link motion-btn group text-sm font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors underline decoration-[var(--accent)] decoration-1 underline-offset-4 inline-flex items-center gap-1.5"
-                  >
-                    <span>See treatments</span>
-                    <span className="btn-arrow">→</span>
-                  </AppLink>
-                </div>
-              </Reveal>
-
-              {/* Fast Clinic Details */}
-              <Reveal variant="up" delay={320} immediate className="w-full">
-                <div className="pt-6 border-t border-[var(--line)] w-full grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
-                  <div>
-                    <span className="text-[var(--ink-soft)] block">Clinic Hours</span>
-                    {CLINIC_HOURS_SUMMARY_LINES.map((line, idx) => (
-                      <span
-                        key={line}
-                        className={
-                          idx === 0
-                            ? 'font-medium text-[var(--ink)] text-xs sm:text-sm mt-0.5 block'
-                            : 'text-[11px] text-[var(--ink-soft)] mt-0.5 block'
-                        }
-                      >
-                        {line}
-                      </span>
-                    ))}
-                  </div>
-                  <div>
-                    <span className="text-[var(--ink-soft)] block">In-House Lab</span>
-                    <span className="font-medium text-[var(--ink)] text-sm mt-0.5 block">Blood & Skin Tests</span>
-                    <span className="text-[11px] text-[var(--ink-soft)]">Collected during visit</span>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1">
-                    <span className="text-[var(--ink-soft)] block">Google Rating</span>
-                    <span className="font-medium text-[var(--ink)] text-sm mt-0.5 block">4.9 ★ (16 reviews)</span>
-                    <span className="text-[11px] text-[var(--ink-soft)]">Verified patient care</span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Column: Magnifier Visual */}
-            <Reveal variant="scale" delay={140} immediate className="lg:col-span-6 w-full">
-              <DermoscopyMagnifier />
-            </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+            <HeroCopy />
+            <HeroLineArt />
           </div>
         </div>
       </section>
@@ -154,7 +64,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           WHAT MOST PATIENTS COME TO US FOR (--bg)
          ======================================================== */}
-      <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg)]">
+      <section className="py-20 sm:py-28 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Editorial Section Header + Interactive Skin / Hair Filter */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[var(--line)]">
@@ -175,8 +85,16 @@ export const HomePage: React.FC = () => {
               <div
                 role="group"
                 aria-label="Filter patient concerns by category"
-                className="inline-flex items-center p-1 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl"
+                className="relative grid grid-cols-3 items-center p-1 bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-xl"
               >
+                <span
+                  aria-hidden="true"
+                  className="filter-pill absolute top-1 bottom-1 left-1 rounded-lg bg-[var(--accent)]"
+                  style={{
+                    width: 'calc((100% - 0.5rem) / 3)',
+                    transform: `translate3d(${(['All', 'Skin', 'Hair'] as const).indexOf(concernFilter) * 100}%, 0, 0)`,
+                  }}
+                />
                 {(['All', 'Skin', 'Hair'] as const).map((tab) => {
                   const isSelected = concernFilter === tab;
                   const count =
@@ -189,9 +107,9 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() => setConcernFilter(tab)}
                       aria-pressed={isSelected}
-                      className={`px-3.5 py-2 min-h-[38px] text-xs font-semibold tracking-wide rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`relative z-10 px-3.5 py-2 min-h-[38px] text-xs font-semibold tracking-wide rounded-lg transition-colors duration-300 whitespace-nowrap cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                          ? 'text-[var(--accent-ink)]'
                           : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
                       }`}
                     >
@@ -232,7 +150,7 @@ export const HomePage: React.FC = () => {
                 >
                   <AppLink
                     to={`/book?treatment=${encodeURIComponent(item.bookingParam)}&concern=${encodeURIComponent(item.category)}`}
-                    className="motion-row motion-btn group h-full flex flex-col justify-between p-6 sm:p-7 bg-[var(--field)] border border-[var(--line)] hover:border-[var(--accent)] rounded-xl transition-colors"
+                    className="motion-row motion-btn group h-full flex flex-col justify-between p-6 sm:p-7 surface-card hover:border-[var(--accent)] rounded-2xl transition-colors"
                   >
                     <div>
                       {/* Top Index + Quiet Unboxed Category Metadata */}
@@ -243,7 +161,7 @@ export const HomePage: React.FC = () => {
                           </span>
                           <span className="block w-8 h-px bg-[var(--detail)]" aria-hidden="true" />
                         </div>
-                        <span className="text-[11px] uppercase tracking-widest text-[var(--secondary-ink)] font-semibold">
+                        <span className="text-xs uppercase tracking-widest text-[var(--secondary-ink)] font-semibold">
                           {item.category}
                         </span>
                       </div>
@@ -274,7 +192,7 @@ export const HomePage: React.FC = () => {
 
           {/* Quiet Editorial Clinical Guidance Strip */}
           <Reveal variant="up" delay={120} className="mt-8 sm:mt-10">
-            <div className="bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl px-6 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl px-6 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <p className="text-sm text-[var(--ink)] leading-relaxed max-w-2xl">
                 <span className="font-semibold">Not sure which treatment fits your concern?</span>{' '}
                 <span className="text-[var(--ink-soft)]">
@@ -291,7 +209,7 @@ export const HomePage: React.FC = () => {
                 </AppLink>
                 <AppLink
                   to="/book"
-                  className="motion-btn px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] rounded-xl inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="motion-btn px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen border border-[var(--accent)] rounded-xl inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
                   <span>Book a consultation</span>
                   <span className="btn-arrow">→</span>
@@ -305,7 +223,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           MEET DR. MAYURA SECTION (--bg-alt)
          ======================================================== */}
-      <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg-alt)]">
+      <section className="py-20 sm:py-28 bg-[var(--bg-alt)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Mobile-only section heading above portrait (< 768px) */}
           <Reveal variant="up" className="md:hidden mb-6">
@@ -317,7 +235,12 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Doctor Portrait & Fast Facts Card */}
             <div className="lg:col-span-5 flex flex-col gap-5 self-start">
-              <Reveal variant="image" className="w-full">
+              <div
+                ref={portraitRef}
+                className="w-full will-change-transform"
+                style={{ transform: `translate3d(0, ${portraitOffset}px, 0)` }}
+              >
+              <Reveal variant="image" className="w-full rounded-2xl overflow-hidden shadow-[var(--shadow-md)]">
                 <ClinicPhoto
                   src={CLINIC_CONFIG.doctorPhoto}
                   alt={`${DOCTOR_FULL_NAME} seated in her consultation room`}
@@ -331,16 +254,17 @@ export const HomePage: React.FC = () => {
                   fallbackSublabel={DOCTOR_TITLE}
                 />
               </Reveal>
+              </div>
 
               {/* Practice summary card */}
               <Reveal variant="up" delay={140}>
-                <div className="p-6 bg-[var(--field)] border border-[var(--line)] rounded-xl text-xs space-y-3">
+                <div className="p-6 surface-card rounded-2xl text-xs space-y-3">
                   <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">Specialization</span>
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-xs font-semibold">Specialization</span>
                     <span className="font-medium text-[var(--ink)]">Cosmetology & Trichology</span>
                   </div>
                   <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-2.5">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold shrink-0">Qualifications</span>
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-xs font-semibold shrink-0">Qualifications</span>
                     <span className="font-medium text-[var(--ink)] text-right">
                       {DOCTOR_QUALIFICATIONS.split(/,\s+/).map((part, idx, arr) => (
                         <React.Fragment key={part}>
@@ -354,11 +278,11 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">Consultation</span>
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-xs font-semibold">Consultation</span>
                     <span className="font-medium text-[var(--ink)]">Private, in-person (20 to 30 min)</span>
                   </div>
                   <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-2.5">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold shrink-0">Clinic Timings</span>
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-xs font-semibold shrink-0">Clinic Timings</span>
                     <span className="font-medium text-[var(--ink)] text-right">
                       {CLINIC_HOURS_SUMMARY_LINES.map((line, idx) => (
                         <span
@@ -371,7 +295,7 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-[11px] font-semibold">In-House Lab</span>
+                    <span className="text-[var(--ink-soft)] uppercase tracking-wider text-xs font-semibold">In-House Lab</span>
                     <span className="font-medium text-[var(--accent)]">Immediate sample collection</span>
                   </div>
                 </div>
@@ -429,8 +353,8 @@ export const HomePage: React.FC = () => {
               {/* 4 Pillars of Consultation */}
               <div className="pt-4 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
                 <Reveal variant="right" staggerIndex={0}>
-                  <div className="p-4 bg-[var(--field)] border border-[var(--line)] rounded-xl flex flex-col gap-1.5 h-full">
-                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 surface-card rounded-2xl flex flex-col gap-1.5 h-full">
+                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-xs">
                       <span className="shrink-0">
                         <span className="font-mono block">01</span>
                         <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
@@ -444,8 +368,8 @@ export const HomePage: React.FC = () => {
                 </Reveal>
 
                 <Reveal variant="right" staggerIndex={1}>
-                  <div className="p-4 bg-[var(--field)] border border-[var(--line)] rounded-xl flex flex-col gap-1.5 h-full">
-                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 surface-card rounded-2xl flex flex-col gap-1.5 h-full">
+                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-xs">
                       <span className="shrink-0">
                         <span className="font-mono block">02</span>
                         <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
@@ -459,8 +383,8 @@ export const HomePage: React.FC = () => {
                 </Reveal>
 
                 <Reveal variant="right" staggerIndex={2}>
-                  <div className="p-4 bg-[var(--field)] border border-[var(--line)] rounded-xl flex flex-col gap-1.5 h-full">
-                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 surface-card rounded-2xl flex flex-col gap-1.5 h-full">
+                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-xs">
                       <span className="shrink-0">
                         <span className="font-mono block">03</span>
                         <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
@@ -474,8 +398,8 @@ export const HomePage: React.FC = () => {
                 </Reveal>
 
                 <Reveal variant="right" staggerIndex={3}>
-                  <div className="p-4 bg-[var(--field)] border border-[var(--line)] rounded-xl flex flex-col gap-1.5 h-full">
-                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 surface-card rounded-2xl flex flex-col gap-1.5 h-full">
+                    <div className="flex items-start gap-2.5 text-[var(--accent)] font-semibold uppercase tracking-wider text-xs">
                       <span className="shrink-0">
                         <span className="font-mono block">04</span>
                         <span className="block w-10 h-px bg-[var(--detail)] mt-1" aria-hidden="true" />
@@ -491,9 +415,9 @@ export const HomePage: React.FC = () => {
 
               {/* Shorter educational qualifications strip below pillars */}
               <Reveal variant="up">
-                <div className="p-4 sm:p-5 bg-[var(--field)] border border-[var(--line)] rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 sm:p-5 surface-card rounded-2xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <span className="text-[11px] uppercase tracking-wider text-[var(--accent)] font-semibold block mb-1">
+                    <span className="text-xs uppercase tracking-wider text-[var(--accent)] font-semibold block mb-1">
                       Educational Background & Qualifications
                     </span>
                     <p className="text-[var(--ink-soft)] leading-relaxed">
@@ -516,7 +440,7 @@ export const HomePage: React.FC = () => {
                 <div className="pt-2 flex flex-wrap items-center gap-6">
                   <AppLink
                     to="/book"
-                    className="motion-btn px-6 py-3 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors border border-[var(--accent)] rounded-xl inline-flex items-center gap-1.5"
+                    className="motion-btn px-6 py-3 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen transition-colors border border-[var(--accent)] rounded-xl inline-flex items-center gap-1.5"
                   >
                     <span>Schedule an appointment</span>
                     <span className="btn-arrow">→</span>
@@ -556,7 +480,7 @@ export const HomePage: React.FC = () => {
             >
               <div className="flex items-start justify-between border-b border-[var(--line)] pb-4 mb-6">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[var(--accent)] font-semibold block mb-1">
+                  <span className="text-xs uppercase tracking-wider text-[var(--accent)] font-semibold block mb-1">
                     Credentials & Training
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl text-[var(--ink)] font-normal tracking-tight">
@@ -587,7 +511,7 @@ export const HomePage: React.FC = () => {
                     <div className="text-xs font-semibold text-[var(--accent)] mb-1">
                       {item.fullTitle} · {item.institution}, {item.city}
                     </div>
-                    <p className="text-xs text-[var(--ink-soft)] leading-relaxed font-normal">
+                    <p className="text-sm text-[var(--ink-soft)] leading-relaxed font-normal">
                       {item.description}
                     </p>
                   </div>
@@ -605,7 +529,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsEducationModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen rounded-xl transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -623,7 +547,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           IN-HOUSE PATHOLOGY LAB BANNER (--bg)
          ======================================================== */}
-      <section className="py-16 sm:py-20 border-b border-[var(--line)] bg-[var(--bg)]">
+      <section className="py-16 sm:py-20 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Small 3:2 image beside text on desktop, below on mobile */}
@@ -659,7 +583,7 @@ export const HomePage: React.FC = () => {
             <Reveal variant="up" delay={100} className="order-3 lg:col-span-3 lg:text-right">
               <AppLink
                 to="/pathology-lab"
-                className="motion-btn inline-flex items-center gap-1.5 px-5 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors border border-[var(--accent)] rounded-xl"
+                className="motion-btn inline-flex items-center gap-1.5 px-5 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen transition-colors border border-[var(--accent)] rounded-xl"
               >
                 <span>Explore lab tests</span>
                 <span className="btn-arrow">→</span>
@@ -672,84 +596,33 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           PATIENT REVIEWS (--bg-alt)
          ======================================================== */}
-      <section id="reviews" className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg-alt)]">
+      <section id="reviews" className="py-20 sm:py-28 bg-[var(--bg-alt)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div>
-              <Reveal variant="fade" delay={0}>
-                <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">
-                  4.9 on Google, 16 reviews
-                </div>
-              </Reveal>
-              <Reveal variant="up" delay={70}>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal">
-                  From patients in{' '}
-                  <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
-                  <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span> and Pune
-                </h2>
-              </Reveal>
-            </div>
-
-            {/* Scroll buttons */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollReviews('left')}
-                className="motion-btn w-10 h-10 border border-[var(--line)] bg-[var(--field)] flex items-center justify-center text-[var(--ink)] hover:bg-[var(--bg)] transition-colors text-sm rounded-xl cursor-pointer"
-                aria-label="Previous review"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollReviews('right')}
-                className="motion-btn w-10 h-10 border border-[var(--line)] bg-[var(--field)] flex items-center justify-center text-[var(--ink)] hover:bg-[var(--bg)] transition-colors text-sm rounded-xl cursor-pointer"
-                aria-label="Next review"
-              >
-                →
-              </button>
-            </div>
-          </div>
-
-          {/* Horizontal Scroller of Editorial Quote Cards */}
-          <div
-            ref={reviewsContainerRef}
-            className="flex gap-6 overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory"
-          >
-            {REVIEWS_DATA.map((rev, idx) => (
-              <Reveal
-                key={rev.id}
-                variant="right"
-                staggerIndex={idx}
-                className="snap-start shrink-0 w-[300px] sm:w-[360px]"
-              >
-                <div className="h-full bg-[var(--field)] border border-[var(--line)] p-6 flex flex-col justify-between rounded-xl">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs text-[var(--accent)] tracking-widest font-mono">★★★★★</span>
-                      <span className="text-[11px] text-[var(--ink-soft)]">Google review</span>
-                    </div>
-                    <blockquote className="font-serif text-lg text-[var(--ink)] leading-relaxed italic mb-4">
-                      "{rev.comment}"
-                    </blockquote>
+          <ReviewsCarousel
+            header={
+              <>
+                <Reveal variant="fade" delay={0}>
+                  <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">
+                    4.9 on Google, 16 reviews
                   </div>
-                  <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--ink)]">{rev.author}</span>
-                    {rev.highlight && (
-                      <span className="text-[11px] text-[var(--ink-soft)]">{rev.highlight}</span>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+                </Reveal>
+                <Reveal variant="up" delay={70}>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal">
+                    From patients in{' '}
+                    <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
+                    <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span> and Pune
+                  </h2>
+                </Reveal>
+              </>
+            }
+          />
         </div>
       </section>
 
       {/* ========================================================
           HOW A VISIT WORKS (--bg)
          ======================================================== */}
-      <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[var(--bg)]">
+      <section className="py-20 sm:py-28 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <Reveal variant="up" className="max-w-xl mb-14">
             <h2 className="font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal">
@@ -782,7 +655,7 @@ export const HomePage: React.FC = () => {
                     <h3 className="font-serif text-xl text-[var(--ink)] font-normal">
                       {step.title}
                     </h3>
-                    <p className="text-xs text-[var(--ink-soft)] leading-relaxed mt-1">
+                    <p className="text-sm text-[var(--ink-soft)] leading-relaxed mt-1">
                       {step.description}
                     </p>
                   </div>
@@ -796,7 +669,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================
           FINAL CALL TO ACTION (--bg-deep)
          ======================================================== */}
-      <section className="band-deep py-20 sm:py-24 bg-[var(--bg-deep)] text-[var(--on-deep)]">
+      <section className="band-deep cta-glow relative overflow-hidden py-24 sm:py-28 bg-[var(--bg-deep)] text-[var(--on-deep)]">
         <Reveal variant="up" className="max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6">
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--on-deep)] font-normal">
             Consult with Dr. Mayura

@@ -242,7 +242,7 @@ const ResultPhotoCard: React.FC<ResultPhotoCardProps> = ({
             }
           }}
           aria-label={`Inspect ${photo.stage} photograph in full size`}
-          className={`relative w-full ${aspectClass} bg-[var(--bg)] border border-[var(--line)] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer transition-colors hover:border-[var(--accent)]`}
+          className={`relative w-full ${aspectClass} bg-[var(--bg)] border border-[var(--line-soft)] rounded-2xl overflow-hidden flex items-center justify-center cursor-pointer transition-colors hover:border-[var(--accent)]`}
         >
           {!hasError ? (
             <img
@@ -398,7 +398,7 @@ export const PatientResultsPage: React.FC = () => {
       {/* ========================================================
           A. PAGE INTRODUCTION (--bg)
          ======================================================== */}
-      <section className="py-12 sm:py-16 md:py-20 border-b border-[var(--line)] bg-[var(--bg)]">
+      <section className="py-12 sm:py-16 md:py-20 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="max-w-3xl">
             <Reveal variant="fade" delay={0} immediate>
@@ -444,7 +444,7 @@ export const PatientResultsPage: React.FC = () => {
       {/* ========================================================
           B. PATIENT BEFORE & AFTER GALLERY (--bg-alt)
          ======================================================== */}
-      <section className="py-16 sm:py-20 md:py-24 border-b border-[var(--line)] bg-[var(--bg-alt)]">
+      <section className="py-16 sm:py-20 md:py-24 bg-[var(--bg-alt)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Category Filter Tabs */}
           {categories.length > 2 && (
@@ -475,7 +475,7 @@ export const PatientResultsPage: React.FC = () => {
           <div key={activeCategory} className="space-y-10 sm:space-y-12 min-h-[420px] motion-crossfade-250">
             {visibleCases.length === 0 ? (
               <Reveal variant="up" immediate>
-                <div className="py-16 text-center bg-[var(--field)] border border-[var(--line)] rounded-xl p-8">
+                <div className="py-16 text-center surface-card rounded-2xl p-8">
                   <p className="font-serif text-xl text-[var(--ink)]">
                     No documented cases are currently shown in this category.
                   </p>
@@ -486,7 +486,7 @@ export const PatientResultsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setActiveCategory('all')}
-                      className="motion-btn mt-4 px-4 py-2 text-xs uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold rounded-xl transition-colors cursor-pointer"
+                      className="motion-btn mt-4 px-4 py-2 text-xs uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen font-semibold rounded-xl transition-colors cursor-pointer"
                     >
                       Show all cases
                     </button>
@@ -502,7 +502,7 @@ export const PatientResultsPage: React.FC = () => {
                       '--row-delay': `${Math.min(caseIdx, 7) * 80}ms`,
                     } as React.CSSProperties
                   }
-                  className="motion-row-enter bg-[var(--field)] border border-[var(--line)] rounded-xl p-6 sm:p-8 lg:p-10"
+                  className="motion-row-enter surface-card rounded-2xl p-6 sm:p-8 lg:p-10"
                 >
                   {/* Case Header: index fades in first, text fields slide in staggered 70ms apart */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--line)]">
@@ -685,7 +685,7 @@ export const PatientResultsPage: React.FC = () => {
             <div className="flex-1 h-full max-h-[70vh] flex items-center justify-center min-w-0">
               <div
                 key={activePhoto.id}
-                className={`max-w-full max-h-[68vh] border border-[var(--line)] bg-[var(--bg-alt)] rounded-xl overflow-hidden flex items-center justify-center ${
+                className={`max-w-full max-h-[68vh] border border-[var(--line-soft)] bg-[var(--bg-alt)] rounded-2xl overflow-hidden flex items-center justify-center ${
                   slideDirection === 'next'
                     ? 'motion-slide-next'
                     : slideDirection === 'prev'

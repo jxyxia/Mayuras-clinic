@@ -10,6 +10,7 @@ import { GalleryPage } from './pages/GalleryPage';
 import { DietPage } from './pages/DietPage';
 import { PatientResultsPage } from './pages/PatientResultsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { TreatmentDetailPage, findTreatment } from './pages/TreatmentDetailPage';
 import {
   CLINIC_HOURS,
   CLINIC_HOURS_SUMMARY_LINES,
@@ -71,6 +72,23 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description: `Book an in-person consultation or lab test with Dr. Mayura at Kamthe Nagar, Yewalewadi Road, Pune. ${CLINIC_HOURS_SUMMARY_LINES.join('. ')}.`,
   },
 };
+
+const TREATMENT_PATH_PREFIX = '/treatments/';
+
+function treatmentIdFromPath(pathname: string): string | null {
+  return pathname.startsWith(TREATMENT_PATH_PREFIX) ? pathname.slice(TREATMENT_PATH_PREFIX.length) : null;
+}
+
+function seoForPath(pathname: string): RouteSeoMeta | undefined {
+  if (ROUTE_SEO[pathname]) return ROUTE_SEO[pathname];
+  const id = treatmentIdFromPath(pathname);
+  const treatment = id ? findTreatment(id) : undefined;
+  if (!treatment) return undefined;
+  return {
+    title: `${treatment.name} in Kamthe Nagar, Pune – Mayura's Skin & Hair Clinic`,
+    description: `${treatment.summary} In-person consultation with Dr. Mayura at Kamthe Nagar, Yewalewadi Road, Pune.`,
+  };
+}
 
 const NOT_FOUND_SEO: RouteSeoMeta = {
   title: "Page Not Found – Mayura's Skin & Hair Clinic",
@@ -135,7 +153,7 @@ const AppShell: React.FC = () => {
   // Update document title, meta description, canonical link, Open Graph, Twitter Card, and robots on route changes
   useEffect(() => {
     const baseUrl = resolveBaseUrl();
-    const seo = ROUTE_SEO[pathname] || NOT_FOUND_SEO;
+    const seo = seoForPath(pathname) || NOT_FOUND_SEO;
     const normalizedPath = pathname === '/' ? '/' : pathname;
     const canonicalUrl = `${baseUrl}${normalizedPath}`;
     const ogImageUrl = `${baseUrl}${OG_IMAGE_PATH}`;
@@ -178,8 +196,11 @@ const AppShell: React.FC = () => {
         return <PatientResultsPage />;
       case '/book':
         return <BookPage />;
-      default:
+      default: {
+        const treatmentId = treatmentIdFromPath(pathname);
+        if (treatmentId) return <TreatmentDetailPage id={treatmentId} />;
         return <NotFoundPage />;
+      }
     }
   };
 

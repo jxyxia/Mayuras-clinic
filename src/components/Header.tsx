@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { CLINIC_CONFIG } from '../config/clinicData';
 import { AppLink } from '../utils/router';
 
@@ -11,6 +11,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   const [menuRendered, setMenuRendered] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number; visible: boolean }>({
+    left: 0,
+    width: 0,
+    visible: false,
+  });
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,18 +69,43 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     if (href === '/patient-results' && currentPath === '/results') {
       return true;
     }
+    if (href === '/treatments' && currentPath.startsWith('/treatments/')) {
+      return true;
+    }
     return currentPath === href;
   };
 
+  const activeHref = navLinks.find((link) => isActive(link.href))?.href ?? null;
+
+  // Slide one shared underline to the hovered link, or back to the active page
+  const placeIndicator = useCallback(() => {
+    const target = hoveredHref ?? activeHref;
+    const el = target ? linkRefs.current[target] : null;
+    if (!el || !navRef.current) {
+      setIndicator((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+    setIndicator({ left: el.offsetLeft, width: el.offsetWidth, visible: true });
+  }, [hoveredHref, activeHref]);
+
+  useLayoutEffect(() => {
+    placeIndicator();
+  }, [placeIndicator]);
+
+  useEffect(() => {
+    window.addEventListener('resize', placeIndicator);
+    // Fonts can change link widths after first paint
+    document.fonts?.ready.then(placeIndicator).catch(() => undefined);
+    return () => window.removeEventListener('resize', placeIndicator);
+  }, [placeIndicator]);
+
   return (
     <header
-      className={`header-load-fade sticky top-0 z-40 bg-[var(--bg)] border-b transition-[border-color] duration-[250ms] ease-[var(--ease-out)] ${
-        scrolled ? 'border-[var(--line)]' : 'border-transparent'
-      }`}
+      className={`header-load-fade header-frost sticky top-0 z-40 ${scrolled ? 'is-scrolled' : ''}`}
     >
       {/* Mobile Topmost Utility Bar (<640px): single-row deep band with location & phone */}
       <div className="sm:hidden band-deep border-b border-[var(--line-deep)] bg-[var(--bg-deep)] text-[var(--on-deep)]">
-        <div className="px-4 py-2.5 flex items-center justify-between gap-3 text-[11px] tracking-wider font-semibold">
+        <div className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs tracking-wider font-semibold">
           <div className="flex items-center gap-1.5 min-w-0">
             <svg
               className="w-3.5 h-3.5 shrink-0 text-[var(--detail)]"
@@ -112,13 +145,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
       </div>
 
       {/* Desktop & Tablet Top Utility Information Bar (>=640px) */}
-      <div className="hidden sm:block border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs text-[var(--ink)] font-semibold">
+      <div className="header-utility hidden sm:grid">
+      <div className="min-h-0 overflow-hidden border-b border-[var(--line-soft)] bg-[var(--bg-alt)]/80 text-xs text-[var(--ink)] font-semibold">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-[12px]">
           {/* Left: Timing Notice & Clinic Locality */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 text-center sm:text-left">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0 hidden sm:inline-block" aria-hidden="true" />
             <span>{CLINIC_CONFIG.timingsNotice}</span>
-            <span className="text-[var(--ink)] text-[10px]">·</span>
+            <span className="text-[var(--ink)] text-[11px]">·</span>
             <span>{CLINIC_CONFIG.locationFull}, Pune</span>
           </div>
 
@@ -127,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
             <div className="flex items-center gap-1.5">
               <span>Google Rating:</span>
               <span className="font-bold text-[var(--ink)]">4.9 / 5</span>
-              <span className="text-[11px]">(16 reviews)</span>
+              <span className="text-xs">(16 reviews)</span>
             </div>
             <span className="text-[var(--ink)]/30 hidden sm:inline" aria-hidden="true">|</span>
             <a
@@ -138,6 +172,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
             </a>
           </div>
         </div>
+      </div>
       </div>
 
       <div
@@ -155,39 +190,56 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               Skin & Hair Clinic
             </span>
           </div>
-          <span className="text-[11px] text-[var(--ink-soft)] font-normal tracking-wide">
+          <span className="text-xs text-[var(--ink-soft)] font-normal tracking-wide">
             {CLINIC_CONFIG.nameRegional}
           </span>
         </AppLink>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5">
+        <nav
+          ref={navRef}
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 relative"
+          onMouseLeave={() => setHoveredHref(null)}
+        >
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <AppLink
                 key={link.href}
+                ref={(el: HTMLAnchorElement | null) => {
+                  linkRefs.current[link.href] = el;
+                }}
                 to={link.href}
-                className={`text-[13px] xl:text-sm tracking-wide transition-colors relative py-1 whitespace-nowrap ${
-                  active
-                    ? 'text-[var(--ink)] font-semibold'
-                    : 'motion-link text-[var(--ink-soft)] hover:text-[var(--ink)] font-normal'
-                }`}
+                onMouseEnter={() => setHoveredHref(link.href)}
+                onFocus={() => setHoveredHref(link.href)}
+                onBlur={() => setHoveredHref(null)}
+                aria-current={active ? 'page' : undefined}
+                className={`text-[13px] xl:text-sm tracking-wide transition-colors duration-300 relative py-1.5 whitespace-nowrap ${
+                  active || hoveredHref === link.href
+                    ? 'text-[var(--ink)]'
+                    : 'text-[var(--ink-soft)]'
+                } ${active ? 'font-semibold' : 'font-normal'}`}
               >
                 {link.label}
-                {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[var(--accent)]" />
-                )}
               </AppLink>
             );
           })}
+          <span
+            aria-hidden="true"
+            className="nav-indicator"
+            style={{
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+              width: indicator.width,
+              opacity: indicator.visible ? 1 : 0,
+            }}
+          />
         </nav>
 
         {/* Right Action (visible on xl screens to avoid crowding at 1024px) */}
         <div className="hidden xl:flex items-center gap-3">
           <AppLink
             to="/book"
-            className="motion-btn px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] rounded-xl"
+            className="motion-btn px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen border border-[var(--accent)] rounded-xl"
           >
             Book appointment
           </AppLink>
@@ -270,13 +322,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               <AppLink
                 to="/book"
                 onClick={() => setMobileMenuOpen(false)}
-                className="motion-btn w-full text-center px-4 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl"
+                className="motion-btn w-full text-center px-4 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen rounded-xl"
               >
                 Book appointment
               </AppLink>
               <a
                 href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                className="motion-btn w-full text-center px-4 py-2.5 text-xs font-medium tracking-wider text-[var(--ink)] bg-[var(--field)] border border-[var(--line)] hover:bg-[var(--bg-alt)] rounded-xl"
+                className="motion-btn w-full text-center px-4 py-2.5 text-xs font-medium tracking-wider text-[var(--ink)] surface-card hover:bg-[var(--bg-alt)] rounded-2xl"
               >
                 Call {CLINIC_CONFIG.phoneDisplay}
               </a>

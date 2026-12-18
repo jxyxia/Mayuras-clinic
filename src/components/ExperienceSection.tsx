@@ -169,6 +169,10 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
   // Formats the animated number value without suffix
   const getAnimatedNumber = (stat: StatItem): string => {
+    // A rating counting up from 0.0 would briefly show a poor score: keep it fixed
+    if (stat.isDecimal) {
+      return stat.targetNumber.toFixed(1);
+    }
     if (progress === 1) {
       if (stat.isDecimal) {
         return stat.targetNumber.toFixed(1);
@@ -284,7 +288,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
                 {/* Context line in body font */}
                 <div
-                  className="text-[13px] leading-[1.45] max-sm:line-clamp-2 sm:text-xs sm:leading-relaxed text-[var(--ink-soft)] mt-1.5 font-normal"
+                  className="text-[13px] leading-[1.45] max-sm:line-clamp-2 sm:text-sm sm:leading-relaxed text-[var(--ink-soft)] mt-1.5 font-normal"
                   data-reveal="up"
                   data-revealed={hasAnimated ? 'true' : 'false'}
                   style={
@@ -312,7 +316,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                   >
                     {statContent}
                     <span className="inline-flex items-center min-h-[44px] sm:min-h-0 mt-1 sm:mt-2">
-                      <span className="motion-link inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[var(--accent)] hover:text-[var(--accent-hover)] font-semibold underline decoration-[var(--accent)] decoration-1 underline-offset-4">
+                      <span className="motion-link inline-flex items-center gap-1 text-xs uppercase tracking-wider text-[var(--accent)] hover:text-[var(--accent-hover)] font-semibold underline decoration-[var(--accent)] decoration-1 underline-offset-4">
                         <span>Explore treatments</span>
                         <span className="btn-arrow">→</span>
                       </span>

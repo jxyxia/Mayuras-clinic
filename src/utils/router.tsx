@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { flushSync } from 'react-dom';
 
 export interface RouterLocation {
   pathname: string;
@@ -70,6 +71,10 @@ export function redirectLegacyHashRoute(): void {
   window.history.replaceState(null, '', targetUrl);
 }
 
+function reducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function getWindowLocation(): RouterLocation {
   return {
     pathname: normalizePathname(window.location.pathname),
@@ -84,7 +89,7 @@ function scrollToHashElement(hash: string): boolean {
   const attemptScroll = (remainingAttempts: number) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
       return;
     }
     if (remainingAttempts > 0) {
@@ -95,26 +100,164 @@ function scrollToHashElement(hash: string): boolean {
   return true;
 }
 
+/* ------------------------------------------------------------------ *
+ * Page-change motion
+ * - Cross-fades pages with the browser's View Transitions API where it
+ *   exists; elsewhere the page swaps instantly (plus the CSS enter fade).
+ * - New pages always open at the top, instantly: no scrolling rush.
+ * - Back/forward returns to where you were on that page.
+ * - A treatment photo carries over between a card and its treatment page.
+ * ------------------------------------------------------------------ */
+
+type ViewTransitionLike = { finished: Promise<void> };
+type DocumentWithVT = Document & {
+  startViewTransition?: (update: () => void) => ViewTransitionLike;
+};
+
+const PHOTO_VT_NAME = 'treatment-photo';
+const scrollPositions = new Map<string, number>();
+let currentEntryKey = '';
+
+function newEntryKey(): string {
+  return Math.random().toString(36).slice(2, 10);
+}
+
+function entryKeyFromState(state: unknown): string | null {
+  return state && typeof state === 'object' && 'key' in state && typeof (state as { key: unknown }).key === 'string'
+    ? (state as { key: string }).key
+    : null;
+}
+
+function treatmentIdOf(pathname: string): string | null {
+  const m = /^\/treatments\/([^/]+)$/.exec(pathname);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+
+export function supportsViewTransitions(): boolean {
+  return typeof document !== 'undefined' && typeof (document as DocumentWithVT).startViewTransition === 'function';
+}
+
+function scrollInstantly(top: number) {
+  window.scrollTo({ top, left: 0, behavior: 'instant' as ScrollBehavior });
+  // Let scroll-dependent UI (the header's collapsed state) settle in this same frame,
+  // so nothing shifts after the new page appears.
+  flushSync(() => window.dispatchEvent(new Event('scroll')));
+  // The header may have changed height; scroll once more so the browser's
+  // scroll anchoring doesn't leave us a few pixels off the saved spot.
+  window.scrollTo({ top, left: 0, behavior: 'instant' as ScrollBehavior });
+}
+
+function findPhoto(id: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(`[data-vt-photo="${CSS.escape(id)}"]`);
+}
+
+function makeGlideCompositorOnly(pseudoElement: string) {
+  const anim = document
+    .getAnimations()
+    .find((a) => (a.effect as KeyframeEffect | null)?.pseudoElement === pseudoElement);
+  const effect = anim?.effect as KeyframeEffect | undefined;
+  if (!effect) return;
+  const frames = effect.getKeyframes();
+  if (frames.length < 2) return;
+  const from = frames[0];
+  const to = frames[frames.length - 1];
+  const fromWidth = parseFloat(String(from.width));
+  const toWidth = parseFloat(String(to.width));
+  if (!fromWidth || !toWidth || !from.transform || !to.transform) return;
+  const scale = fromWidth / toWidth;
+  effect.setKeyframes([
+    { transform: `${from.transform} scale(${scale})`, width: to.width, height: to.height },
+    { transform: to.transform, width: to.width, height: to.height },
+  ]);
+}
+
+/**
+ * Runs a page change. `update` must change the DOM synchronously (it is wrapped in flushSync).
+ */
+function runPageChange(fromPath: string, toPath: string, update: () => void, afterUpdate: () => void) {
+  const doc = document as DocumentWithVT;
+  const apply = () => {
+    flushSync(update);
+    afterUpdate();
+  };
+
+  if (!doc.startViewTransition || reducedMotion() || fromPath === toPath) {
+    apply();
+    return;
+  }
+
+  // Name the one photo that should glide between pages (old side first).
+  const photoId = treatmentIdOf(toPath) ?? treatmentIdOf(fromPath);
+  const oldPhoto = photoId ? findPhoto(photoId) : null;
+  const oldPhotoVisible =
+    !!oldPhoto && (() => {
+      const r = oldPhoto.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    })();
+  if (oldPhoto && oldPhotoVisible) oldPhoto.style.viewTransitionName = PHOTO_VT_NAME;
+  document.documentElement.dataset.vt = oldPhotoVisible ? 'photo' : 'page';
+
+  const transition = doc.startViewTransition(() => {
+    if (oldPhoto) oldPhoto.style.viewTransitionName = '';
+    apply();
+    if (photoId && oldPhotoVisible) {
+      const newPhoto = findPhoto(photoId);
+      if (newPhoto) newPhoto.style.viewTransitionName = PHOTO_VT_NAME;
+    }
+  });
+
+  // The browser animates the photo's width and height, which runs on the main thread
+  // and stutters whenever the new page is busy. Photos share one shape (16:10), so
+  // the same move can be done with transform alone, which the compositor runs smoothly.
+  if (oldPhotoVisible) {
+    transition.ready.then(() => makeGlideCompositorOnly(`::view-transition-group(${PHOTO_VT_NAME})`)).catch(() => {});
+  }
+
+  transition.finished.finally(() => {
+    document.querySelectorAll<HTMLElement>('[data-vt-photo]').forEach((el) => (el.style.viewTransitionName = ''));
+    delete document.documentElement.dataset.vt;
+  });
+}
+
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [location, setLocation] = useState<RouterLocation>(() => {
     redirectLegacyHashRoute();
     return getWindowLocation();
   });
+  const locationRef = useRef(location);
+  locationRef.current = location;
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    currentEntryKey = entryKeyFromState(window.history.state) ?? newEntryKey();
+    window.history.replaceState({ key: currentEntryKey }, '', window.location.href);
+    if (supportsViewTransitions()) document.documentElement.classList.add('has-vt');
+
     // Handle initial load with an in-page anchor hash (e.g. /book#credentials or /#reviews)
     if (window.location.hash && !window.location.hash.startsWith('#/')) {
       scrollToHashElement(window.location.hash);
     }
 
-    const handlePopState = () => {
+    const handlePopState = (event: PopStateEvent) => {
+      scrollPositions.set(currentEntryKey, window.scrollY);
+      currentEntryKey = entryKeyFromState(event.state) ?? newEntryKey();
       const next = getWindowLocation();
-      setLocation(next);
-      if (next.hash && !next.hash.startsWith('#/')) {
-        scrollToHashElement(next.hash);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      const fromPath = locationRef.current.pathname;
+      const savedTop = scrollPositions.get(currentEntryKey);
+
+      runPageChange(
+        fromPath,
+        next.pathname,
+        () => setLocation(next),
+        () => {
+          if (next.hash && !next.hash.startsWith('#/')) {
+            scrollToHashElement(next.hash);
+          } else if (fromPath !== next.pathname) {
+            scrollInstantly(savedTop ?? 0);
+          }
+        },
+      );
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -127,26 +270,32 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const nextSearch = url.search;
     const nextHash = url.hash;
     const nextFull = `${nextPathname}${nextSearch}${nextHash}`;
-
-    const currentFull = `${normalizePathname(window.location.pathname)}${window.location.search}${window.location.hash}`;
+    const fromPath = normalizePathname(window.location.pathname);
+    const currentFull = `${fromPath}${window.location.search}${window.location.hash}`;
+    const samePage = fromPath === nextPathname;
 
     if (options?.replace) {
-      window.history.replaceState(null, '', nextFull);
+      window.history.replaceState({ key: currentEntryKey }, '', nextFull);
     } else if (nextFull !== currentFull) {
-      window.history.pushState(null, '', nextFull);
+      scrollPositions.set(currentEntryKey, window.scrollY);
+      currentEntryKey = newEntryKey();
+      window.history.pushState({ key: currentEntryKey }, '', nextFull);
     }
 
-    setLocation({
-      pathname: nextPathname,
-      search: nextSearch,
-      hash: nextHash,
-    });
-
-    if (nextHash && !nextHash.startsWith('#/')) {
-      scrollToHashElement(nextHash);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    runPageChange(
+      fromPath,
+      nextPathname,
+      () => setLocation({ pathname: nextPathname, search: nextSearch, hash: nextHash }),
+      () => {
+        if (nextHash && !nextHash.startsWith('#/')) {
+          scrollToHashElement(nextHash);
+        } else if (samePage) {
+          window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        } else {
+          scrollInstantly(0);
+        }
+      },
+    );
   }, []);
 
   return (
@@ -167,6 +316,7 @@ export function useRouter(): RouterContextValue {
 interface AppLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   to: string;
   replace?: boolean;
+  ref?: React.Ref<HTMLAnchorElement>;
 }
 
 export const AppLink: React.FC<AppLinkProps> = ({

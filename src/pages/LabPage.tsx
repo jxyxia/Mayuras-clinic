@@ -61,7 +61,7 @@ export const LabPage: React.FC = () => {
               aspect="3:2"
               loading="lazy"
               objectPosition="center"
-              className="w-full max-h-[500px] rounded-xl"
+              className="photo-depth w-full max-h-[500px] rounded-2xl shadow-[var(--shadow-md)]"
               fallbackLabel="The Lab"
               fallbackSublabel="Pathology counter overview"
             />
@@ -82,11 +82,11 @@ export const LabPage: React.FC = () => {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--line)] bg-[var(--field)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] rounded-xl overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 surface-card divide-y sm:divide-y-0 sm:divide-x divide-[var(--line-soft)] rounded-2xl overflow-hidden">
             {/* 1. Haematology */}
             <Reveal variant="up" staggerIndex={0} className="p-5 flex flex-col justify-between">
               <div>
-                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--line)]">
+                <div className="motion-img-frame mb-4 overflow-hidden rounded-xl">
                   <ClinicPhoto
                     src="/images/lab-analyzer.webp"
                     alt="Haematology analyzer station"
@@ -103,7 +103,7 @@ export const LabPage: React.FC = () => {
                 <h3 className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
                   Haematology
                 </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
                   Automated counters for blood counts, hemoglobin levels, and platelet monitoring.
                 </p>
               </div>
@@ -116,7 +116,7 @@ export const LabPage: React.FC = () => {
               className="p-5 flex flex-col justify-between border-t sm:border-t-0 border-[var(--line)]"
             >
               <div>
-                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--line)]">
+                <div className="motion-img-frame mb-4 overflow-hidden rounded-xl">
                   <ClinicPhoto
                     src="/images/lab-biochemistry.webp"
                     alt="Biochemistry analyzer with sample racks"
@@ -133,7 +133,7 @@ export const LabPage: React.FC = () => {
                 <h3 className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
                   Biochemistry
                 </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
                   Precision photometric analyzer for sugar, lipids, liver and kidney tests.
                 </p>
               </div>
@@ -146,7 +146,7 @@ export const LabPage: React.FC = () => {
               className="p-5 flex flex-col justify-between border-t lg:border-t-0 border-[var(--line)]"
             >
               <div>
-                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--line)]">
+                <div className="motion-img-frame mb-4 overflow-hidden rounded-xl">
                   <ClinicPhoto
                     src="/images/lab-serology.webp"
                     alt="Serology testing bench and centrifuge"
@@ -163,7 +163,7 @@ export const LabPage: React.FC = () => {
                 <h3 className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
                   Serology
                 </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
                   Targeted evaluations for immunity and allergy markers, including antibody screening.
                 </p>
               </div>
@@ -176,7 +176,7 @@ export const LabPage: React.FC = () => {
               className="p-5 flex flex-col justify-between border-t lg:border-t-0 border-[var(--line)]"
             >
               <div>
-                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--line)]">
+                <div className="motion-img-frame mb-4 overflow-hidden rounded-xl">
                   <ClinicPhoto
                     src="/images/lab-serology.webp"
                     alt="Clinical pathology station and slide preparation"
@@ -193,7 +193,7 @@ export const LabPage: React.FC = () => {
                 <h3 className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
                   Clinical Pathology
                 </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
                   Centrifuge and microscope stations for urine and routine tests, as well as fungal skin scrapings.
                 </p>
               </div>
@@ -202,11 +202,11 @@ export const LabPage: React.FC = () => {
         </div>
 
         {/* "Before You Come" Guidance (--bg-alt, no box-in-box) */}
-        <Reveal variant="up" className="p-6 sm:p-8 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl mb-12">
+        <Reveal variant="up" className="p-6 sm:p-8 bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl mb-12">
           <h2 className="font-serif text-2xl text-[var(--ink)] font-normal mb-3">
             Before you come for sample collection
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[var(--ink-soft)] leading-relaxed pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-[var(--ink-soft)] leading-relaxed pt-2">
             <div>
               <strong className="block text-[var(--ink)] font-medium mb-1">Fasting Instructions</strong>
               Fasting for 8 to 10 hours is needed only for blood sugar, lipid profiles, and certain hormone tests. Drinking plain water is completely fine.
@@ -245,7 +245,7 @@ export const LabPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedTests([])}
-                  className="motion-link text-[11px] text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] cursor-pointer"
+                  className="motion-link text-xs text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] cursor-pointer"
                 >
                   Clear all
                 </button>
@@ -255,7 +255,7 @@ export const LabPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <AppLink
                 to={bookingUrl}
-                className="motion-btn inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors border border-[var(--accent)] rounded-xl"
+                className="motion-btn inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen transition-colors border border-[var(--accent)] rounded-xl"
               >
                 <span>
                   {selectedTests.length > 0 ? `Book selected tests (${selectedTests.length})` : 'Book a test'}
@@ -288,11 +288,11 @@ export const LabPage: React.FC = () => {
         </div>
 
         {/* Lab Tests Table */}
-        <div className="border border-[var(--line)] bg-[var(--field)] overflow-hidden mb-16 rounded-xl">
+        <div className="surface-card overflow-hidden mb-16 rounded-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="band-deep border-b border-[var(--line-deep)] bg-[var(--bg-deep)] text-[11px] uppercase tracking-wider text-[var(--on-deep)] font-semibold">
+                <tr className="band-deep border-b border-[var(--line-deep)] bg-[var(--bg-deep)] text-xs uppercase tracking-wider text-[var(--on-deep)] font-semibold">
                   <th className="py-3 px-4 w-12 text-center">Select</th>
                   <th className="py-3 px-4 min-w-[200px]">Test Name & Panel</th>
                   <th className="py-3 px-4 min-w-[280px]">What it checks</th>
@@ -360,16 +360,16 @@ export const LabPage: React.FC = () => {
                         <div className="row-title font-serif text-base text-[var(--ink)] font-medium">
                           {test.name}
                         </div>
-                        <div className="text-[11px] text-[var(--ink-soft)] mt-0.5">
+                        <div className="text-xs text-[var(--ink-soft)] mt-0.5">
                           {test.categoryLabel}
                         </div>
                       </td>
 
                       {/* What it checks */}
-                      <td className="py-3.5 px-4 text-xs text-[var(--ink-soft)] leading-relaxed">
+                      <td className="py-3.5 px-4 text-sm text-[var(--ink-soft)] leading-relaxed">
                         <p>{test.checks}</p>
                         {test.partnerLabNote && (
-                          <p className="text-[11px] text-[var(--accent)] mt-1 italic">
+                          <p className="text-xs text-[var(--accent)] mt-1 italic">
                             * {test.partnerLabNote}
                           </p>
                         )}
@@ -421,7 +421,7 @@ export const LabPage: React.FC = () => {
                     </span>
                   </button>
                   <AccordionContent isOpen={isOpen}>
-                    <div className="pt-2 pb-2 text-xs text-[var(--ink-soft)] leading-relaxed max-w-2xl">
+                    <div className="pt-2 pb-2 text-sm text-[var(--ink-soft)] leading-relaxed max-w-2xl">
                       {faq.a}
                     </div>
                   </AccordionContent>

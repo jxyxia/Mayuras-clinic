@@ -443,7 +443,7 @@ export const GalleryPage: React.FC = () => {
             <div className="flex-1 max-h-[70vh] flex flex-col items-center justify-center">
               <div
                 key={currentItem.id}
-                className={`max-w-full max-h-[62vh] relative border border-[var(--line)] bg-[var(--bg-alt)] overflow-hidden rounded-xl ${
+                className={`max-w-full max-h-[62vh] relative border border-[var(--line-soft)] bg-[var(--bg-alt)] overflow-hidden rounded-2xl ${
                   slideDirection === 'next'
                     ? 'motion-slide-next'
                     : slideDirection === 'prev'
@@ -559,7 +559,7 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
             openLightbox(index, e as unknown as React.MouseEvent<HTMLElement>);
           }
         }}
-        className={`motion-img-frame w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl cursor-pointer transition-all`}
+        className={`motion-img-frame w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl cursor-pointer transition-all`}
         aria-label={`View full image of ${item.slotLabel}`}
       >
         {!showPlaceholder ? (
@@ -600,10 +600,10 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
             <span className="font-serif text-lg text-[var(--ink)] font-normal tracking-tight">
               {item.slotLabel}
             </span>
-            <span className="text-[11px] text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
+            <span className="text-xs text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
               {item.sublabel}
             </span>
-            <span className="mt-4 text-[10px] uppercase tracking-widest text-[var(--accent)] font-semibold border-b border-[var(--accent)] pb-0.5 transition-colors">
+            <span className="mt-4 text-[11px] uppercase tracking-widest text-[var(--accent)] font-semibold border-b border-[var(--accent)] pb-0.5 transition-colors">
               Click to enlarge
             </span>
           </div>
@@ -614,7 +614,7 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
         <p className="font-normal tracking-normal text-[var(--ink-soft)] leading-relaxed">
           {item.caption}
         </p>
-        <span className="font-mono text-[11px] text-[var(--ink-soft)] shrink-0">
+        <span className="font-mono text-xs text-[var(--ink-soft)] shrink-0">
           {String(index + 1).padStart(2, '0')}
         </span>
       </div>
