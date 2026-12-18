@@ -221,8 +221,8 @@ const ResultPhotoCard: React.FC<ResultPhotoCardProps> = ({
       {/* Unboxed editorial stage label row */}
       <div className="flex items-baseline justify-between gap-4 pb-2 border-b border-[var(--line)]">
         <figcaption
-          className={`text-xs uppercase tracking-widest font-semibold ${
-            isHighlightedStage ? 'text-[var(--accent)]' : 'text-[var(--ink-soft)]'
+          className={`text-[15px] font-semibold ${
+            isHighlightedStage ? 'text-[var(--accent)]' : 'text-[var(--ink-mid)]'
           }`}
         >
           {photo.stage}
@@ -230,7 +230,7 @@ const ResultPhotoCard: React.FC<ResultPhotoCardProps> = ({
         <button
           type="button"
           onClick={(e) => onInspect(photo.id, e)}
-          className="motion-link text-xs text-[var(--ink-soft)] hover:text-[var(--accent)] underline decoration-[var(--line)] hover:decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="motion-link text-sm text-[var(--ink-mid)] hover:text-[var(--accent)] underline decoration-[var(--line)] hover:decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           View full size
         </button>
@@ -266,7 +266,7 @@ const ResultPhotoCard: React.FC<ResultPhotoCardProps> = ({
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--bg-alt)]">
               <span className="font-serif text-lg text-[var(--ink)]">{photo.stage}</span>
-              <span className="text-xs text-[var(--ink-soft)] mt-1">
+              <span className="text-xs text-[var(--ink-mid)] mt-1">
                 Photograph unavailable right now
               </span>
             </div>
@@ -408,35 +408,29 @@ export const PatientResultsPage: React.FC = () => {
       <section className="py-12 sm:py-16 md:py-20 bg-[var(--bg)]">
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="max-w-3xl">
-            <Reveal variant="fade" delay={0} immediate>
-              <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-3">
-                Patient Results
-              </div>
-            </Reveal>
-
             <RevealLines
               as="h1"
               immediate
               baseDelay={40}
               lineDelay={90}
-              className="font-serif text-4xl sm:text-5xl text-[var(--ink)] font-normal tracking-tight leading-[1.12] [text-wrap:balance]"
+              className="page-title"
               lines={[
                 'Real Results.',
-                <span key="confidence" className="italic text-[var(--accent)]">
+                <span key="confidence" className="text-[var(--accent)]">
                   Real Confidence.
                 </span>,
               ]}
             />
 
             <Reveal variant="up" delay={140} immediate>
-              <p className="text-base sm:text-lg text-[var(--ink-soft)] mt-5 leading-relaxed font-normal max-w-2xl">
+              <p className="page-lead">
                 Explore genuine before-and-after photographs from patient treatment journeys at Mayura&apos;s Skin &amp; Hair Clinic. Every treatment plan begins with a personal examination by Dr. Mayura to address the underlying cause calmly and methodically.
               </p>
             </Reveal>
 
             {/* Quiet unboxed editorial metadata — fades in 150ms after heading */}
             <Reveal variant="fade" delay={260} immediate>
-              <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--ink-soft)]">
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-[var(--ink-mid)]">
                 <span>Real patient photographs</span>
                 <span aria-hidden="true">·</span>
                 <span>Shared with patient consent</span>
@@ -455,25 +449,19 @@ export const PatientResultsPage: React.FC = () => {
         <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Category Filter Tabs */}
           {categories.length > 2 && (
-            <Reveal variant="up" immediate className="mb-10 pb-4 border-b border-[var(--line)]">
+            <Reveal variant="up" immediate className="mb-10">
               <div className="flex flex-wrap items-center gap-2">
-                {categories.map((cat) => {
-                  const isActive = activeCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setActiveCategory(cat.id)}
-                      className={`motion-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all border rounded-xl cursor-pointer ${
-                        isActive
-                          ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
-                          : 'bg-[var(--field)] text-[var(--ink-soft)] border-[var(--line)] hover:bg-[var(--bg)]'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  );
-                })}
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id)}
+                    aria-pressed={activeCategory === cat.id}
+                    className="pill"
+                  >
+                    {cat.label}
+                  </button>
+                ))}
               </div>
             </Reveal>
           )}
@@ -486,14 +474,14 @@ export const PatientResultsPage: React.FC = () => {
                   <p className="font-serif text-xl text-[var(--ink)]">
                     No documented cases are currently shown in this category.
                   </p>
-                  <p className="text-xs text-[var(--ink-soft)] mt-2">
+                  <p className="text-xs text-[var(--ink-mid)] mt-2">
                     Patient cases are shared only with explicit written consent.
                   </p>
                   {activeCategory !== 'all' && (
                     <button
                       type="button"
                       onClick={() => setActiveCategory('all')}
-                      className="motion-btn mt-4 px-4 py-2 text-xs uppercase tracking-wider text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen font-semibold rounded-xl transition-colors cursor-pointer"
+                      className="lens-btn lens-btn-sm mt-5"
                     >
                       Show all cases
                     </button>
@@ -509,35 +497,26 @@ export const PatientResultsPage: React.FC = () => {
                       '--row-delay': `${Math.min(caseIdx, 7) * 80}ms`,
                     } as React.CSSProperties
                   }
-                  className="motion-row-enter surface-card rounded-2xl p-6 sm:p-8 lg:p-10"
+                  className="motion-row-enter bg-[var(--field)] rounded-[28px] p-5 sm:p-8 lg:p-12"
                 >
                   {/* Case Header: index fades in first, text fields slide in staggered 70ms apart */}
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--line)]">
-                    <div className="flex items-start gap-4 sm:gap-6">
-                      <Reveal variant="fade" delay={0} className="pt-1 shrink-0">
-                        <span className="font-mono text-xs text-[var(--accent)] font-semibold block tabular-nums">
-                          {patientCase.number}
-                        </span>
-                        <span
-                          className="block w-10 h-px bg-[var(--detail)] mt-1"
-                          aria-hidden="true"
-                        />
-                      </Reveal>
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
                       <div>
                         <Reveal variant="right" delay={70}>
-                          <h2 className="font-serif text-2xl sm:text-3xl text-[var(--ink)] font-normal tracking-tight">
+                          <h2 className="section-title">
                             {patientCase.title}
                           </h2>
                         </Reveal>
                         <Reveal variant="right" delay={140}>
-                          <p className="text-sm text-[var(--ink-soft)] mt-1.5 leading-relaxed max-w-2xl">
+                          <p className="text-base text-[var(--ink-mid)] mt-2.5 leading-relaxed max-w-2xl">
                             {patientCase.summary}
                           </p>
                         </Reveal>
                       </div>
                     </div>
 
-                    <Reveal variant="right" delay={210} className="text-xs text-[var(--ink-soft)] sm:text-right shrink-0">
+                    <Reveal variant="right" delay={210} className="text-[15px] text-[var(--ink-mid)] sm:text-right shrink-0">
                       <span>{patientCase.category}</span>
                       <span className="mx-2" aria-hidden="true">·</span>
                       <span>
@@ -586,18 +565,12 @@ export const PatientResultsPage: React.FC = () => {
           {/* Clinical Authenticity Note */}
           <Reveal
             variant="up"
-            className="mt-12 pt-8 border-t border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[var(--ink-soft)]"
+            className="mt-14 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[15px] text-[var(--ink-mid)]"
           >
             <p className="max-w-3xl leading-relaxed">
               These photographs show real patients treated at the clinic. Clinical response depends on individual skin type, underlying health factors, and adherence to the prescribed care plan.
             </p>
-            <AppLink
-              to="/treatments"
-              className="motion-link motion-btn text-xs font-medium text-[var(--ink)] hover:text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1"
-            >
-              <span>Explore skin &amp; hair treatments</span>
-              <span className="btn-arrow">→</span>
-            </AppLink>
+            <AppLink to="/treatments" className="quiet-link whitespace-nowrap">Explore skin &amp; hair treatments</AppLink>
           </Reveal>
         </div>
       </section>
@@ -607,7 +580,7 @@ export const PatientResultsPage: React.FC = () => {
          ======================================================== */}
       <section className="band-deep py-20 sm:py-24 bg-[var(--bg-deep)] text-[var(--on-deep)]">
         <Reveal variant="up" className="max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6">
-          <h2 className="font-serif text-3xl sm:text-4xl text-[var(--on-deep)] font-normal tracking-tight [text-wrap:balance]">
+          <h2 className="font-serif text-4xl sm:text-5xl leading-[1.1] text-[var(--on-deep)] font-normal">
             Begin with an in-person skin assessment
           </h2>
           <p className="text-sm sm:text-base text-[var(--on-deep-soft)] max-w-xl leading-relaxed">
@@ -616,13 +589,13 @@ export const PatientResultsPage: React.FC = () => {
           <div className="flex flex-wrap justify-center items-center gap-4 pt-2">
             <AppLink
               to="/book"
-              className="motion-btn px-6 py-3.5 text-xs font-semibold tracking-wider uppercase bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--bg-alt)] transition-colors border border-[var(--bg)] rounded-xl whitespace-nowrap"
+              className="lens-btn lens-btn-light"
             >
               Book a consultation
             </AppLink>
             <a
               href={`tel:${CLINIC_CONFIG.phoneTel}`}
-              className="motion-btn px-6 py-3.5 text-xs font-medium tracking-wider text-[var(--on-deep)] border border-[var(--line-deep)] bg-transparent hover:bg-[var(--line-deep)] transition-colors rounded-xl whitespace-nowrap"
+              className="lens-btn lens-btn-outline tabular-nums"
             >
               Call {CLINIC_CONFIG.phoneDisplay}
             </a>
@@ -645,18 +618,18 @@ export const PatientResultsPage: React.FC = () => {
         >
           {/* Top Bar */}
           <div className="max-w-5xl w-full mx-auto flex items-center justify-between pb-4 border-b border-[var(--line)]">
-            <div className="flex items-center gap-3 text-xs">
-              <span className="font-mono text-[var(--ink-soft)] tabular-nums">
-                {String(lightboxIndex + 1).padStart(2, '0')} / {String(ALL_LIGHTBOX_PHOTOS.length).padStart(2, '0')}
+            <div className="flex flex-wrap items-center gap-x-3 text-sm">
+              <span className="text-[var(--ink-mid)] tabular-nums">
+                {lightboxIndex + 1} of {ALL_LIGHTBOX_PHOTOS.length}
               </span>
               <span className="text-[var(--line)]" aria-hidden="true">|</span>
               <span className="font-medium text-[var(--ink)]">{activePhoto.caseTitle}</span>
-              <span className="text-[var(--ink-soft)]" aria-hidden="true">·</span>
+              <span className="text-[var(--ink-mid)]" aria-hidden="true">·</span>
               <span
-                className={`uppercase tracking-wider font-semibold ${
+                className={`font-semibold ${
                   activePhoto.stage === 'After Treatment' || activePhoto.stage === 'Before & After'
                     ? 'text-[var(--accent)]'
-                    : 'text-[var(--ink-soft)]'
+                    : 'text-[var(--ink-mid)]'
                 }`}
               >
                 {activePhoto.stage}
@@ -667,7 +640,7 @@ export const PatientResultsPage: React.FC = () => {
               ref={closeButtonRef}
               type="button"
               onClick={closeLightbox}
-              className="motion-btn p-2 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors cursor-pointer"
+              className="motion-btn p-2 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors cursor-pointer"
               aria-label="Close full-size viewer"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -681,7 +654,7 @@ export const PatientResultsPage: React.FC = () => {
             <button
               type="button"
               onClick={showPrev}
-              className="motion-btn p-2.5 sm:p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors shrink-0 cursor-pointer"
+              className="motion-btn p-2.5 sm:p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors shrink-0 cursor-pointer"
               aria-label="Previous patient photograph"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -718,7 +691,7 @@ export const PatientResultsPage: React.FC = () => {
             <button
               type="button"
               onClick={showNext}
-              className="motion-btn p-2.5 sm:p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors shrink-0 cursor-pointer"
+              className="motion-btn p-2.5 sm:p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors shrink-0 cursor-pointer"
               aria-label="Next patient photograph"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -732,7 +705,7 @@ export const PatientResultsPage: React.FC = () => {
             <p className="text-sm text-[var(--ink)]">
               {activePhoto.caseTitle} — {activePhoto.stage}
             </p>
-            <p className="text-xs text-[var(--ink-soft)] mt-1">
+            <p className="text-xs text-[var(--ink-mid)] mt-1">
               Use arrow keys or swipe to navigate · Esc to close
             </p>
           </div>

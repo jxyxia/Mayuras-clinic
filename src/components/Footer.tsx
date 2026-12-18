@@ -31,21 +31,21 @@ export const Footer: React.FC = () => {
               <span className="font-serif text-2xl font-medium tracking-tight text-[var(--on-deep)]">
                 Mayura's
               </span>
-              <span className="text-xs uppercase tracking-widest text-[var(--on-deep-soft)] font-medium">
+              <span className="text-sm text-[var(--on-deep-soft)]">
                 Skin & Hair Clinic
               </span>
             </div>
-            <p className="text-xs text-[var(--on-deep-soft)] font-normal">
+            <p className="text-sm text-[var(--on-deep-soft)] font-normal">
               {CLINIC_CONFIG.nameRegional}
             </p>
             <p className="text-sm text-[var(--on-deep-soft)] leading-relaxed mt-2">
               Cosmetology, hair care, and trichology. We look for underlying causes and carry out lab tests in our clinic.
             </p>
-            <div className="mt-2 text-xs text-[var(--on-deep-soft)] min-w-0">
+            <div className="mt-2 text-sm text-[var(--on-deep-soft)] min-w-0">
               <span className="font-medium text-[var(--on-deep)] block">{CLINIC_CONFIG.doctorName}</span>
               <span className="block">{CLINIC_CONFIG.doctorTitle}</span>
               {qualificationParts.length > 0 ? (
-                <p className="text-[var(--on-deep-soft)] text-[13px] leading-[1.5] sm:text-xs sm:leading-normal mt-1 sm:mt-0.5">
+                <p className="text-[var(--on-deep-soft)] text-sm leading-normal mt-1 sm:mt-0.5">
                   {qualificationParts.map((part, idx) => (
                     <React.Fragment key={part}>
                       <span className="inline-block whitespace-nowrap">
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
             staggerIndex={1}
             className="min-w-0 md:col-span-2 flex flex-col gap-2.5 sm:gap-3 pt-7 border-t border-[var(--line-deep)] sm:pt-0 sm:border-t-0"
           >
-            <span className="text-xs uppercase tracking-widest text-[var(--on-deep-soft)] font-semibold">
+            <span className="font-serif text-xl text-[var(--on-deep)]">
               Index
             </span>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:block sm:space-y-2 text-sm text-[var(--on-deep)]">
@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
             staggerIndex={2}
             className="min-w-0 md:col-span-3 flex flex-col gap-3 pt-7 border-t border-[var(--line-deep)] sm:pt-0 sm:border-t-0"
           >
-            <span className="text-xs uppercase tracking-widest text-[var(--on-deep-soft)] font-semibold">
+            <span className="font-serif text-xl text-[var(--on-deep)]">
               Clinic Location
             </span>
             <address className="not-italic text-sm text-[var(--on-deep-soft)] leading-relaxed">
@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
                 href={CLINIC_CONFIG.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] sm:min-h-0 inline-flex items-center text-xs text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] font-medium transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center text-sm text-[var(--on-deep)] hover:text-[var(--on-deep-soft)] font-medium transition-colors"
               >
                 <span className="motion-link underline decoration-[var(--on-deep)] decoration-1 underline-offset-4 inline-flex items-center gap-1">
                   <span>Get directions on Google Maps</span>
@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
             staggerIndex={3}
             className="min-w-0 md:col-span-3 flex flex-col gap-3 pt-7 border-t border-[var(--line-deep)] sm:pt-0 sm:border-t-0"
           >
-            <span className="text-xs uppercase tracking-widest text-[var(--on-deep-soft)] font-semibold">
+            <span className="font-serif text-xl text-[var(--on-deep)]">
               Hours & Inquiries
             </span>
             <div className="text-sm text-[var(--on-deep-soft)] leading-relaxed space-y-0.5">
@@ -131,13 +131,13 @@ export const Footer: React.FC = () => {
               {CLINIC_HOURS_SUMMARY_LINES.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <p className="text-xs text-[var(--on-deep)] font-sans pt-1">
+              <p className="text-sm text-[var(--on-deep)] font-sans pt-1">
                 {clinicStatus}
               </p>
             </div>
             <div className="pt-1 sm:pt-2 text-sm space-y-2 min-w-0">
               <div className="min-w-0">
-                <span className="text-xs text-[var(--on-deep-soft)] block mb-0.5">Phone:</span>
+                <span className="text-sm text-[var(--on-deep-soft)] block mb-0.5">Phone:</span>
                 <div className="flex flex-col items-start">
                   {CLINIC_CONFIG.phones.map((phone) => (
                     <a
@@ -159,19 +159,18 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Message on WhatsApp"
-                  className="motion-btn min-h-[48px] w-full sm:w-auto px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--on-deep)] border border-[var(--line-deep)] bg-transparent hover:bg-[var(--line-deep)] transition-colors rounded-xl inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="lens-btn lens-btn-sm lens-btn-outline w-full sm:w-auto"
                 >
-                  <span>Message on WhatsApp</span>
-                  <span className="btn-arrow">→</span>
+                  Message on WhatsApp
                 </a>
               </div>
               {/* Hidden while the config still holds the [CLIENT_EMAIL: ...] placeholder */}
               {!CLINIC_CONFIG.email.startsWith('[') && (
                 <div className="min-w-0 pt-1">
-                  <span className="text-xs text-[var(--on-deep-soft)]">Email: </span>
+                  <span className="text-sm text-[var(--on-deep-soft)]">Email: </span>
                   <a
                     href={`mailto:${CLINIC_CONFIG.email}`}
-                    className="motion-link text-xs text-[var(--on-deep)] max-sm:break-all"
+                    className="motion-link text-sm text-[var(--on-deep)] max-sm:break-all"
                   >
                     {CLINIC_CONFIG.email}
                   </a>
@@ -182,7 +181,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Disclaimer & Copyright */}
-        <Reveal variant="fade" delay={140} className="pt-6 sm:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[var(--on-deep-soft)] min-w-0">
+        <Reveal variant="fade" delay={140} className="pt-6 sm:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-[var(--on-deep-soft)] min-w-0">
           <p className="max-w-2xl leading-relaxed">
             Information on this site is for general awareness and does not replace a medical consultation. Treatment recommendations are made only after an in-person assessment.
           </p>

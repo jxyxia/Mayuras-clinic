@@ -331,20 +331,17 @@ export const BookPage: React.FC = () => {
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header Title */}
         <Reveal variant="up" immediate className="max-w-2xl mb-12">
-          <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-2">
-            Appointments & Location
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[var(--ink)] font-normal tracking-tight">
+          <h1 className="page-title">
             Book an Appointment
           </h1>
-          <p className="text-base text-[var(--ink-soft)] mt-4 leading-relaxed font-normal">
+          <p className="page-lead">
             Request an in-person consultation or lab test collection. We review requests promptly and confirm your appointment slot via WhatsApp and phone call.
           </p>
         </Reveal>
 
         {/* Compact Experience Stats Row */}
         <div className="mb-12">
-          <ExperienceSection variant="compact" className="rounded-xl" />
+          <ExperienceSection variant="compact" className="rounded-[28px] !border-0" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -355,7 +352,7 @@ export const BookPage: React.FC = () => {
             {submitted ? (
               /* Confirmation Screen */
               <Reveal variant="up" immediate>
-                <div className="bg-[var(--bg-alt)] border border-[var(--line-soft)] p-8 sm:p-10 flex flex-col gap-6 rounded-2xl">
+                <div className="bg-[var(--bg-alt)] p-6 sm:p-10 flex flex-col gap-6 rounded-[28px]">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[var(--accent-tint)] border border-[var(--accent)]/30 flex items-center justify-center text-[var(--accent)]">
                       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -373,41 +370,41 @@ export const BookPage: React.FC = () => {
                       <h2 className="font-serif text-2xl text-[var(--ink)]">
                         Request Prepared
                       </h2>
-                      <span className="text-xs text-[var(--ink-soft)]">
+                      <span className="text-sm text-[var(--ink-mid)]">
                         Appointment slot: {formData.date} at {formData.timeSlot}
                       </span>
                     </div>
                   </div>
 
                 {submissionFeedback && (
-                  <p className="text-sm text-[var(--ink-soft)] bg-[var(--field)] p-3 border border-[var(--line)] leading-relaxed rounded-lg">
+                  <p className="text-sm text-[var(--ink-mid)] bg-[var(--field)] p-3 border border-[var(--line)] leading-relaxed rounded-lg">
                     {submissionFeedback}
                   </p>
                 )}
 
                 {/* Recap */}
-                <div className="border-t border-b border-[var(--line)] py-4 space-y-2 text-xs text-[var(--ink-soft)]">
+                <div className="border-t border-b border-[var(--line)] py-4 space-y-2 text-sm text-[var(--ink-mid)]">
                   <div className="flex justify-between">
-                    <span className="text-[var(--ink-soft)]">Patient name:</span>
+                    <span className="text-[var(--ink-mid)]">Patient name:</span>
                     <strong className="text-[var(--ink)]">{formData.fullName}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--ink-soft)]">Contact phone:</span>
+                    <span className="text-[var(--ink-mid)]">Contact phone:</span>
                     <strong className="text-[var(--ink)]">{formData.phone}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--ink-soft)]">Concern:</span>
+                    <span className="text-[var(--ink-mid)]">Concern:</span>
                     <strong className="text-[var(--ink)]">{formData.concern}</strong>
                   </div>
                   {formData.selectedTests && (
                     <div className="flex justify-between">
-                      <span className="text-[var(--ink-soft)]">Selected tests:</span>
+                      <span className="text-[var(--ink-mid)]">Selected tests:</span>
                       <strong className="text-[var(--ink)] text-right max-w-xs">{formData.selectedTests}</strong>
                     </div>
                   )}
                   {formData.message && (
                     <div className="pt-2 border-t border-[var(--line)]">
-                      <span className="text-[var(--ink-soft)] block mb-1">Notes:</span>
+                      <span className="text-[var(--ink-mid)] block mb-1">Notes:</span>
                       <p className="italic text-[var(--ink)]">{formData.message}</p>
                     </div>
                   )}
@@ -419,13 +416,12 @@ export const BookPage: React.FC = () => {
                     href={whatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="motion-btn w-full text-center px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen border border-[var(--accent)] transition-colors flex items-center justify-center gap-2 rounded-xl"
+                    className="lens-btn w-full"
                   >
-                    <span>Open WhatsApp to Confirm Now</span>
-                    <span className="btn-arrow">→</span>
+                    Open WhatsApp to Confirm Now
                   </a>
 
-                  <p className="text-xs text-[var(--ink-soft)] text-center">
+                  <p className="text-sm text-[var(--ink-mid)] text-center">
                     If WhatsApp did not open automatically, click the button above to send your appointment details to the clinic.
                   </p>
                 </div>
@@ -434,7 +430,7 @@ export const BookPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="motion-link text-xs text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] cursor-pointer"
+                    className="motion-link text-sm text-[var(--accent)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] cursor-pointer"
                   >
                     Submit another request
                   </button>
@@ -447,20 +443,20 @@ export const BookPage: React.FC = () => {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="bg-[var(--bg-alt)] border border-[var(--line-soft)] p-6 sm:p-10 space-y-6 rounded-2xl"
+                  className="bg-[var(--bg-alt)] p-5 sm:p-10 space-y-6 rounded-[28px]"
                 >
-                  <div className="border-b border-[var(--line)] pb-4">
-                    <h2 className="font-serif text-2xl text-[var(--ink)]">
+                  <div>
+                    <h2 className="font-serif text-3xl text-[var(--ink)]">
                       Patient Information
                     </h2>
-                    <p className="text-xs text-[var(--ink-soft)] mt-1">
+                    <p className="text-base text-[var(--ink-mid)] mt-1">
                       Fill in your contact and timing preferences below.
                     </p>
                   </div>
 
                   {/* Full Name */}
                   <Reveal variant="up" staggerIndex={0} staggerStep={60}>
-                    <label htmlFor="fullName" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
+                    <label htmlFor="fullName" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
                       Full Name <span className="text-[var(--accent)]">*</span>
                     </label>
                     <div className="motion-field-wrap">
@@ -473,13 +469,13 @@ export const BookPage: React.FC = () => {
                           if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                         }}
                         placeholder="e.g. Aditi Sharma"
-                        className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
+                        className={`w-full px-4 py-3 bg-[var(--field)] border text-base text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
                           errors.fullName ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                         }`}
                       />
                     </div>
                     {errors.fullName && (
-                      <p className="motion-error-enter text-xs text-[var(--danger)] mt-1">{errors.fullName}</p>
+                      <p className="motion-error-enter text-sm text-[var(--danger)] mt-1.5">{errors.fullName}</p>
                     )}
                   </Reveal>
 
@@ -487,7 +483,7 @@ export const BookPage: React.FC = () => {
                   <Reveal variant="up" staggerIndex={1} staggerStep={60} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Phone */}
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
+                      <label htmlFor="phone" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
                         Phone Number <span className="text-[var(--accent)]">*</span>
                       </label>
                       <div className="motion-field-wrap">
@@ -500,22 +496,22 @@ export const BookPage: React.FC = () => {
                             if (errors.phone) setErrors({ ...errors, phone: undefined });
                           }}
                           placeholder="Enter 10-digit mobile number"
-                          className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
+                          className={`w-full px-4 py-3 bg-[var(--field)] border text-base text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
                             errors.phone ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                           }`}
                         />
                       </div>
                       {errors.phone ? (
-                        <p className="motion-error-enter text-xs text-[var(--danger)] mt-1">{errors.phone}</p>
+                        <p className="motion-error-enter text-sm text-[var(--danger)] mt-1.5">{errors.phone}</p>
                       ) : (
-                        <span className="text-[11px] text-[var(--ink-soft)] block mt-1">10-digit mobile number</span>
+                        <span className="text-sm text-[var(--ink-mid)] block mt-1.5">10-digit mobile number</span>
                       )}
                     </div>
 
                     {/* Email */}
                     <div>
-                      <label htmlFor="email" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
-                        Email Address <span className="text-[var(--ink-soft)] font-normal">(Optional)</span>
+                      <label htmlFor="email" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
+                        Email Address <span className="text-[var(--ink-mid)] font-normal">(Optional)</span>
                       </label>
                       <div className="motion-field-wrap">
                         <input
@@ -527,13 +523,13 @@ export const BookPage: React.FC = () => {
                             if (errors.email) setErrors({ ...errors, email: undefined });
                           }}
                           placeholder="e.g. aditi@example.com"
-                          className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
+                          className={`w-full px-4 py-3 bg-[var(--field)] border text-base text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
                             errors.email ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                           }`}
                         />
                       </div>
                       {errors.email && (
-                        <p className="motion-error-enter text-xs text-[var(--danger)] mt-1">{errors.email}</p>
+                        <p className="motion-error-enter text-sm text-[var(--danger)] mt-1.5">{errors.email}</p>
                       )}
                     </div>
                   </Reveal>
@@ -542,7 +538,7 @@ export const BookPage: React.FC = () => {
                   <Reveal variant="up" staggerIndex={2} staggerStep={60} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Date Picker */}
                     <div>
-                      <label htmlFor="date" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
+                      <label htmlFor="date" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
                         Preferred Date <span className="text-[var(--accent)]">*</span>
                       </label>
                       <div className="motion-field-wrap">
@@ -568,15 +564,15 @@ export const BookPage: React.FC = () => {
                               setErrors((prev) => ({ ...prev, date: undefined, timeSlot: undefined }));
                             }
                           }}
-                          className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
+                          className={`w-full px-4 py-3 bg-[var(--field)] border text-base text-[var(--ink)] focus:outline-none transition-colors rounded-xl ${
                             errors.date ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                           }`}
                         />
                       </div>
                       {errors.date ? (
-                        <p className="motion-error-enter text-xs text-[var(--danger)] mt-1">{errors.date}</p>
+                        <p className="motion-error-enter text-sm text-[var(--danger)] mt-1.5">{errors.date}</p>
                       ) : (
-                        <span className="text-[11px] text-[var(--ink-soft)] block mt-1">
+                        <span className="text-sm text-[var(--ink-mid)] block mt-1.5">
                           {CLINIC_HOURS_SUMMARY_LINES.join(' · ')}
                         </span>
                       )}
@@ -584,7 +580,7 @@ export const BookPage: React.FC = () => {
 
                     {/* Time Slot */}
                     <div>
-                      <label htmlFor="timeSlot" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
+                      <label htmlFor="timeSlot" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
                         Time Slot <span className="text-[var(--accent)]">*</span>
                       </label>
                       <div className="motion-field-wrap">
@@ -596,7 +592,7 @@ export const BookPage: React.FC = () => {
                             setFormData({ ...formData, timeSlot: e.target.value });
                             if (errors.timeSlot) setErrors({ ...errors, timeSlot: undefined });
                           }}
-                          className={`w-full px-4 py-2.5 bg-[var(--field)] border text-sm text-[var(--ink)] focus:outline-none transition-colors rounded-xl disabled:bg-[var(--bg)] disabled:text-[var(--ink-soft)] ${
+                          className={`w-full px-4 py-3 bg-[var(--field)] border text-base text-[var(--ink)] focus:outline-none transition-colors rounded-xl disabled:bg-[var(--bg)] disabled:text-[var(--ink-mid)] ${
                             errors.timeSlot ? 'border-[var(--danger)]' : 'border-[var(--line)] focus:border-[var(--accent)]'
                           }`}
                         >
@@ -615,9 +611,9 @@ export const BookPage: React.FC = () => {
                         </select>
                       </div>
                       {errors.timeSlot ? (
-                        <p className="motion-error-enter text-xs text-[var(--danger)] mt-1">{errors.timeSlot}</p>
+                        <p className="motion-error-enter text-sm text-[var(--danger)] mt-1.5">{errors.timeSlot}</p>
                       ) : (
-                        <span className="text-[11px] text-[var(--ink-soft)] block mt-1">
+                        <span className="text-sm text-[var(--ink-mid)] block mt-1.5">
                           {formData.date && availableSlots.length === 0
                             ? 'No remaining slots today. Please pick another date.'
                             : selectedDayHoursText}
@@ -628,7 +624,7 @@ export const BookPage: React.FC = () => {
 
                   {/* Concern dropdown */}
                   <Reveal variant="up" staggerIndex={3} staggerStep={60}>
-                    <label htmlFor="concern" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
+                    <label htmlFor="concern" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
                       What you need help with <span className="text-[var(--accent)]">*</span>
                     </label>
                     <div className="motion-field-wrap">
@@ -636,7 +632,7 @@ export const BookPage: React.FC = () => {
                         id="concern"
                         value={formData.concern}
                         onChange={(e) => setFormData({ ...formData, concern: e.target.value })}
-                        className="w-full px-4 py-2.5 surface-card text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-2xl"
+                        className="w-full px-4 py-3 bg-[var(--field)] border border-[var(--line)] text-base text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-2xl"
                       >
                         <option value="Skin">Skin Treatment (Acne, Melasma, Peels, Microblading, Laser)</option>
                         <option value="Hair">Hair Treatment (Hairfall, Dandruff, PRP, GFC, Alopecia)</option>
@@ -659,8 +655,8 @@ export const BookPage: React.FC = () => {
 
                   {/* Message */}
                   <Reveal variant="up" staggerIndex={4} staggerStep={60}>
-                    <label htmlFor="message" className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
-                      Notes or Symptoms <span className="text-[var(--ink-soft)] font-normal">(Optional)</span>
+                    <label htmlFor="message" className="block text-[15px] font-semibold text-[var(--ink)] mb-1.5">
+                      Notes or Symptoms <span className="text-[var(--ink-mid)] font-normal">(Optional)</span>
                     </label>
                     <div className="motion-field-wrap">
                       <textarea
@@ -669,7 +665,7 @@ export const BookPage: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Describe how long you have had this concern, or any previous treatments..."
-                        className="w-full px-4 py-2.5 surface-card text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-2xl"
+                        className="w-full px-4 py-3 bg-[var(--field)] border border-[var(--line)] text-base text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-2xl"
                       />
                     </div>
                   </Reveal>
@@ -679,18 +675,15 @@ export const BookPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="motion-btn w-full py-3.5 px-6 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen disabled:opacity-70 transition-colors border border-[var(--accent)] flex items-center justify-center gap-2 rounded-xl cursor-pointer"
+                      className="lens-btn w-full disabled:opacity-70"
                     >
                       {submitting ? (
                         <span className="motion-loading-calm">Processing...</span>
                       ) : (
-                        <>
-                          <span>Submit appointment request</span>
-                          <span className="btn-arrow">→</span>
-                        </>
+                        <span>Submit appointment request</span>
                       )}
                     </button>
-                    <p className="text-sm text-[var(--ink-soft)] text-center mt-2.5 leading-relaxed">
+                    <p className="text-sm text-[var(--ink-mid)] text-center mt-2.5 leading-relaxed">
                       Submitting forwards your request to the clinic and opens WhatsApp to confirm directly with our reception desk.
                     </p>
                   </Reveal>
@@ -705,10 +698,10 @@ export const BookPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-10">
             {/* Direct Contact */}
             <Reveal variant="up" className="pb-8 border-b border-[var(--line)]">
-              <h2 className="font-serif text-2xl text-[var(--ink)] font-normal mb-2">
+              <h2 className="font-serif text-3xl text-[var(--ink)] font-normal mb-2">
                 Prefer to call or message?
               </h2>
-              <p className="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">
+              <p className="text-base text-[var(--ink-mid)] leading-relaxed mb-6">
                 Our clinic team is available to assist with timing inquiries, directions, or immediate appointment confirmations.
               </p>
 
@@ -719,21 +712,20 @@ export const BookPage: React.FC = () => {
                     key={phone.tel}
                     href={`tel:${phone.tel}`}
                     aria-label={`Call ${phone.display}`}
-                    className="motion-btn min-h-[44px] w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-xl"
+                    className="motion-btn min-h-[52px] w-full py-3 px-5 text-sm font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-full"
                   >
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
-                      <span className="font-semibold text-sm tabular-nums whitespace-nowrap">
+                      <span className="font-semibold text-base tabular-nums whitespace-nowrap">
                         Call {phone.display}
                       </span>
                       {idx === 0 && (
-                        <span className="font-sans text-xs font-normal text-[var(--ink)]">
+                        <span className="font-sans text-sm font-normal text-[var(--ink)]">
                           {clinicStatus}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
+                    <span className="text-sm text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
                       <span>Direct call</span>
-                      <span className="btn-arrow">→</span>
                     </span>
                   </a>
                 ))}
@@ -743,15 +735,14 @@ export const BookPage: React.FC = () => {
                   href={`https://wa.me/${CLINIC_CONFIG.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="motion-btn min-h-[44px] w-full py-3 px-4 text-xs font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-xl"
+                  className="motion-btn min-h-[52px] w-full py-3 px-5 text-sm font-medium text-[var(--ink)] border border-[var(--line)] bg-[var(--field)] hover:bg-[var(--bg-alt)] transition-colors flex items-center justify-between gap-3 rounded-full"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
-                    <span className="font-semibold text-sm text-[var(--ink)]">Message on WhatsApp</span>
+                    <span className="font-semibold text-base text-[var(--ink)]">Message on WhatsApp</span>
                   </div>
-                  <span className="text-xs text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
+                  <span className="text-sm text-[var(--accent)] shrink-0 inline-flex items-center gap-1">
                     <span>Chat</span>
-                    <span className="btn-arrow">→</span>
                   </span>
                 </a>
               </div>
@@ -759,15 +750,15 @@ export const BookPage: React.FC = () => {
 
             {/* Clinic Timings */}
             <Reveal variant="up" delay={70} className="pb-8 border-b border-[var(--line)]">
-              <h3 className="font-serif text-xl text-[var(--ink)] font-normal mb-3">
+              <h3 className="font-serif text-2xl text-[var(--ink)] font-normal mb-3">
                 Clinic hours
               </h3>
 
-              <div className="divide-y divide-[var(--line)] text-xs">
+              <div className="divide-y divide-[var(--line)] text-base">
                 {CLINIC_CONFIG.timingsSchedule.map((t) => (
                   <div key={t.day} className="py-2 flex items-center justify-between">
                     <span className="text-[var(--ink)] font-medium">{t.day}</span>
-                    <span className="text-[var(--ink-soft)]">
+                    <span className="text-[var(--ink-mid)]">
                       {t.hours}
                     </span>
                   </div>
@@ -779,21 +770,21 @@ export const BookPage: React.FC = () => {
             <div>
               <Reveal variant="up">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-serif text-xl text-[var(--ink)] font-normal">
+                  <h3 className="font-serif text-2xl text-[var(--ink)] font-normal">
                     Location and directions
                   </h3>
                   <a
                     href={CLINIC_CONFIG.mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="motion-link text-xs text-[var(--accent)] font-medium underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] inline-flex items-center gap-1"
+                    className="motion-link text-sm text-[var(--accent)] font-medium underline decoration-[var(--accent)] decoration-1 underline-offset-4 hover:text-[var(--accent-hover)] inline-flex items-center gap-1"
                   >
                     <span>Get directions</span>
                     <span>↗</span>
                   </a>
                 </div>
 
-                <address className="not-italic text-sm text-[var(--ink-soft)] leading-relaxed mb-4">
+                <address className="not-italic text-sm text-[var(--ink-mid)] leading-relaxed mb-4">
                   <strong className="text-[var(--ink)]">{CLINIC_CONFIG.address.shop}</strong>,{' '}
                   <span className="sm:hidden">{CLINIC_CONFIG.locationShort}</span>
                   <span className="hidden sm:inline">{CLINIC_CONFIG.locationFull}</span>,{' '}
@@ -804,7 +795,7 @@ export const BookPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
                 {/* Storefront photo */}
                 <div className="sm:col-span-5 w-full max-w-[320px]">
-                  <Reveal variant="image">
+                  <Reveal variant="focus">
                     <ClinicPhoto
                       src="/images/clinic-storefront.webp"
                       sizes={SIZES.third}
@@ -814,19 +805,19 @@ export const BookPage: React.FC = () => {
                       aspect="4:5"
                       loading="lazy"
                       objectPosition="center"
-                      className="w-full rounded-xl"
+                      className="w-full !border-0 !rounded-[22px]"
                       fallbackLabel="Clinic entrance"
                       fallbackSublabel="Signboards at Nirman Square"
                     />
                   </Reveal>
-                  <p className="mt-2 text-xs text-[var(--ink-soft)] leading-snug">
+                  <p className="mt-2 text-sm text-[var(--ink-mid)] leading-snug">
                     Look for the blue lab board and the white clinic board above the entrance.
                   </p>
                 </div>
 
                 {/* Google Maps Embed — fades in on scroll, keeps loading="lazy" */}
                 <Reveal variant="fade" className="sm:col-span-7 w-full h-full min-h-[220px]">
-                  <div className="relative w-full h-56 sm:h-[260px] border border-[var(--line-soft)] overflow-hidden bg-[var(--bg-alt)] rounded-2xl">
+                  <div className="relative w-full h-56 sm:h-[260px] border border-[var(--line-soft)] overflow-hidden bg-[var(--bg-alt)] rounded-[22px]">
                     <iframe
                       title="Google Maps Location of Mayura's Skin & Hair Clinic"
                       src={CLINIC_CONFIG.mapsEmbedUrl}

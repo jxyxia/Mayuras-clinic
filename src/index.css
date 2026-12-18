@@ -82,44 +82,9 @@
     border: 1px solid var(--line-soft);
     box-shadow: var(--shadow-sm);
   }
-
-  /* Primary button: soft plum shadow and a gentle light sweep on hover */
-  .btn-sheen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--accent) 70%, transparent);
-  }
-
-  .btn-sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      color-mix(in srgb, #ffffff 22%, transparent) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    pointer-events: none;
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-sheen::after {
-    transition: transform 900ms var(--ease-out);
-  }
-
-  .btn-sheen:hover::after {
-    transform: translateX(120%);
-  }
-
-  .btn-sheen:hover {
-    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--accent) 80%, transparent);
-  }
-
   /* Interactive cards lift gently */
   .surface-card.motion-row,
   .motion-lift {
@@ -222,43 +187,6 @@
 .reviews-track {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-}
-
-/* Homepage concern filter: one pill glides between options */
-.filter-pill {
-  transition: transform 450ms var(--ease-out);
-  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 80%, transparent);
-}
-
-/* Closing call-to-action: soft light instead of flat plum */
-.cta-glow::before,
-.cta-glow::after {
-  content: '';
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  pointer-events: none;
-}
-
-.cta-glow::before {
-  width: 55%;
-  height: 120%;
-  top: -60%;
-  left: -10%;
-  background: color-mix(in srgb, #B0577F 38%, transparent);
-}
-
-.cta-glow::after {
-  width: 45%;
-  height: 110%;
-  bottom: -70%;
-  right: -8%;
-  background: color-mix(in srgb, var(--secondary) 30%, transparent);
-}
-
-.cta-glow > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Accessible focus state */
@@ -897,32 +825,6 @@ html[data-vt-layout]::view-transition-new(*) {
   animation-timing-function: var(--ease-out);
 }
 
-/* ========================================================
-   PHOTO DEPTH: large photos drift a few pixels inside their frame
-   as the page scrolls. Pure CSS (scroll-driven animation), so it
-   runs off the main thread; browsers without it show a still photo.
-   ======================================================== */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* The frame clips (overflow: hidden), which makes it a scroll container of its own,
-       so the timeline is taken from the frame's position on the page instead. */
-    .photo-depth {
-      view-timeline: --photo-depth block;
-    }
-    .photo-depth img {
-      scale: 1.08;
-      animation: photoDepth linear both;
-      animation-timeline: --photo-depth;
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-
-@keyframes photoDepth {
-  from { translate: 0 -3%; }
-  to { translate: 0 3%; }
-}
-
 /* Reduced motion: final state immediately, no transitions/animations except 150ms page opacity fade */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -968,11 +870,9 @@ html[data-vt-layout]::view-transition-new(*) {
   .motion-row,
   .motion-row .row-title,
   .motion-img-frame img,
-  .filter-pill,
   .nav-indicator,
   .header-utility,
   .header-frost,
-  .btn-sheen::after,
   .surface-card.motion-row,
   .motion-lift {
     transition: none !important;
