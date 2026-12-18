@@ -1,792 +1,265 @@
-import React, { useEffect, useState } from 'react';
-import { BodyZoneId, ZONE_LABELS } from '../config/dietData';
+import React, { useEffect, useRef, useState } from 'react';
+import { BodyZoneId } from '../config/dietData';
 import { useReveal } from '../utils/motion';
 
+/**
+ * Upper-body line drawing for the Diet Plans page. Each area has a faint
+ * resting state and a coloured "on" layer that fades in when the chosen plan
+ * supports it, then moves gently (the heart beats, blood flows, and so on).
+ * Movement pauses whenever the figure is off screen, so it costs nothing
+ * while the rest of the page scrolls. Styles are in pages/DietPage.css.
+ */
+
 interface DietFigureProps {
-  activeZonesPlanA: BodyZoneId[];
-  activeZonesPlanB?: BodyZoneId[];
-  isCompareMode?: boolean;
-  planAName?: string;
-  planBName?: string;
+  zones: BodyZoneId[];
+  /** Area being pointed at in the list: the others step back */
+  focusZone?: BodyZoneId | null;
   className?: string;
 }
 
-export const DietFigure: React.FC<DietFigureProps> = ({
-  activeZonesPlanA,
-  activeZonesPlanB = [],
-  isCompareMode = false,
-  planAName = 'Plan A',
-  planBName = 'Plan B',
-  className = '',
-}) => {
-  const [drawn, setDrawn] = useState(false);
-  const { ref: figureRevealRef, revealed: outlineRevealed } = useReveal<HTMLDivElement>({
-    threshold: 0.15,
-  });
+const W = 520;
+const H = 480;
+
+const CONTOUR =
+  'M118 466 C120 432 124 402 128 372 C136 320 140 274 148 230 C154 198 172 184 204 176 C224 170 239 164 239 150 L239 128 C229 118 220 104 219 86 C217 56 232 34 260 34 C288 34 303 56 301 86 C300 104 291 118 281 128 L281 150 C281 164 296 170 316 176 C348 184 366 198 372 230 C380 274 384 320 392 372 C396 402 400 432 402 466';
+const INNER_LINES = [
+  'M239 128 C246 138 253 143 260 143 C267 143 274 138 281 128',
+  'M180 250 C183 300 194 325 194 356 C192 390 180 420 176 466',
+  'M340 250 C337 300 326 325 326 356 C328 390 340 420 344 466',
+  'M180 250 C176 310 166 390 158 466',
+  'M340 250 C344 310 354 390 362 466',
+];
+
+// Centre-parted hair: a soft shape with strands that sweep out from the roots
+const HAIR_SHAPE =
+  'M215 92 C210 52 230 29 260 29 C290 29 310 52 305 92 C301 74 282 68 260 45 C238 68 219 74 215 92 Z';
+const HAIR = [-1, 1].flatMap((side) =>
+  [0, 1, 2, 3, 4].map((i) => {
+    const x = (offset: number) => (260 + side * offset).toFixed(1);
+    return `M${x(1)} ${30 + i * 3.6} C${x(24 - i * 2)} ${29 + i * 6.5} ${x(43 - i * 2)} ${48 + i * 5} ${x(44.5 - i * 2.2)} ${88 - i * 2.5}`;
+  }),
+);
+
+const THYROID =
+  'M257 160 C251 150 244 153 246 163 C248 172 255 172 260 166 C265 172 272 172 274 163 C276 153 269 150 263 160 C262 162 258 162 257 160 Z';
+const HEART =
+  'M274 258 C258 246 251 236 252 225 C253 214 267 211 274 222 C281 211 295 214 296 225 C297 236 290 246 274 258 Z';
+const LIVER =
+  'M210 296 C212 279 232 274 254 276 C270 277 282 280 290 285 C282 297 262 301 248 311 C236 321 222 325 215 317 C210 311 209 304 210 296 Z';
+const GUT =
+  'M232 344 H284 A10 10 0 0 1 284 364 H238 A10 10 0 0 0 238 384 H284 A10 10 0 0 1 284 404 H238 A10 10 0 0 0 238 424 H262';
+
+const RIBS = [0, 1, 2, 3, 4].flatMap((i) => {
+  const y = 200 + i * 19;
+  const w = i === 4 ? 57 : 44 + i * 5;
+  return [
+    `M254 ${y} C${254 - w * 0.6} ${y - 9} ${254 - w} ${y + 3} ${254 - w} ${y + 20}`,
+    `M266 ${y} C${266 + w * 0.6} ${y - 9} ${266 + w} ${y + 3} ${266 + w} ${y + 20}`,
+  ];
+});
+const COLLARBONES = ['M254 186 C236 180 214 184 194 190', 'M266 186 C284 180 306 184 326 190'];
+const SPINE = Array.from({ length: 11 }, (_, i) => 184 + i * 14);
+
+const VESSELS = [
+  'M274 220 C270 196 252 190 250 150 L249 128',
+  'M274 220 C278 198 270 180 271 150 L272 128',
+  'M274 222 C300 196 334 196 350 224 C360 262 366 330 376 456',
+  'M274 222 C246 194 186 196 170 224 C160 262 154 330 144 456',
+  'M274 250 C266 290 260 320 260 372 C258 400 226 420 212 462',
+  'M260 372 C262 400 294 420 308 462',
+];
+
+/** Where each label sits, and the point on the body its line leads to */
+const CALLOUTS: Record<BodyZoneId, { label: string; side: 'left' | 'right'; y: number; to: [number, number] }> = {
+  scalp: { label: 'Hair roots', side: 'right', y: 52, to: [294, 56] },
+  heart: { label: 'Heart', side: 'right', y: 196, to: [290, 232] },
+  blood: { label: 'Blood', side: 'right', y: 298, to: [365, 298] },
+  gut: { label: 'Digestion', side: 'right', y: 402, to: [292, 394] },
+  thyroid: { label: 'Thyroid', side: 'left', y: 78, to: [248, 160] },
+  skin: { label: 'Skin', side: 'left', y: 128, to: [186, 181] },
+  bones: { label: 'Bones', side: 'left', y: 216, to: [206, 236] },
+  liver: { label: 'Liver', side: 'left', y: 316, to: [224, 304] },
+};
+
+// Areas light up from head to hips
+const ORDER: BodyZoneId[] = ['scalp', 'skin', 'thyroid', 'bones', 'heart', 'blood', 'liver', 'gut'];
+
+export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null, className = '' }) => {
+  const { ref: revealRef, revealed } = useReveal<HTMLDivElement>({ threshold: 0.2 });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    // Check prefers-reduced-motion
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setLive(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-    if (prefersReducedMotion) {
-      setDrawn(true);
-      return;
-    }
-
-    // Trigger line drawing animation
-    setDrawn(false);
-    const timer = setTimeout(() => {
-      setDrawn(true);
-    }, 50);
-
-    return () => clearTimeout(timer);
-  }, [activeZonesPlanA, activeZonesPlanB, isCompareMode]);
-
-  // Color tokens
-  const ACCENT_COLOR = 'var(--accent)';
-  const ACCENT_FILL = 'var(--accent-tint)';
-  const SAGE_COLOR = 'var(--secondary)';
-  const SAGE_FILL = 'var(--secondary-tint)';
-  const SHARED_FILL = 'var(--shared-tint)';
-  const INACTIVE_STROKE = 'var(--line)';
-
-  // Zone status evaluation
-  const getZoneStatus = (zoneId: BodyZoneId) => {
-    const inA = activeZonesPlanA.includes(zoneId);
-    const inB = isCompareMode && activeZonesPlanB.includes(zoneId);
-
-    if (inA && inB) return 'shared';
-    if (inA) return 'planA';
-    if (inB) return 'planB';
-    return 'inactive';
+  const active = ORDER.filter((zone) => zones.includes(zone));
+  const zoneState = (id: BodyZoneId) => {
+    const on = revealed && zones.includes(id);
+    return {
+      'data-on': on,
+      'data-dim': on && focusZone !== null && focusZone !== id,
+      style: { '--zd': on ? `${active.indexOf(id) * 110}ms` : '0ms' } as React.CSSProperties,
+    };
   };
-
-  // Coordinates from the plate (x: 58, y: 225) to each zone center
-  const zoneCoords: Record<BodyZoneId, { x: number; y: number }> = {
-    scalp: { x: 180, y: 44 },
-    thyroid: { x: 180, y: 97 },
-    heart: { x: 194, y: 158 },
-    liver: { x: 168, y: 195 },
-    gut: { x: 180, y: 236 },
-    blood: { x: 180, y: 172 },
-    bones: { x: 180, y: 270 },
-    skin: { x: 218, y: 140 },
-  };
-
-  const plateOrigin = { x: 58, y: 225 };
-
-  // Generate connection paths from plate to active zones
-  const activeZoneList: BodyZoneId[] = Array.from(
-    new Set([...activeZonesPlanA, ...(isCompareMode ? activeZonesPlanB : [])])
-  );
 
   return (
-    <div ref={figureRevealRef} className={`flex flex-col items-center ${className}`}>
-      {/* SVG Canvas - Shape size & proportion NEVER change */}
-      <div className="w-full flex justify-center py-2">
+    <div ref={revealRef} className={className}>
+      <div ref={stageRef} className="diet-figure" data-drawn={revealed} data-live={live} aria-hidden="true">
         <svg
-          viewBox="0 0 320 520"
-          className="w-full max-w-[320px] max-h-[360px] lg:max-h-[500px] h-auto overflow-visible select-none"
-          role="img"
-          aria-label="Diagram of body zones supported by diet plans"
+          viewBox={`0 0 ${W} ${H}`}
+          className="block w-full h-auto"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <defs>
-            <style>
-              {`
-                .zone-trans {
-                  transition: fill 400ms ease-out, stroke 400ms ease-out, stroke-width 400ms ease-out;
-                }
-                .wire-path {
-                  transition: stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease-out;
-                }
-                .figure-outline-draw {
-                  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1), fill 400ms ease-out, stroke 400ms ease-out, stroke-width 400ms ease-out;
-                }
-                @media (prefers-reduced-motion: reduce) {
-                  .figure-outline-draw, .wire-path, .zone-trans {
-                    transition: none !important;
-                  }
-                }
-              `}
-            </style>
+            <linearGradient id="df-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0.87" stopColor="#fff" />
+              <stop offset="0.97" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <mask id="df-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+              <rect width={W} height={H} fill="url(#df-fade)" />
+            </mask>
           </defs>
 
-          {/* ========================================================
-              PLATE AND FORK (BESIDE THE FIGURE)
-             ======================================================== */}
-          <g id="diet-plate" aria-hidden="true">
-            {/* Outer plate rim */}
-            <circle
-              cx="38"
-              cy="225"
-              r="22"
-              fill="var(--field)"
-              stroke="var(--ink-soft)"
-              strokeWidth="1.25"
-            />
-            {/* Inner rim */}
-            <circle
-              cx="38"
-              cy="225"
-              r="15"
-              fill="none"
-              stroke="var(--line)"
-              strokeWidth="0.75"
-            />
-            {/* Center dot */}
-            <circle cx="38" cy="225" r="2.5" fill="var(--accent)" />
+          <g mask="url(#df-mask)">
+            <path d={`${CONTOUR} Z`} className="df-body" />
 
-            {/* Fork beside plate */}
-            <g transform="translate(64, 210)">
-              {/* Handle */}
-              <line
-                x1="0"
-                y1="30"
-                x2="0"
-                y2="12"
-                stroke="var(--ink-soft)"
-                strokeWidth="1"
-                strokeLinecap="round"
-              />
-              {/* Neck & Head */}
-              <path
-                d="M -3,12 C -3,7 3,7 3,12"
-                fill="none"
-                stroke="var(--ink-soft)"
-                strokeWidth="1"
-              />
-              {/* 3 Prongs */}
-              <line x1="-3" y1="7" x2="-3" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
-              <line x1="0" y1="7" x2="0" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
-              <line x1="3" y1="7" x2="3" y2="0" stroke="var(--ink-soft)" strokeWidth="1" />
+            <g {...zoneState('skin')}>
+              <g className="df-on">
+                <path d={CONTOUR} stroke="var(--df-warm)" strokeWidth="13" opacity="0.38" />
+                <path d={CONTOUR} strokeWidth="2.2" />
+                <path d={CONTOUR} pathLength={100} className="df-skin-glint" stroke="var(--field)" strokeWidth="3" />
+              </g>
+            </g>
+
+            <path d={CONTOUR} pathLength={1} className="df-line" />
+            {INNER_LINES.map((d) => (
+              <path key={d} d={d} pathLength={1} className="df-line df-line-late" />
+            ))}
+
+            <g {...zoneState('bones')} className="df-bones">
+              {(['df-off', 'df-on'] as const).map((layer) => (
+                <g key={layer} className={layer} strokeWidth={2.2}>
+                  {[...COLLARBONES, ...RIBS].map((d) => (
+                    <path key={d} d={d} />
+                  ))}
+                  {SPINE.map((y, i) => (
+                    <rect
+                      key={y}
+                      x="255"
+                      y={y}
+                      width="10"
+                      height="8"
+                      rx="3"
+                      className={layer === 'df-on' ? 'df-vertebra' : undefined}
+                      style={{ animationDelay: `${i * 90}ms` }}
+                    />
+                  ))}
+                </g>
+              ))}
+            </g>
+
+            <g {...zoneState('blood')}>
+              <g className="df-off">
+                {VESSELS.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+              <g className="df-on">
+                {VESSELS.map((d) => (
+                  <React.Fragment key={d}>
+                    <path d={d} stroke="var(--df-red)" strokeWidth="1.6" opacity="0.5" />
+                    <path d={d} className="df-flow" stroke="var(--df-red)" strokeWidth="3.4" />
+                  </React.Fragment>
+                ))}
+              </g>
+            </g>
+
+            <g {...zoneState('liver')}>
+              <path d={LIVER} className="df-off" />
+              <g className="df-on">
+                <path d={LIVER} className="df-organ df-breathe" />
+              </g>
+            </g>
+
+            <g {...zoneState('gut')}>
+              <path d={GUT} className="df-off" />
+              <g className="df-on">
+                <path d={GUT} strokeWidth="16" />
+                <path d={GUT} stroke="var(--df-fill)" strokeWidth="12.5" />
+                <path d={GUT} className="df-digest" strokeWidth="4.5" />
+              </g>
+            </g>
+
+            <g {...zoneState('heart')} className="df-heart">
+              <path d={HEART} className="df-off" />
+              <g className="df-on">
+                <circle cx="274" cy="234" r="24" className="df-pulse" />
+                <path d={HEART} className="df-organ df-beat" />
+              </g>
+            </g>
+
+            <g {...zoneState('thyroid')}>
+              <path d={THYROID} className="df-off" />
+              <g className="df-on">
+                <path d={THYROID} className="df-organ df-breathe" />
+              </g>
             </g>
           </g>
 
-          {/* ========================================================
-              CONNECTING LINES (DRAWN FROM PLATE TO ACTIVE ZONES)
-             ======================================================== */}
-          <g id="plate-connectors" aria-hidden="true">
-            {activeZoneList.map((zId) => {
-              const target = zoneCoords[zId];
-              const status = getZoneStatus(zId);
-              const strokeColor =
-                status === 'planB'
-                  ? SAGE_COLOR
-                  : ACCENT_COLOR;
-
-              // Smooth curve from plate to zone
-              const midX = (plateOrigin.x + target.x) / 2;
-              const pathData = `M ${plateOrigin.x},${plateOrigin.y} Q ${midX},${target.y} ${target.x},${target.y}`;
-
-              return (
+          <g {...zoneState('scalp')}>
+            <g className="df-on">
+              <path d={HAIR_SHAPE} fill="var(--df-fill)" stroke="none" />
+              {HAIR.map((d, i) => (
                 <path
-                  key={`wire-${zId}`}
-                  d={pathData}
-                  fill="none"
-                  stroke={strokeColor}
-                  strokeWidth="1.2"
-                  strokeDasharray="300"
-                  strokeDashoffset={drawn ? '0' : '300'}
-                  className="wire-path"
-                  opacity={drawn ? 0.75 : 0}
+                  key={d}
+                  d={d}
+                  pathLength={1}
+                  className="df-hair"
+                  style={{ '--hd': `${200 + i * 55}ms` } as React.CSSProperties}
                 />
-              );
-            })}
+              ))}
+            </g>
           </g>
 
-          {/* ========================================================
-              BODY SILHOUETTE (NEUTRAL, GENDERLESS, CALM LINE ART)
-              ZONE: SKIN (Whole body outline)
-             ======================================================== */}
-          {(() => {
-            const skinStatus = getZoneStatus('skin');
-            const isSkinActive = skinStatus !== 'inactive';
-            const skinStroke =
-              skinStatus === 'planB'
-                ? SAGE_COLOR
-                : isSkinActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const skinFill =
-              skinStatus === 'shared'
-                ? SHARED_FILL
-                : skinStatus === 'planA'
-                ? ACCENT_FILL
-                : skinStatus === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const skinStrokeWidth = isSkinActive ? 1.5 : 1;
-
+          {ORDER.map((id) => {
+            const { side, y, to } = CALLOUTS[id];
+            const x = side === 'left' ? 84 : W - 84;
+            const elbow = side === 'left' ? x + 18 : x - 18;
             return (
-              <g
-                id="skin"
-                className="zone-trans"
-                aria-label={`Skin (outer barrier): ${isSkinActive ? 'active' : 'inactive'}`}
-              >
-                {/* Dual stroke for shared status */}
-                {skinStatus === 'shared' && (
-                  <path
-                    d="
-                      M 180,24
-                      C 194,24 204,35 204,52
-                      C 204,68 195,80 188,84
-                      L 188,98
-                      C 200,102 218,107 228,114
-                      C 232,118 235,140 236,170
-                      L 238,220
-                      L 242,265
-                      C 242,275 239,285 236,290
-                      C 234,293 230,290 228,285
-                      L 225,250
-                      L 222,200
-                      C 220,185 218,175 214,165
-                      C 214,195 212,230 212,260
-                      C 212,280 208,340 205,380
-                      L 200,440
-                      L 196,485
-                      L 204,492
-                      L 192,492
-                      L 188,485
-                      L 186,430
-                      L 184,370
-                      L 181,305
-                      L 180,305
-                      L 179,305
-                      L 176,370
-                      L 174,430
-                      L 172,485
-                      L 168,492
-                      L 156,492
-                      L 164,485
-                      L 160,440
-                      L 155,380
-                      C 152,340 148,280 148,260
-                      C 148,230 146,195 146,165
-                      C 142,175 140,185 138,200
-                      L 135,250
-                      L 132,285
-                      C 130,290 126,293 124,290
-                      C 121,285 118,275 118,265
-                      L 122,220
-                      L 124,170
-                      C 125,140 128,118 132,114
-                      C 142,107 160,102 172,98
-                      L 172,84
-                      C 165,80 156,68 156,52
-                      C 156,35 166,24 180,24
-                      Z
-                    "
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="4 4"
-                    className="zone-trans"
-                  />
-                )}
-
-                {/* Primary full body outline */}
-                <path
-                  d="
-                    M 180,24
-                    C 194,24 204,35 204,52
-                    C 204,68 195,80 188,84
-                    L 188,98
-                    C 200,102 218,107 228,114
-                    C 232,118 235,140 236,170
-                    L 238,220
-                    L 242,265
-                    C 242,275 239,285 236,290
-                    C 234,293 230,290 228,285
-                    L 225,250
-                    L 222,200
-                    C 220,185 218,175 214,165
-                    C 214,195 212,230 212,260
-                    C 212,280 208,340 205,380
-                    L 200,440
-                    L 196,485
-                    L 204,492
-                    L 192,492
-                    L 188,485
-                    L 186,430
-                    L 184,370
-                    L 181,305
-                    L 180,305
-                    L 179,305
-                    L 176,370
-                    L 174,430
-                    L 172,485
-                    L 168,492
-                    L 156,492
-                    L 164,485
-                    L 160,440
-                    L 155,380
-                    C 152,340 148,280 148,260
-                    C 148,230 146,195 146,165
-                    C 142,175 140,185 138,200
-                    L 135,250
-                    L 132,285
-                    C 130,290 126,293 124,290
-                    C 121,285 118,275 118,265
-                    L 122,220
-                    L 124,170
-                    C 125,140 128,118 132,114
-                    C 142,107 160,102 172,98
-                    L 172,84
-                    C 165,80 156,68 156,52
-                    C 156,35 166,24 180,24
-                    Z
-                  "
-                  fill={skinFill}
-                  stroke={skinStroke}
-                  strokeWidth={skinStrokeWidth}
-                  strokeDasharray={1950}
-                  strokeDashoffset={outlineRevealed ? 0 : 1950}
-                  className="figure-outline-draw"
-                />
+              <g key={id} {...zoneState(id)} className="df-callout">
+                <path d={`M${x} ${y} H${elbow} L${to[0]} ${to[1]}`} pathLength={1} className="df-leader" />
+                <circle cx={to[0]} cy={to[1]} r="3.5" className="df-dot" />
               </g>
             );
-          })()}
-
-          {/* ========================================================
-              ZONE: SCALP (Hair roots and crown)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('scalp');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const fill =
-              status === 'shared'
-                ? SHARED_FILL
-                : status === 'planA'
-                ? ACCENT_FILL
-                : status === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const strokeWidth = isActive ? 1.5 : 1;
-
-            return (
-              <g
-                id="scalp"
-                className="zone-trans"
-                aria-label={`Scalp and hair roots: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {status === 'shared' && (
-                  <path
-                    d="M 160,46 C 160,28 200,28 200,46 C 190,40 170,40 160,46 Z"
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="3 3"
-                    className="zone-trans"
-                  />
-                )}
-                <path
-                  d="M 160,46 C 160,28 200,28 200,46 C 190,40 170,40 160,46 Z"
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-                {/* Subtle follicle root ticks */}
-                <line x1="172" y1="36" x2="172" y2="40" stroke={stroke} strokeWidth="0.8" />
-                <line x1="180" y1="33" x2="180" y2="38" stroke={stroke} strokeWidth="0.8" />
-                <line x1="188" y1="36" x2="188" y2="40" stroke={stroke} strokeWidth="0.8" />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: THYROID (Neck gland)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('thyroid');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const fill =
-              status === 'shared'
-                ? SHARED_FILL
-                : status === 'planA'
-                ? ACCENT_FILL
-                : status === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const strokeWidth = isActive ? 1.5 : 1;
-
-            return (
-              <g
-                id="thyroid"
-                className="zone-trans"
-                aria-label={`Thyroid: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {status === 'shared' && (
-                  <path
-                    d="M 175,91 C 170,89 167,93 168,98 C 169,103 176,102 180,99 C 184,102 191,103 192,98 C 193,93 190,89 185,91 C 182,93 178,93 175,91 Z"
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="3 3"
-                    className="zone-trans"
-                  />
-                )}
-                <path
-                  d="M 175,91 C 170,89 167,93 168,98 C 169,103 176,102 180,99 C 184,102 191,103 192,98 C 193,93 190,89 185,91 C 182,93 178,93 175,91 Z"
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: BONES (Spine & Joint contours)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('bones');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const strokeWidth = isActive ? 1.5 : 0.8;
-
-            return (
-              <g
-                id="bones"
-                className="zone-trans"
-                aria-label={`Bones and joints: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {/* Spine segment line */}
-                <line
-                  x1="180"
-                  y1="108"
-                  x2="180"
-                  y2="265"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  strokeDasharray="2.5 3.5"
-                  className="zone-trans"
-                />
-                {/* Shoulder joints */}
-                <circle cx="140" cy="118" r="3.5" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                <circle cx="220" cy="118" r="3.5" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                {/* Elbows */}
-                <circle cx="132" cy="190" r="3" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                <circle cx="228" cy="190" r="3" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                {/* Hip joints */}
-                <circle cx="162" cy="275" r="4" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                <circle cx="198" cy="275" r="4" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                {/* Knee joints */}
-                <circle cx="168" cy="378" r="3.5" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                <circle cx="192" cy="378" r="3.5" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                {/* Ankle joints */}
-                <circle cx="170" cy="478" r="3" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-                <circle cx="190" cy="478" r="3" fill="none" stroke={stroke} strokeWidth={strokeWidth} />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: BLOOD (Vessel lines through torso and limbs)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('blood');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const strokeWidth = isActive ? 1.5 : 0.75;
-
-            return (
-              <g
-                id="blood"
-                className="zone-trans"
-                aria-label={`Blood and iron transport: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {/* Central main aorta & cava */}
-                <path
-                  d="M 183,120 L 183,275"
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-                {/* Arm vessels */}
-                <path
-                  d="M 183,128 C 160,135 140,150 134,195 L 126,270"
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-                <path
-                  d="M 183,128 C 206,135 226,150 232,195 L 240,270"
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-                {/* Leg vessels */}
-                <path
-                  d="M 183,275 C 174,300 170,360 169,470"
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-                <path
-                  d="M 183,275 C 192,300 196,360 197,470"
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: HEART (Left upper chest)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('heart');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const fill =
-              status === 'shared'
-                ? SHARED_FILL
-                : status === 'planA'
-                ? ACCENT_FILL
-                : status === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const strokeWidth = isActive ? 1.5 : 1;
-
-            return (
-              <g
-                id="heart"
-                className="zone-trans"
-                aria-label={`Heart and circulation: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {status === 'shared' && (
-                  <path
-                    d="M 188,148 C 182,148 180,154 182,160 C 185,167 194,172 195,172 C 196,172 205,167 208,160 C 210,154 208,148 202,148 C 198,148 196,151 195,153 C 194,151 192,148 188,148 Z"
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="3 3"
-                    className="zone-trans"
-                  />
-                )}
-                <path
-                  d="M 188,148 C 182,148 180,154 182,160 C 185,167 194,172 195,172 C 196,172 205,167 208,160 C 210,154 208,148 202,148 C 198,148 196,151 195,153 C 194,151 192,148 188,148 Z"
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: LIVER (Right upper abdomen)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('liver');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const fill =
-              status === 'shared'
-                ? SHARED_FILL
-                : status === 'planA'
-                ? ACCENT_FILL
-                : status === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const strokeWidth = isActive ? 1.5 : 1;
-
-            return (
-              <g
-                id="liver"
-                className="zone-trans"
-                aria-label={`Liver metabolism: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {status === 'shared' && (
-                  <path
-                    d="M 158,190 C 160,183 180,183 186,188 C 188,196 182,206 172,207 C 164,207 157,200 158,190 Z"
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="3 3"
-                    className="zone-trans"
-                  />
-                )}
-                <path
-                  d="M 158,190 C 160,183 180,183 186,188 C 188,196 182,206 172,207 C 164,207 157,200 158,190 Z"
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-              </g>
-            );
-          })()}
-
-          {/* ========================================================
-              ZONE: GUT (Lower central abdomen)
-             ======================================================== */}
-          {(() => {
-            const status = getZoneStatus('gut');
-            const isActive = status !== 'inactive';
-            const stroke =
-              status === 'planB'
-                ? SAGE_COLOR
-                : isActive
-                ? ACCENT_COLOR
-                : INACTIVE_STROKE;
-            const fill =
-              status === 'shared'
-                ? SHARED_FILL
-                : status === 'planA'
-                ? ACCENT_FILL
-                : status === 'planB'
-                ? SAGE_FILL
-                : 'none';
-            const strokeWidth = isActive ? 1.5 : 1;
-
-            return (
-              <g
-                id="gut"
-                className="zone-trans"
-                aria-label={`Gut and digestion: ${isActive ? 'active' : 'inactive'}`}
-              >
-                {status === 'shared' && (
-                  <path
-                    d="
-                      M 166,224
-                      C 174,216 186,216 194,224
-                      C 200,230 196,240 188,242
-                      C 176,244 172,250 174,258
-                      C 176,262 184,264 190,262
-                      C 192,261 194,258 194,254
-                      C 194,248 184,248 178,244
-                      C 172,240 172,230 180,226
-                      C 184,224 190,224 194,226
-                    "
-                    fill="none"
-                    stroke={SAGE_COLOR}
-                    strokeWidth="3.5"
-                    strokeDasharray="3 3"
-                    className="zone-trans"
-                  />
-                )}
-                {/* Fill patch for gut */}
-                <rect
-                  x="166"
-                  y="220"
-                  width="28"
-                  height="42"
-                  rx="6"
-                  fill={fill}
-                  stroke="none"
-                  className="zone-trans"
-                />
-                {/* Calm loop intestinal contour */}
-                <path
-                  d="
-                    M 168,225
-                    C 175,220 185,220 192,225
-                    C 198,230 196,238 188,240
-                    C 178,242 174,248 176,254
-                    C 178,258 184,260 190,258
-                  "
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  className="zone-trans"
-                />
-              </g>
-            );
-          })()}
+          })}
         </svg>
+
+        {ORDER.map((id) => {
+          const { label, side, y } = CALLOUTS[id];
+          const state = zoneState(id);
+          return (
+            <span
+              key={id}
+              {...state}
+              className={`df-label df-label-${side}`}
+              style={{ ...state.style, top: `${(y / H) * 100}%` }}
+            >
+              {label}
+            </span>
+          );
+        })}
       </div>
 
-      {/* Caption under the figure */}
-      <p className="text-[12px] text-[var(--ink-soft)] text-center max-w-xs mt-3 leading-relaxed">
+      <p className="text-xs text-[var(--ink-soft)] text-center max-w-xs mx-auto mt-2 leading-relaxed">
         Highlighted areas show where a plan can support your health. It does not show results.
       </p>
-
-      {/* Legend in compare mode */}
-      {isCompareMode && (
-        <div className="mt-4 p-3 surface-card rounded-2xl text-xs space-y-2 w-full max-w-xs">
-          <div className="font-semibold text-[var(--ink)] uppercase tracking-wider text-[11px] pb-1 border-b border-[var(--line)]">
-            Comparison Legend
-          </div>
-          <div className="flex items-center gap-2">
-            <span
-              className="w-3 h-3 rounded-sm border shrink-0"
-              style={{
-                backgroundColor: ACCENT_FILL,
-                borderColor: ACCENT_COLOR,
-                borderWidth: '1.5px',
-              }}
-            />
-            <span className="text-[var(--ink)] truncate font-medium">{planAName}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span
-              className="w-3 h-3 rounded-sm border shrink-0"
-              style={{
-                backgroundColor: SAGE_FILL,
-                borderColor: SAGE_COLOR,
-                borderWidth: '1.5px',
-              }}
-            />
-            <span className="text-[var(--ink)] truncate font-medium">{planBName}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span
-              className="w-3 h-3 rounded-sm border shrink-0"
-              style={{
-                backgroundColor: SHARED_FILL,
-                borderColor: ACCENT_COLOR,
-                borderWidth: '1.5px',
-                outline: `1px dashed ${SAGE_COLOR}`,
-              }}
-            />
-            <span className="text-[var(--ink-soft)]">Supported by both plans</span>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
