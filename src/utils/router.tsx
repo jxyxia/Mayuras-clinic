@@ -102,14 +102,14 @@ function scrollToHashElement(hash: string): boolean {
 
 /* ------------------------------------------------------------------ *
  * Page-change motion
- * - Cross-fades pages with the browser's View Transitions API where it
- *   exists; elsewhere the page swaps instantly (plus the CSS enter fade).
+ * - A lens opens onto the new page from the spot that was pressed, using the
+ *   browser's View Transitions API (Back and Forward simply cross-fade); elsewhere the page swaps instantly (plus the CSS enter fade).
  * - New pages always open at the top, instantly: no scrolling rush.
  * - Back/forward returns to where you were on that page.
  * - A treatment photo carries over between a card and its treatment page.
  * ------------------------------------------------------------------ */
 
-type ViewTransitionLike = { finished: Promise<void> };
+type ViewTransitionLike = { finished: Promise<void>; ready: Promise<void> };
 type DocumentWithVT = Document & {
   startViewTransition?: (update: () => void | Promise<void>) => ViewTransitionLike;
 };
@@ -177,6 +177,47 @@ function scrollInstantly(top: number) {
   window.scrollTo({ top, left: 0, behavior: 'instant' as ScrollBehavior });
 }
 
+/* The lens: a page change opens from the spot that was pressed. */
+interface LensPoint {
+  x: number;
+  y: number;
+}
+let pressed: (LensPoint & { at: number }) | null = null;
+
+/** Remembers where the visitor last pressed (the middle of the link for keyboard users). */
+function rememberPress(e: MouseEvent) {
+  let { clientX: x, clientY: y } = e;
+  if (e.detail === 0) {
+    const r = (e.target as Element | null)?.getBoundingClientRect?.();
+    if (r) {
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    }
+  }
+  pressed = { x, y, at: performance.now() };
+}
+
+function lensPoint(): LensPoint {
+  if (pressed && performance.now() - pressed.at < 1000) return pressed;
+  return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+}
+
+/** Sets the lens's centre and its final size (just past the furthest corner). */
+function aimLens({ x, y }: LensPoint): HTMLElement {
+  const root = document.documentElement;
+  const w = root.clientWidth;
+  const h = window.innerHeight;
+  const reach = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y))) + 24;
+  root.style.setProperty('--lens-x', `${x}px`);
+  root.style.setProperty('--lens-y', `${y}px`);
+  root.style.setProperty('--lens-r', `${reach}px`);
+  root.style.setProperty('--lens-scale', `${reach / 400}`);
+  const rim = document.createElement('div');
+  rim.className = 'lens-rim';
+  rim.setAttribute('aria-hidden', 'true');
+  return rim;
+}
+
 function findPhoto(id: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[data-vt-photo="${CSS.escape(id)}"]`);
 }
@@ -204,7 +245,7 @@ function makeGlideCompositorOnly(pseudoElement: string) {
 /**
  * Runs a page change. `update` must change the DOM synchronously (it is wrapped in flushSync).
  */
-function runPageChange(fromPath: string, toPath: string, update: () => void, afterUpdate: () => void) {
+function runPageChange(fromPath: string, toPath: string, update: () => void, afterUpdate: () => void, lensFrom?: LensPoint) {
   const doc = document as DocumentWithVT;
   const apply = () => {
     flushSync(update);
@@ -225,11 +266,14 @@ function runPageChange(fromPath: string, toPath: string, update: () => void, aft
       return r.bottom > 0 && r.top < window.innerHeight;
     })();
   if (oldPhoto && oldPhotoVisible) oldPhoto.style.viewTransitionName = PHOTO_VT_NAME;
-  document.documentElement.dataset.vt = oldPhotoVisible ? 'photo' : 'page';
+  const useLens = !!lensFrom && !oldPhotoVisible;
+  const rim = useLens ? aimLens(lensFrom) : null;
+  document.documentElement.dataset.vt = oldPhotoVisible ? 'photo' : useLens ? 'lens' : 'page';
 
   const transition = doc.startViewTransition(async () => {
     if (oldPhoto) oldPhoto.style.viewTransitionName = '';
     apply();
+    if (rim) document.body.appendChild(rim);
     if (photoId && oldPhotoVisible) {
       const newPhoto = findPhoto(photoId);
       if (newPhoto) {
@@ -253,6 +297,7 @@ function runPageChange(fromPath: string, toPath: string, update: () => void, aft
   }
 
   transition.finished.finally(() => {
+    rim?.remove();
     document.querySelectorAll<HTMLElement>('[data-vt-photo]').forEach((el) => (el.style.viewTransitionName = ''));
     delete document.documentElement.dataset.vt;
   });
@@ -271,6 +316,8 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     currentEntryKey = entryKeyFromState(window.history.state) ?? newEntryKey();
     window.history.replaceState({ key: currentEntryKey }, '', window.location.href);
     if (supportsViewTransitions()) document.documentElement.classList.add('has-vt');
+
+    document.addEventListener('click', rememberPress, true);
 
     // Handle initial load with an in-page anchor hash (e.g. /book#credentials or /#reviews)
     if (window.location.hash && !window.location.hash.startsWith('#/')) {
@@ -299,7 +346,10 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      document.removeEventListener('click', rememberPress, true);
+    };
   }, []);
 
   const navigate = useCallback((to: string, options?: { replace?: boolean }) => {
@@ -311,6 +361,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const fromPath = normalizePathname(window.location.pathname);
     const currentFull = `${fromPath}${window.location.search}${window.location.hash}`;
     const samePage = fromPath === nextPathname;
+    const lensFrom = lensPoint();
 
     whenRouteReady(nextPathname, () => {
       if (options?.replace) {
@@ -334,6 +385,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             scrollInstantly(0);
           }
         },
+        lensFrom,
       );
     });
   }, []);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useReveal } from '../utils/motion';
 
-export type RevealVariant = 'up' | 'left' | 'right' | 'fade' | 'scale' | 'image';
+export type RevealVariant = 'up' | 'left' | 'right' | 'fade' | 'scale' | 'image' | 'focus';
 
 interface RevealProps extends React.HTMLAttributes<HTMLElement> {
   variant?: RevealVariant;

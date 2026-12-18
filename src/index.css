@@ -16,6 +16,8 @@
   --on-deep-soft: #DCD0D4;
   --field: #FFFCF9;
   --danger: #9E2A2B;
+  --ink-mid: #665A60;
+  --peacock: #2C8A93;
   --line: #DCCFC7;
   --line-deep: color-mix(in srgb, var(--on-deep) 22%, transparent);
   --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -80,44 +82,9 @@
     border: 1px solid var(--line-soft);
     box-shadow: var(--shadow-sm);
   }
-
-  /* Primary button: soft plum shadow and a gentle light sweep on hover */
-  .btn-sheen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--accent) 70%, transparent);
-  }
-
-  .btn-sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      color-mix(in srgb, #ffffff 22%, transparent) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    pointer-events: none;
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-sheen::after {
-    transition: transform 900ms var(--ease-out);
-  }
-
-  .btn-sheen:hover::after {
-    transform: translateX(120%);
-  }
-
-  .btn-sheen:hover {
-    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--accent) 80%, transparent);
-  }
-
   /* Interactive cards lift gently */
   .surface-card.motion-row,
   .motion-lift {
@@ -220,43 +187,6 @@
 .reviews-track {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-}
-
-/* Homepage concern filter: one pill glides between options */
-.filter-pill {
-  transition: transform 450ms var(--ease-out);
-  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 80%, transparent);
-}
-
-/* Closing call-to-action: soft light instead of flat plum */
-.cta-glow::before,
-.cta-glow::after {
-  content: '';
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  pointer-events: none;
-}
-
-.cta-glow::before {
-  width: 55%;
-  height: 120%;
-  top: -60%;
-  left: -10%;
-  background: color-mix(in srgb, #B0577F 38%, transparent);
-}
-
-.cta-glow::after {
-  width: 45%;
-  height: 110%;
-  bottom: -70%;
-  right: -8%;
-  background: color-mix(in srgb, var(--secondary) 30%, transparent);
-}
-
-.cta-glow > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Accessible focus state */
@@ -895,32 +825,6 @@ html[data-vt-layout]::view-transition-new(*) {
   animation-timing-function: var(--ease-out);
 }
 
-/* ========================================================
-   PHOTO DEPTH: large photos drift a few pixels inside their frame
-   as the page scrolls. Pure CSS (scroll-driven animation), so it
-   runs off the main thread; browsers without it show a still photo.
-   ======================================================== */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* The frame clips (overflow: hidden), which makes it a scroll container of its own,
-       so the timeline is taken from the frame's position on the page instead. */
-    .photo-depth {
-      view-timeline: --photo-depth block;
-    }
-    .photo-depth img {
-      scale: 1.08;
-      animation: photoDepth linear both;
-      animation-timeline: --photo-depth;
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-
-@keyframes photoDepth {
-  from { translate: 0 -3%; }
-  to { translate: 0 3%; }
-}
-
 /* Reduced motion: final state immediately, no transitions/animations except 150ms page opacity fade */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -966,11 +870,9 @@ html[data-vt-layout]::view-transition-new(*) {
   .motion-row,
   .motion-row .row-title,
   .motion-img-frame img,
-  .filter-pill,
   .nav-indicator,
   .header-utility,
   .header-frost,
-  .btn-sheen::after,
   .surface-card.motion-row,
   .motion-lift {
     transition: none !important;
@@ -995,108 +897,7 @@ html[data-vt-layout]::view-transition-new(*) {
   }
 }
 
-/* ========================================================
-   HOMEPAGE HERO — soft aura, self-drawing line art,
-   floating annotation cards
-   ======================================================== */
-.hero-aura-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(56px);
-  opacity: 0;
-  animation:
-    heroFadeIn 1600ms var(--ease-out) 200ms forwards,
-    heroAuraDrift 22s ease-in-out 1800ms infinite alternate;
-}
-
-.hero-aura-plum {
-  width: 70%;
-  height: 60%;
-  top: 2%;
-  right: -12%;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.hero-aura-blush {
-  width: 60%;
-  height: 55%;
-  bottom: 0;
-  left: -14%;
-  background: color-mix(in srgb, #E8B9B0 55%, transparent);
-  animation-delay: 350ms, 2400ms;
-  animation-duration: 1600ms, 26s;
-}
-
-.hero-aura-sage {
-  width: 46%;
-  height: 42%;
-  top: 38%;
-  right: 4%;
-  background: color-mix(in srgb, var(--secondary) 30%, transparent);
-  animation-delay: 500ms, 3000ms;
-  animation-duration: 1600ms, 30s;
-}
-
-@keyframes heroFadeIn {
-  to { opacity: 1; }
-}
-
-@keyframes heroAuraDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-18px, 14px, 0) scale(1.06); }
-}
-
-/* Floating fact / annotation cards (shared by A and B) */
-.hero-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.7rem 1rem;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--field) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-  box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--bg-deep) 50%, transparent);
-  white-space: nowrap;
-  opacity: 0;
-  animation:
-    heroChipIn 800ms var(--ease-out) var(--chip-delay, 600ms) forwards,
-    heroChipFloat 7s ease-in-out calc(var(--chip-delay, 600ms) + 800ms) infinite alternate;
-}
-
-
-@keyframes heroRise {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes heroChipIn {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes heroChipFloat {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -6px, 0); }
-}
-
-@media (max-width: 639px) {
-  .hero-chip {
-    padding: 0.5rem 0.75rem;
-    gap: 0.5rem;
-  }
-}
-
-/* Option B: self-drawing line art */
-.hero-lineart-panel {
-  background: color-mix(in srgb, var(--field) 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  box-shadow: 0 30px 60px -32px color-mix(in srgb, var(--bg-deep) 40%, transparent);
-  opacity: 0;
-  animation: heroRise 1000ms var(--ease-out) 100ms forwards;
-}
-
+/* Self-drawing lines, used by the skin drawing on the homepage */
 .hero-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1107,33 +908,19 @@ html[data-vt-layout]::view-transition-new(*) {
   to { stroke-dashoffset: 0; }
 }
 
-.hero-fill,
 .hero-fade {
   opacity: 0;
-  animation: heroFadeIn 1200ms var(--ease-out) var(--at, 0ms) forwards;
+  animation: heroFadeIn 900ms var(--ease-out) var(--at, 0ms) forwards;
 }
 
-.hero-bulb-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: heroBulbGlow 4s ease-in-out 2.8s infinite alternate;
-}
-
-@keyframes heroBulbGlow {
-  from { transform: scale(1); opacity: 1; }
-  to { transform: scale(1.35); opacity: 0.4; }
+@keyframes heroFadeIn {
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-aura-blob,
-  .hero-chip,
-  .hero-lineart-panel,
-  .hero-fill,
-  .hero-fade,
-  .hero-bulb-glow {
+  .hero-fade {
     animation: none !important;
     opacity: 1 !important;
-    transform: none !important;
   }
 
   .hero-draw {

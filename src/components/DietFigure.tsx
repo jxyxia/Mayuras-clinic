@@ -1,11 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { BodyZoneId } from '../config/dietData';
-import { useReveal } from '../utils/motion';
+import { prefersReducedMotion, useReveal } from '../utils/motion';
+import { LensRing } from './hero/HeroLens';
 
 /**
  * Upper-body line drawing for the Diet Plans page. Each area has a faint
  * resting state and a coloured "on" layer that fades in when the chosen plan
  * supports it, then moves gently (the heart beats, blood flows, and so on).
+ * A lens travels over the supported areas one by one and shows each one larger;
+ * it goes straight to an area when that area is chosen.
  * Movement pauses whenever the figure is off screen, so it costs nothing
  * while the rest of the page scrolls. Styles are in pages/DietPage.css.
  */
@@ -84,6 +87,20 @@ const CALLOUTS: Record<BodyZoneId, { label: string; side: 'left' | 'right'; y: n
 // Areas light up from head to hips
 const ORDER: BodyZoneId[] = ['scalp', 'skin', 'thyroid', 'bones', 'heart', 'blood', 'liver', 'gut'];
 
+/** Where the lens looks for each area */
+const LOOK_AT: Record<BodyZoneId, [number, number]> = {
+  scalp: [260, 66],
+  skin: [196, 196],
+  thyroid: [260, 158],
+  bones: [246, 236],
+  heart: [272, 240],
+  blood: [348, 262],
+  liver: [248, 300],
+  gut: [258, 384],
+};
+const LENS_ZOOM = 1.75;
+const LENS_HOLD_MS = 2800;
+
 export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null, className = '' }) => {
   const { ref: revealRef, revealed } = useReveal<HTMLDivElement>({ threshold: 0.2 });
   const stageRef = useRef<HTMLDivElement>(null);
@@ -98,6 +115,17 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
   }, []);
 
   const active = ORDER.filter((zone) => zones.includes(zone));
+  const [tour, setTour] = useState(0);
+  const zonesKey = zones.join();
+  useEffect(() => setTour(0), [zonesKey]);
+  useEffect(() => {
+    if (!live || !revealed || focusZone || active.length < 2 || prefersReducedMotion()) return;
+    const t = window.setInterval(() => setTour((n) => n + 1), LENS_HOLD_MS);
+    return () => window.clearInterval(t);
+  }, [live, revealed, focusZone, zonesKey, active.length]);
+  const [lx, ly] = LOOK_AT[focusZone ?? active[tour % active.length] ?? 'heart'];
+
+  const maskId = useId();
   const zoneState = (id: BodyZoneId) => {
     const on = revealed && zones.includes(id);
     return {
@@ -107,27 +135,20 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
     };
   };
 
-  return (
-    <div ref={revealRef} className={className}>
-      <div ref={stageRef} className="diet-figure" data-drawn={revealed} data-live={live} aria-hidden="true">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="block w-full h-auto"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
+  // Drawn twice: the figure itself, and the larger copy seen through the lens
+  const drawing = (copy: '' | 'lens') => (
+    <>
           <defs>
-            <linearGradient id="df-fade" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`${maskId}f${copy}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0.87" stopColor="#fff" />
               <stop offset="0.97" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
-            <mask id="df-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-              <rect width={W} height={H} fill="url(#df-fade)" />
+            <mask id={`${maskId}m${copy}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+              <rect width={W} height={H} fill={`url(#${maskId}f${copy})`} />
             </mask>
           </defs>
 
-          <g mask="url(#df-mask)">
+          <g mask={`url(#${maskId}m${copy})`}>
             <path d={`${CONTOUR} Z`} className="df-body" />
 
             <g {...zoneState('skin')}>
@@ -227,6 +248,20 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
               ))}
             </g>
           </g>
+    </>
+  );
+
+  return (
+    <div ref={revealRef} className={className}>
+      <div ref={stageRef} className="diet-figure" data-drawn={revealed} data-live={live} aria-hidden="true">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="block w-full h-auto"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {drawing('')}
 
           {ORDER.map((id) => {
             const { side, y, to } = CALLOUTS[id];
@@ -240,6 +275,18 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
             );
           })}
         </svg>
+
+        <div
+          className="df-lens"
+          style={{ '--x': lx / W, '--y': ly / W, '--zoom': LENS_ZOOM } as React.CSSProperties}
+        >
+          <div className="look-lens-glass df-lens-glass">
+            <svg viewBox={`0 0 ${W} ${H}`} className="df-lens-art" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              {drawing('lens')}
+            </svg>
+          </div>
+          <LensRing />
+        </div>
 
         {ORDER.map((id) => {
           const { label, side, y } = CALLOUTS[id];

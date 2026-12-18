@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { CLINIC_CONFIG } from '../config/clinicData';
 import { AppLink } from '../utils/router';
+import { ClinicLogo } from './ClinicLogo';
 
 interface HeaderProps {
   currentPath: string;
@@ -180,17 +181,20 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         }`}
       >
         {/* Logo Wordmark */}
-        <AppLink to="/" className="group flex flex-col justify-center">
-          <div className="flex items-baseline gap-2">
+        <AppLink to="/" className="group flex items-center gap-2.5 sm:gap-3">
+          <ClinicLogo className="h-11 sm:h-12 w-auto shrink-0" />
+          <span className="flex flex-col justify-center">
+          <span className="flex items-baseline gap-2">
             <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
               Mayura's
             </span>
-            <span className="text-xs uppercase tracking-widest text-[var(--ink-soft)] font-medium">
+            <span className="text-[13px] sm:text-sm text-[var(--ink-soft)] font-medium whitespace-nowrap">
               Skin & Hair Clinic
             </span>
-          </div>
+          </span>
           <span className="text-xs text-[var(--ink-soft)] font-normal tracking-wide">
             {CLINIC_CONFIG.nameRegional}
+          </span>
           </span>
         </AppLink>
 
@@ -238,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
         <div className="hidden xl:flex items-center gap-3">
           <AppLink
             to="/book"
-            className="motion-btn px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen border border-[var(--accent)] rounded-xl"
+            className="lens-btn lens-btn-sm"
           >
             Book appointment
           </AppLink>
@@ -321,13 +325,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               <AppLink
                 to="/book"
                 onClick={() => setMobileMenuOpen(false)}
-                className="motion-btn w-full text-center px-4 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen rounded-xl"
+                className="lens-btn w-full"
               >
                 Book appointment
               </AppLink>
               <a
                 href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                className="motion-btn w-full text-center px-4 py-2.5 text-xs font-medium tracking-wider text-[var(--ink)] surface-card hover:bg-[var(--bg-alt)] rounded-2xl"
+                className="lens-btn lens-btn-quiet w-full"
               >
                 Call {CLINIC_CONFIG.phoneDisplay}
               </a>

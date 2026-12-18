@@ -76,18 +76,18 @@ export const DietPage: React.FC = () => {
   return (
     <div className="min-h-screen py-12 sm:py-16 bg-[var(--bg)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal variant="up" immediate className="max-w-2xl mx-auto text-center mb-10">
-          <h1 className="font-serif text-4xl lg:text-5xl text-[var(--ink)] font-normal tracking-tight leading-tight text-balance">
+        <Reveal variant="up" immediate className="max-w-3xl mx-auto text-center mb-12">
+          <h1 className="page-title">
             What you eat shows up everywhere.
           </h1>
-          <p className="text-base text-[var(--ink-soft)] mt-4 leading-relaxed text-pretty">
+          <p className="page-lead mx-auto">
             Skin, hair, energy, sugar, weight. A lot of it starts on the plate. Pick a plan to see which parts of the body it supports.
           </p>
         </Reveal>
 
         {/* Plan picker */}
         <Reveal variant="up" delay={90} immediate>
-          <div className="p-1.5 rounded-[1.35rem] bg-[var(--bg-alt)]">
+          <div className="p-1.5 rounded-[2.2rem] bg-[var(--bg-alt)]">
             <div
               role="tablist"
               aria-label="Diet plans"
@@ -112,7 +112,7 @@ export const DietPage: React.FC = () => {
                   tabIndex={i === index ? 0 : -1}
                   onClick={() => selectPlan(i)}
                   onKeyDown={handleTabKey}
-                  className={`relative min-h-14 px-3 py-3 rounded-2xl text-sm font-semibold leading-snug text-balance cursor-pointer transition-colors duration-300 ${
+                  className={`relative min-h-14 px-3 py-3 rounded-full text-sm font-semibold leading-snug text-balance cursor-pointer transition-colors duration-300 ${
                     i === index ? 'text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:text-[var(--accent)]'
                   }`}
                 >
@@ -136,7 +136,7 @@ export const DietPage: React.FC = () => {
                 {plan.tagline}
               </p>
               <p
-                className="diet-swap text-base text-[var(--ink-soft)] mt-3 leading-relaxed max-w-prose"
+                className="diet-swap text-base text-[var(--ink-mid)] mt-3 leading-relaxed max-w-prose"
                 style={swapDelay(100)}
               >
                 {plan.who}
@@ -158,7 +158,7 @@ export const DietPage: React.FC = () => {
                           const byMouse = (e.nativeEvent as PointerEvent).pointerType === 'mouse';
                           setFocusZone(focusZone === zone && !byMouse ? null : zone);
                         }}
-                        className={`px-3.5 py-2 rounded-full text-sm cursor-pointer transition-colors duration-200 ${
+                        className={`min-h-11 px-4 py-2 rounded-full text-[15px] cursor-pointer transition-colors duration-200 ${
                           focusZone === zone
                             ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                             : 'bg-[var(--accent-tint)] text-[var(--ink)]'
@@ -172,13 +172,7 @@ export const DietPage: React.FC = () => {
               </div>
 
               <div className="diet-swap mt-8" style={swapDelay(200)}>
-                <AppLink
-                  to={BOOK_DIET_URL}
-                  className="motion-btn btn-sheen inline-flex items-center gap-1.5 px-6 py-3.5 text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl"
-                >
-                  <span>Book a diet consultation</span>
-                  <span className="btn-arrow">→</span>
-                </AppLink>
+                <AppLink to={BOOK_DIET_URL} className="lens-btn">Book a diet consultation</AppLink>
               </div>
             </div>
           </section>
@@ -186,8 +180,8 @@ export const DietPage: React.FC = () => {
           {/* Foods */}
           <Reveal as="section" variant="up" className="mt-16 sm:mt-24">
             <div key={plan.id} className="diet-swap grid md:grid-cols-2 gap-5">
-              <div className="surface-card rounded-3xl p-6 sm:p-8">
-                <h3 className="font-serif text-2xl text-[var(--ink)] mb-5">Foods to include</h3>
+              <div className="rounded-[28px] p-6 sm:p-10 bg-[var(--field)]">
+                <h3 className="font-serif text-[1.75rem] leading-tight text-[var(--ink)] mb-5">Foods to include</h3>
                 <ul className="space-y-3 text-[var(--ink)]">
                   {plan.include.map((food) => (
                     <li key={food} className="flex gap-3 leading-relaxed">
@@ -197,12 +191,12 @@ export const DietPage: React.FC = () => {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-3xl p-6 sm:p-8 bg-[var(--bg-alt)]">
-                <h3 className="font-serif text-2xl text-[var(--ink)] mb-5">Go easy on</h3>
+              <div className="rounded-[28px] p-6 sm:p-10 bg-[var(--bg-alt)]">
+                <h3 className="font-serif text-[1.75rem] leading-tight text-[var(--ink)] mb-5">Go easy on</h3>
                 <ul className="space-y-3 text-[var(--ink)]">
                   {plan.goEasy.map((food) => (
                     <li key={food} className="flex gap-3 leading-relaxed">
-                      <Minus aria-hidden="true" className="size-4 mt-1.5 shrink-0 text-[var(--ink-soft)]" />
+                      <Minus aria-hidden="true" className="size-4 mt-1.5 shrink-0 text-[var(--ink-mid)]" />
                       {food}
                     </li>
                   ))}
@@ -213,7 +207,7 @@ export const DietPage: React.FC = () => {
 
           {/* Sample day */}
           <Reveal as="section" variant="fade" className="mt-16 sm:mt-24">
-            <h3 className="font-serif text-2xl sm:text-3xl text-[var(--ink)] mb-8">A sample day</h3>
+            <h3 className="section-title mb-9">A sample day</h3>
             <ol className="relative grid lg:grid-cols-4 gap-8 lg:gap-6">
               {DAY.map(({ key, label, Icon }, i) => (
                 <li key={key} className="relative flex lg:block gap-4">
@@ -231,7 +225,7 @@ export const DietPage: React.FC = () => {
                     <h4 className="font-sans! font-semibold text-[var(--ink)]">{label}</h4>
                     <p
                       key={plan.id}
-                      className="diet-swap text-[var(--ink-soft)] mt-1 leading-relaxed"
+                      className="diet-swap text-[var(--ink-mid)] mt-1 leading-relaxed"
                       style={swapDelay(i * 60)}
                     >
                       {plan.sampleDay[key]}
@@ -246,18 +240,18 @@ export const DietPage: React.FC = () => {
           <Reveal as="section" variant="up" className="mt-16 sm:mt-24 pt-10 border-t border-[var(--line)]">
             <div key={plan.id} className="diet-swap grid md:grid-cols-2 gap-10 lg:gap-16">
               <div>
-                <h3 className="font-serif text-2xl text-[var(--ink)] mb-3">Good to know</h3>
-                <p className="text-[var(--ink-soft)] leading-relaxed max-w-prose">{plan.note}</p>
+                <h3 className="font-serif text-[1.75rem] leading-tight text-[var(--ink)] mb-3">Good to know</h3>
+                <p className="text-[var(--ink-mid)] leading-relaxed max-w-prose">{plan.note}</p>
               </div>
               {tests.length > 0 && (
                 <div>
-                  <h3 className="font-serif text-2xl text-[var(--ink)] mb-4">Tests that help</h3>
+                  <h3 className="font-serif text-[1.75rem] leading-tight text-[var(--ink)] mb-4">Tests that help</h3>
                   <ul className="flex flex-wrap gap-2">
                     {tests.map(({ name, item }) => (
                       <li key={item.id}>
                         <AppLink
                           to={`/pathology-lab#${item.id}`}
-                          className="inline-block px-3.5 py-2 rounded-full text-sm text-[var(--ink)] border border-[var(--line)] hover:border-[var(--accent)] transition-colors"
+                          className="pill"
                         >
                           {name}
                         </AppLink>
@@ -268,10 +262,9 @@ export const DietPage: React.FC = () => {
                     to={`/book?service=lab-test&concern=Lab%20test&tests=${encodeURIComponent(
                       tests.map(({ item }) => item.name).join(', '),
                     )}`}
-                    className="motion-btn inline-flex items-center gap-1.5 mt-5 py-2 text-sm font-semibold text-[var(--accent)]"
+                    className="quiet-link mt-4"
                   >
-                    <span>Book these tests</span>
-                    <span className="btn-arrow">→</span>
+                    Book these tests
                   </AppLink>
                 </div>
               )}
@@ -282,26 +275,20 @@ export const DietPage: React.FC = () => {
         <Reveal
           as="section"
           variant="up"
-          className="band-deep mt-16 sm:mt-24 p-8 sm:p-12 bg-[var(--bg-deep)] text-[var(--on-deep)] rounded-3xl"
+          className="band-deep mt-16 sm:mt-24 p-8 sm:p-14 bg-[var(--bg-deep)] text-[var(--on-deep)] rounded-[28px]"
         >
           <div className="max-w-3xl">
-            <h2 className="font-serif text-3xl text-[var(--on-deep)] font-normal tracking-tight">
+            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.1] text-[var(--on-deep)] font-normal">
               Your plan is made for you.
             </h2>
             <p className="text-base text-[var(--on-deep-soft)] mt-3 leading-relaxed">
               These plans are general guidance. Your own plan is made after a consultation, because age, medicines, pregnancy, kidney problems and other conditions can change what is right for you.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <AppLink
-                to={BOOK_DIET_URL}
-                className="motion-btn inline-flex items-center gap-1.5 px-6 py-3.5 text-sm font-semibold bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--bg-alt)] rounded-xl"
-              >
-                <span>Book a diet consultation</span>
-                <span className="btn-arrow">→</span>
-              </AppLink>
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <AppLink to={BOOK_DIET_URL} className="lens-btn lens-btn-light">Book a diet consultation</AppLink>
               <a
                 href={`tel:${CLINIC_CONFIG.phoneTel}`}
-                className="motion-link text-sm font-semibold text-[var(--on-deep)] underline underline-offset-4"
+                className="lens-btn lens-btn-outline tabular-nums"
               >
                 Call {CLINIC_CONFIG.phoneDisplay}
               </a>
@@ -309,7 +296,7 @@ export const DietPage: React.FC = () => {
           </div>
         </Reveal>
 
-        <p className="mt-10 text-sm text-[var(--ink-soft)] text-center">
+        <p className="mt-10 text-sm text-[var(--ink-mid)] text-center">
           Information on this site is for general awareness and does not replace a medical consultation.
         </p>
       </div>

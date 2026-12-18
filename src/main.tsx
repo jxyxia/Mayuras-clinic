@@ -8,9 +8,12 @@ import '@fontsource-variable/figtree/wght-italic.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import './index.css';
+import './look.css';
+import { followPointerOnButtons } from './components/look/lensButton';
 
 if (typeof document !== 'undefined') {
   document.documentElement.classList.add('js');
+  followPointerOnButtons();
 }
 
 // The router waits for a page's code before switching to it.

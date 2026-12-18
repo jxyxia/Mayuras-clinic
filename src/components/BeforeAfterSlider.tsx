@@ -366,9 +366,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   return (
     <div className="space-y-4">
       {/* Quiet Editorial Control Bar: Slide | Side by side + Play comparison */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--line)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
         <div
-          className="inline-flex items-center gap-3 text-xs"
+          className="inline-flex items-center gap-3 text-[15px]"
           role="group"
           aria-label={`Comparison view mode for ${caseTitle}`}
         >
@@ -379,7 +379,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
             className={`cursor-pointer transition-colors pb-0.5 border-b ${
               viewMode === 'slide'
                 ? 'text-[var(--ink)] font-semibold border-[var(--accent)]'
-                : 'text-[var(--ink-soft)] border-transparent hover:text-[var(--ink)]'
+                : 'text-[var(--ink-mid)] border-transparent hover:text-[var(--ink)]'
             }`}
           >
             Slide
@@ -397,14 +397,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
             className={`cursor-pointer transition-colors pb-0.5 border-b ${
               viewMode === 'side-by-side'
                 ? 'text-[var(--ink)] font-semibold border-[var(--accent)]'
-                : 'text-[var(--ink-soft)] border-transparent hover:text-[var(--ink)]'
+                : 'text-[var(--ink-mid)] border-transparent hover:text-[var(--ink)]'
             }`}
           >
             Side by side
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           {viewMode === 'slide' && (
             <button
               type="button"
@@ -415,7 +415,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               {isPlaying ? 'Playing comparison...' : 'Play comparison'}
             </button>
           )}
-          <div className="flex items-center gap-3 text-[var(--ink-soft)]">
+          <div className="flex items-center gap-3 text-[var(--ink-mid)]">
             <button
               type="button"
               onClick={(e) => onInspect(before.id, e)}
@@ -462,7 +462,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               {/* Placeholder hairline frame while both images decode (CLS 0) */}
               {!imagesReady && (
                 <div
-                  className="absolute inset-0 bg-[var(--bg-alt)] flex items-center justify-center text-xs text-[var(--ink-soft)]"
+                  className="absolute inset-0 bg-[var(--bg-alt)] flex items-center justify-center text-xs text-[var(--ink-mid)]"
                   aria-hidden="true"
                 >
                   Loading patient photographs...
@@ -506,7 +506,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               {/* Quiet Editorial Before / After Labels (fade out when covered) */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-3 left-3 px-2.5 py-1 text-[11px] uppercase tracking-widest font-semibold bg-[var(--field)]/90 text-[var(--ink)] border border-[var(--line)] rounded-md transition-opacity duration-200 ${
+                className={`pointer-events-none absolute top-3 left-3 px-3 py-1.5 text-[13px] leading-none font-semibold bg-[var(--field)]/90 text-[var(--ink)] border border-[var(--line)] rounded-full transition-opacity duration-200 ${
                   showBeforeLabel ? 'opacity-100' : 'opacity-0'
                 }`}
               >
@@ -514,7 +514,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               </span>
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-3 right-3 px-2.5 py-1 text-[11px] uppercase tracking-widest font-semibold bg-[var(--accent)]/90 text-[var(--accent-ink)] border border-[var(--accent)] rounded-md transition-opacity duration-200 ${
+                className={`pointer-events-none absolute top-3 right-3 px-3 py-1.5 text-[13px] leading-none font-semibold bg-[var(--accent)]/90 text-[var(--accent-ink)] border border-[var(--accent)] rounded-full transition-opacity duration-200 ${
                   showAfterLabel ? 'opacity-100' : 'opacity-0'
                 }`}
               >
@@ -561,7 +561,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 </button>
               </div>
             </div>
-            <p className="mt-2.5 text-xs text-[var(--ink-soft)] text-center">
+            <p className="mt-3 text-sm text-[var(--ink-mid)] text-center">
               Drag the divider or use arrow keys to compare before and after treatment.
             </p>
           </div>
@@ -581,8 +581,8 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               >
                 <div className="flex items-baseline justify-between gap-4 pb-2 border-b border-[var(--line)]">
                   <figcaption
-                    className={`text-xs uppercase tracking-widest font-semibold ${
-                      isAfter ? 'text-[var(--accent)]' : 'text-[var(--ink-soft)]'
+                    className={`text-[15px] font-semibold ${
+                      isAfter ? 'text-[var(--accent)]' : 'text-[var(--ink-mid)]'
                     }`}
                   >
                     {photo.stage}
@@ -590,7 +590,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                   <button
                     type="button"
                     onClick={(e) => onInspect(photo.id, e)}
-                    className="motion-link text-xs text-[var(--ink-soft)] hover:text-[var(--accent)] underline decoration-[var(--line)] hover:decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="motion-link text-xs text-[var(--ink-mid)] hover:text-[var(--accent)] underline decoration-[var(--line)] hover:decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     View full size
                   </button>

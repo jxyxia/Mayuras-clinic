@@ -153,6 +153,7 @@ export const GalleryPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev' | null>(null);
+  const [openFrom, setOpenFrom] = useState({ x: 0, y: 0 });
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   // Store the element that triggered the lightbox to restore focus upon close
@@ -173,6 +174,13 @@ export const GalleryPage: React.FC = () => {
   const openLightbox = (index: number, event: React.MouseEvent<HTMLElement>) => {
     triggerElementRef.current = event.currentTarget;
     setSlideDirection(null);
+    // The viewer opens like the lens, from the spot pressed (or the photo's middle for keyboards)
+    const r = event.currentTarget.getBoundingClientRect();
+    const byPointer = event.clientX > 0 || event.clientY > 0;
+    setOpenFrom({
+      x: byPointer ? event.clientX : r.left + r.width / 2,
+      y: byPointer ? event.clientY : r.top + r.height / 2,
+    });
     setLightboxIndex(index);
   };
 
@@ -286,73 +294,35 @@ export const GalleryPage: React.FC = () => {
       <div className="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header */}
         <Reveal variant="up" immediate className="max-w-2xl mb-12 sm:mb-16">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[var(--ink)] tracking-tight">
+          <h1 className="page-title">
             Inside the clinic
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[var(--ink-soft)] leading-relaxed">
+          <p className="page-lead">
             Take a look through our consultation rooms, procedure bays, and in-house testing lab before your appointment.
           </p>
         </Reveal>
 
         {/* Filter Row */}
         <Reveal variant="up" delay={90} immediate>
-          <div className="border-b border-[var(--line)] pb-4 mb-12 flex flex-wrap items-center gap-6 sm:gap-10 text-sm">
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('all')}
-              className={`relative py-1.5 transition-colors font-medium cursor-pointer ${
-                activeCategory === 'all'
-                  ? 'text-[var(--ink)]'
-                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              All <span className="text-xs text-[var(--ink-soft)] ml-1 font-mono">({GALLERY_ITEMS.length})</span>
-              {activeCategory === 'all' && (
-                <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[var(--accent)]" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('clinic')}
-              className={`relative py-1.5 transition-colors font-medium cursor-pointer ${
-                activeCategory === 'clinic'
-                  ? 'text-[var(--ink)]'
-                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              The Clinic <span className="text-xs text-[var(--ink-soft)] ml-1 font-mono">({clinicCount})</span>
-              {activeCategory === 'clinic' && (
-                <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[var(--accent)]" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('treatments')}
-              className={`relative py-1.5 transition-colors font-medium cursor-pointer ${
-                activeCategory === 'treatments'
-                  ? 'text-[var(--ink)]'
-                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              Treatments <span className="text-xs text-[var(--ink-soft)] ml-1 font-mono">({treatmentsCount})</span>
-              {activeCategory === 'treatments' && (
-                <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[var(--accent)]" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('lab')}
-              className={`relative py-1.5 transition-colors font-medium cursor-pointer ${
-                activeCategory === 'lab'
-                  ? 'text-[var(--ink)]'
-                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              Lab <span className="text-xs text-[var(--ink-soft)] ml-1 font-mono">({labCount})</span>
-              {activeCategory === 'lab' && (
-                <span className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[var(--accent)]" />
-              )}
-            </button>
+          <div className="mb-10 sm:mb-12 flex flex-wrap items-center gap-2">
+            {(
+              [
+                ['all', 'All', GALLERY_ITEMS.length],
+                ['clinic', 'The Clinic', clinicCount],
+                ['treatments', 'Treatments', treatmentsCount],
+                ['lab', 'Lab', labCount],
+              ] as const
+            ).map(([id, label, count]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => handleCategoryChange(id)}
+                aria-pressed={activeCategory === id}
+                className="pill"
+              >
+                {label} ({count})
+              </button>
+            ))}
           </div>
         </Reveal>
 
@@ -369,8 +339,8 @@ export const GalleryPage: React.FC = () => {
         </div>
 
         {/* Quiet Closing Links */}
-        <Reveal as="section" variant="up" className="mt-20 pt-12 border-t border-[var(--line)] text-center">
-          <p className="text-sm text-[var(--ink-soft)]">
+        <Reveal as="section" variant="up" className="mt-20 text-center">
+          <p className="text-lg text-[var(--ink-mid)]">
             Plan your visit to our clinic. Reach out to{' '}
             <AppLink
               to="/book"
@@ -399,16 +369,17 @@ export const GalleryPage: React.FC = () => {
           aria-label={`Enlarged view: ${currentItem.slotLabel}`}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-50 bg-[var(--bg)] flex flex-col justify-between p-4 sm:p-6 md:p-8 motion-lightbox-enter"
+          className="fixed inset-0 z-50 bg-[var(--bg)] flex flex-col justify-between p-4 sm:p-6 md:p-8 lens-viewer"
+          style={{ '--vx': `${openFrom.x}px`, '--vy': `${openFrom.y}px` } as React.CSSProperties}
         >
           {/* Top Bar with counter and close button */}
           <div className="max-w-5xl w-full mx-auto flex items-center justify-between pb-4 border-b border-[var(--line)]">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-[var(--ink-soft)]">
-                {String(lightboxIndex + 1).padStart(2, '0')} / {String(filteredItems.length).padStart(2, '0')}
+              <span className="text-sm tabular-nums text-[var(--ink-mid)]">
+                {lightboxIndex + 1} of {filteredItems.length}
               </span>
               <span className="text-[var(--line)]">|</span>
-              <span className="text-xs font-medium uppercase tracking-wider text-[var(--ink-soft)]">
+              <span className="text-sm font-medium text-[var(--ink)]">
                 {currentItem.slotLabel}
               </span>
             </div>
@@ -417,7 +388,7 @@ export const GalleryPage: React.FC = () => {
               ref={closeButtonRef}
               type="button"
               onClick={closeLightbox}
-              className="p-2 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors"
+              className="p-2 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors"
               aria-label="Close lightbox"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -432,7 +403,7 @@ export const GalleryPage: React.FC = () => {
             <button
               type="button"
               onClick={showPrev}
-              className="p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors shrink-0"
+              className="p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors shrink-0"
               aria-label="Previous image"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -487,10 +458,10 @@ export const GalleryPage: React.FC = () => {
                     <span className="font-serif text-xl sm:text-2xl text-[var(--ink)] font-normal">
                       {currentItem.slotLabel}
                     </span>
-                    <span className="text-sm text-[var(--ink-soft)] max-w-xs mt-2 leading-relaxed">
+                    <span className="text-sm text-[var(--ink-mid)] max-w-xs mt-2 leading-relaxed">
                       {currentItem.sublabel}
                     </span>
-                    <span className="text-xs text-[var(--ink-soft)] mt-4 font-mono">
+                    <span className="text-xs text-[var(--ink-mid)] mt-4 font-mono">
                       Image slot · {currentItem.aspect}
                     </span>
                   </div>
@@ -502,7 +473,7 @@ export const GalleryPage: React.FC = () => {
             <button
               type="button"
               onClick={showNext}
-              className="p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-xl hover:bg-[var(--bg-alt)] transition-colors shrink-0"
+              className="p-3 text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] rounded-full hover:bg-[var(--bg-alt)] transition-colors shrink-0"
               aria-label="Next image"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -516,7 +487,7 @@ export const GalleryPage: React.FC = () => {
             <p className="text-sm sm:text-base text-[var(--ink)] font-normal">
               {currentItem.caption}
             </p>
-            <p className="text-xs text-[var(--ink-soft)] mt-1">
+            <p className="text-xs text-[var(--ink-mid)] mt-1">
               Use arrow keys or swipe to navigate · Esc to close
             </p>
           </div>
@@ -546,8 +517,8 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
   return (
     <Reveal
       as="article"
-      variant="up"
-      staggerIndex={index}
+      variant="focus"
+      delay={(index % 3) * 80}
       className="break-inside-avoid mb-8 sm:mb-10 group flex flex-col"
     >
       <div
@@ -560,7 +531,7 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
             openLightbox(index, e as unknown as React.MouseEvent<HTMLElement>);
           }
         }}
-        className={`motion-img-frame w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl cursor-pointer transition-all`}
+        className={`motion-img-frame w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] rounded-[22px] cursor-pointer`}
         aria-label={`View full image of ${item.slotLabel}`}
       >
         {!showPlaceholder ? (
@@ -573,11 +544,11 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
             decoding="async"
             onError={() => setHasError(true)}
             style={{ objectPosition: item.objectPosition || 'center' }}
-            className="w-full h-full object-cover rounded-xl"
+            className="w-full h-full object-cover"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-[var(--bg-alt)] transition-colors">
-            <div className="w-12 h-12 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink-soft)] mb-4 bg-[var(--field)]">
+            <div className="w-12 h-12 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink-mid)] mb-4 bg-[var(--field)]">
               <svg
                 className="w-5 h-5 text-[var(--accent)]"
                 fill="none"
@@ -602,23 +573,20 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
             <span className="font-serif text-lg text-[var(--ink)] font-normal tracking-tight">
               {item.slotLabel}
             </span>
-            <span className="text-xs text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
+            <span className="text-xs text-[var(--ink-mid)] max-w-[200px] mt-1 leading-snug">
               {item.sublabel}
             </span>
-            <span className="mt-4 text-[11px] uppercase tracking-widest text-[var(--accent)] font-semibold border-b border-[var(--accent)] pb-0.5 transition-colors">
+            <span className="mt-4 text-sm text-[var(--accent)] font-semibold border-b border-[var(--accent)] pb-0.5 transition-colors">
               Click to enlarge
             </span>
           </div>
         )}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between gap-4 text-xs text-[var(--ink-soft)]">
-        <p className="font-normal tracking-normal text-[var(--ink-soft)] leading-relaxed">
+      <div className="mt-3 text-[15px]">
+        <p className="font-normal tracking-normal text-[var(--ink-mid)] leading-relaxed">
           {item.caption}
         </p>
-        <span className="font-mono text-xs text-[var(--ink-soft)] shrink-0">
-          {String(index + 1).padStart(2, '0')}
-        </span>
       </div>
     </Reveal>
   );

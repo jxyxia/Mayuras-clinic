@@ -8,8 +8,9 @@
   left: 0;
   width: 50%;
   height: 50%;
-  border-radius: 1rem;
+  border-radius: 999px;
   background: var(--accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
   transform: translate3d(calc(var(--col) * 100%), calc(var(--row) * 100%), 0);
   transition: transform 520ms var(--ease-out);
 }
@@ -50,6 +51,45 @@
   margin-inline: auto;
   user-select: none;
 }
+
+/* The lens: it and the copy inside move together, so the copy always matches what is under it */
+.diet-figure { container-type: inline-size; }
+.df-lens {
+  --size: clamp(104px, 29cqw, 164px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  box-shadow: 0 20px 34px -18px rgb(41 12 31 / 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(calc(var(--x) * 100cqw - var(--size) / 2), calc(var(--y) * 100cqw - var(--size) / 2), 0);
+  transition: transform 1100ms var(--ease-lens), opacity 500ms var(--ease-out) 1300ms;
+}
+[data-drawn="true"] .df-lens { opacity: 1; }
+.df-lens-glass { position: absolute; inset: 0; }
+.df-lens-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--zoom) * 100cqw);
+  height: auto;
+  max-width: none;
+  transform: translate3d(
+    calc(var(--size) / 2 - var(--x) * var(--zoom) * 100cqw),
+    calc(var(--size) / 2 - var(--y) * var(--zoom) * 100cqw),
+    0
+  );
+  transition: transform 1100ms var(--ease-lens);
+}
+
+/* The copy inside stays still: replaying every beat and flow twice stalls slower phones */
+.df-lens,
+.df-lens-art { will-change: transform; }
+.df-lens-art * { animation: none !important; }
+.df-lens-art .df-skin-glint { display: none; }
 
 .df-body { fill: color-mix(in srgb, var(--field) 62%, transparent); }
 
