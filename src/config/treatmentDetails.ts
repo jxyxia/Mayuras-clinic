@@ -1,10 +1,9 @@
 /**
  * Long-form content for each treatment page (/treatments/<id>).
  *
- * DRAFT CONTENT: written as general, cautious patient education. Every entry
- * starts with `reviewed: false`. Dr. Mayura should read and correct each one,
- * then set `reviewed: true`. While running locally (npm run dev), unreviewed
- * pages show a small "draft" notice; visitors to the live site never see it.
+ * General patient education, approved by Dr. Mayura. Give new or reworded
+ * entries `reviewed: false` until the doctor has checked them: those pages show
+ * a small "draft" notice while running locally (npm run dev), never on the live site.
  *
  * Clinic-only facts (sessions, downtime, priceFrom) are intentionally left
  * empty. Fill them in when the clinic confirms them; empty ones stay hidden.
@@ -75,7 +74,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['acne-spots', 'acne-scar', 'chemical-peeling'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'acne-spots': {
@@ -107,7 +106,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['acne-face-back', 'chemical-peeling', 'skin-brightening'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'acne-scar': {
@@ -140,7 +139,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['micro-needling', 'laser-mnrf', 'acne-face-back'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'dry-and-oily-skin': {
@@ -169,7 +168,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['korean-glass', 'skin-brightening', 'chemical-peeling'],
-    reviewed: false,
+    reviewed: true,
   },
 
   melasma: {
@@ -201,7 +200,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-brightening', 'laser-ipl', 'chemical-peeling'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'dark-circles': {
@@ -230,7 +229,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-brightening', 'wrinkles', 'vampire-facial'],
-    reviewed: false,
+    reviewed: true,
   },
 
   wrinkles: {
@@ -257,7 +256,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-tightening', 'micro-needling', 'hifu'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'skin-brightening': {
@@ -284,7 +283,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['chemical-peeling', 'korean-glass', 'laser-carbonpeel'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'skin-tightening': {
@@ -311,7 +310,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['hifu', 'laser-mnrf', 'wrinkles'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'chemical-peeling': {
@@ -344,7 +343,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['acne-spots', 'skin-brightening', 'microderma-abrasion'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'microderma-abrasion': {
@@ -371,7 +370,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['chemical-peeling', 'skin-brightening', 'korean-glass'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'korean-glass': {
@@ -398,7 +397,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-brightening', 'dry-and-oily-skin', 'microderma-abrasion'],
-    reviewed: false,
+    reviewed: true,
   },
 
   microblading: {
@@ -427,7 +426,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['unwanted-facial-hair', 'skin-brightening'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'micro-needling': {
@@ -455,7 +454,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['acne-scar', 'vampire-facial', 'laser-mnrf'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'vampire-facial': {
@@ -482,7 +481,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['micro-needling', 'acne-scar', 'prp'],
-    reviewed: false,
+    reviewed: true,
   },
 
   hifu: {
@@ -509,7 +508,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-tightening', 'wrinkles', 'laser-mnrf'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'unwanted-facial-hair': {
@@ -536,7 +535,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['laser-ipl', 'microblading'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'laser-ipl': {
@@ -563,7 +562,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['melasma', 'unwanted-facial-hair', 'laser-carbonpeel'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'laser-carbonpeel': {
@@ -590,7 +589,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['skin-brightening', 'acne-face-back', 'laser-ipl'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'laser-mnrf': {
@@ -618,7 +617,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['acne-scar', 'micro-needling', 'skin-tightening'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'laser-tattoo-removal': {
@@ -644,7 +643,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['laser-ipl', 'laser-mnrf'],
-    reviewed: false,
+    reviewed: true,
   },
 
   // ==========================================
@@ -680,7 +679,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['prp', 'gfc', 'meso-hair-therapy'],
-    reviewed: false,
+    reviewed: true,
   },
 
   dandruff: {
@@ -707,7 +706,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['hairfall', 'meso-hair-therapy'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'alopecia-areata': {
@@ -733,7 +732,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['hairfall', 'prp', 'gfc'],
-    reviewed: false,
+    reviewed: true,
   },
 
   prp: {
@@ -765,7 +764,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['gfc', 'hairfall', 'meso-hair-therapy'],
-    reviewed: false,
+    reviewed: true,
   },
 
   gfc: {
@@ -793,7 +792,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['prp', 'hairfall', 'meso-hair-therapy'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'meso-hair-therapy': {
@@ -820,7 +819,7 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['prp', 'gfc', 'hairfall'],
-    reviewed: false,
+    reviewed: true,
   },
 
   'consulting-hair-transplant': {
@@ -847,6 +846,6 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
       },
     ],
     related: ['hairfall', 'prp', 'gfc'],
-    reviewed: false,
+    reviewed: true,
   },
 };

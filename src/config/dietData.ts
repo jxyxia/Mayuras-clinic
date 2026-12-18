@@ -3,8 +3,8 @@
  * Simple diet guidance from the clinic for skin, hair, sugar, heart, iron levels and weight.
  */
 
-// Do not publish until the doctor has reviewed and approved all text
-export const REVIEWED_BY_DOCTOR = false;
+// All text approved by Dr. Mayura. Set back to false if it is reworded without the doctor's review.
+export const REVIEWED_BY_DOCTOR = true;
 
 export type BodyZoneId =
   | 'scalp'
