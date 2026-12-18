@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
               <span className="font-medium text-[var(--on-deep)] block">{CLINIC_CONFIG.doctorName}</span>
               <span className="block">{CLINIC_CONFIG.doctorTitle}</span>
               {qualificationParts.length > 0 ? (
-                <p className="text-[var(--on-deep-soft)] text-[13px] leading-[1.5] sm:text-[11px] sm:leading-normal mt-1 sm:mt-0.5">
+                <p className="text-[var(--on-deep-soft)] text-[13px] leading-[1.5] sm:text-xs sm:leading-normal mt-1 sm:mt-0.5">
                   {qualificationParts.map((part, idx) => (
                     <React.Fragment key={part}>
                       <span className="inline-block whitespace-nowrap">
@@ -165,12 +165,18 @@ export const Footer: React.FC = () => {
                   <span className="btn-arrow">→</span>
                 </a>
               </div>
-              <div className="min-w-0 pt-1">
-                <span className="text-xs text-[var(--on-deep-soft)]">Email: </span>
-                <span className="text-xs text-[var(--on-deep-soft)] font-mono max-sm:break-all">
-                  {CLINIC_CONFIG.email}
-                </span>
-              </div>
+              {/* Hidden while the config still holds the [CLIENT_EMAIL: ...] placeholder */}
+              {!CLINIC_CONFIG.email.startsWith('[') && (
+                <div className="min-w-0 pt-1">
+                  <span className="text-xs text-[var(--on-deep-soft)]">Email: </span>
+                  <a
+                    href={`mailto:${CLINIC_CONFIG.email}`}
+                    className="motion-link text-xs text-[var(--on-deep)] max-sm:break-all"
+                  >
+                    {CLINIC_CONFIG.email}
+                  </a>
+                </div>
+              )}
             </div>
           </Reveal>
         </div>

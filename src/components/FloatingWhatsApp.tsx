@@ -8,13 +8,13 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <aside
       aria-label="Direct WhatsApp consultation inquiry"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2"
+      className="wa-float fixed bottom-6 right-6 z-50 flex items-center gap-2"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* Gentle helper label on hover */}
       <div
-        className={`hidden sm:flex items-center gap-1.5 py-1.5 px-3 bg-[var(--field)] border border-[var(--line)] rounded-xl text-xs text-[var(--ink)] transition-all duration-200 ${
+        className={`hidden sm:flex items-center gap-1.5 py-1.5 px-3 surface-card rounded-2xl text-xs text-[var(--ink)] transition-all duration-200 ${
           hovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 pointer-events-none'
         }`}
       >

@@ -108,7 +108,7 @@ export const DietPage: React.FC = () => {
 
         {/* Compare Two Plans Toggle Bar */}
         <Reveal variant="up" delay={90} immediate>
-          <div className="mb-8 p-4 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mb-8 p-4 bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <label className="relative inline-flex items-center cursor-pointer select-none">
               <input
@@ -141,7 +141,7 @@ export const DietPage: React.FC = () => {
                 <select
                   value={comparePlanBId}
                   onChange={(e) => setComparePlanBId(e.target.value)}
-                  className="bg-[var(--field)] border border-[var(--line)] rounded-lg px-2.5 py-1 text-xs text-[var(--ink)] font-medium focus:outline-none focus:border-[var(--accent)]"
+                  className="surface-card rounded-lg px-2.5 py-1 text-xs text-[var(--ink)] font-medium focus:outline-none focus:border-[var(--accent)]"
                   aria-label="Select Plan B to compare"
                 >
                   {DIET_PLANS.map((p) => (
@@ -165,7 +165,7 @@ export const DietPage: React.FC = () => {
           {/* Left Column: Figure (Sticky on Desktop) */}
           <div
             ref={figureContainerRef}
-            className="lg:col-span-5 lg:sticky lg:top-24 self-start bg-[var(--bg-alt)] border border-[var(--line)] p-6 rounded-xl"
+            className="lg:col-span-5 lg:sticky lg:top-24 self-start bg-[var(--bg-alt)] border border-[var(--line-soft)] p-6 rounded-2xl"
           >
             <DietFigure
               activeZonesPlanA={selectedPlan.zones}
@@ -329,7 +329,7 @@ export const DietPage: React.FC = () => {
                             A sample day
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div className="p-3.5 bg-[var(--field)] border border-[var(--line)] rounded-xl">
+                            <div className="p-3.5 surface-card rounded-2xl">
                               <span className="font-semibold text-[var(--ink)] block mb-1">
                                 Morning
                               </span>
@@ -337,7 +337,7 @@ export const DietPage: React.FC = () => {
                                 {plan.sampleDay.morning}
                               </p>
                             </div>
-                            <div className="p-3.5 bg-[var(--field)] border border-[var(--line)] rounded-xl">
+                            <div className="p-3.5 surface-card rounded-2xl">
                               <span className="font-semibold text-[var(--ink)] block mb-1">
                                 Lunch
                               </span>
@@ -345,7 +345,7 @@ export const DietPage: React.FC = () => {
                                 {plan.sampleDay.lunch}
                               </p>
                             </div>
-                            <div className="p-3.5 bg-[var(--field)] border border-[var(--line)] rounded-xl">
+                            <div className="p-3.5 surface-card rounded-2xl">
                               <span className="font-semibold text-[var(--ink)] block mb-1">
                                 Evening
                               </span>
@@ -353,7 +353,7 @@ export const DietPage: React.FC = () => {
                                 {plan.sampleDay.evening}
                               </p>
                             </div>
-                            <div className="p-3.5 bg-[var(--field)] border border-[var(--line)] rounded-xl">
+                            <div className="p-3.5 surface-card rounded-2xl">
                               <span className="font-semibold text-[var(--ink)] block mb-1">
                                 Dinner
                               </span>
@@ -365,8 +365,8 @@ export const DietPage: React.FC = () => {
                         </div>
 
                         {/* 6. Good to know */}
-                        <div className="p-4 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl text-xs space-y-1">
-                          <span className="font-semibold text-[var(--ink)] uppercase tracking-wider text-[11px] block">
+                        <div className="p-4 bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl text-xs space-y-1">
+                          <span className="font-semibold text-[var(--ink)] uppercase tracking-wider text-xs block">
                             Good to know
                           </span>
                           <p className="text-[var(--ink-soft)] leading-relaxed">
@@ -385,11 +385,11 @@ export const DietPage: React.FC = () => {
                                 <AppLink
                                   key={t.labItem.id}
                                   to={`/pathology-lab#${t.labItem.id}`}
-                                  className="px-3 py-1.5 bg-[var(--field)] border border-[var(--line)] text-xs text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors rounded-lg inline-flex items-center gap-1.5"
+                                  className="px-3 py-1.5 surface-card text-xs text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors rounded-lg inline-flex items-center gap-1.5"
                                   title={`View details of ${t.labItem.name} on Pathology Lab page`}
                                 >
                                   <span>{t.rawName}</span>
-                                  <span className="text-[10px] text-[var(--ink-soft)]">↗</span>
+                                  <span className="text-[11px] text-[var(--ink-soft)]">↗</span>
                                 </AppLink>
                               ))}
                             </div>
@@ -398,7 +398,7 @@ export const DietPage: React.FC = () => {
                                 to={`/book?service=lab-test&concern=Lab%20test&tests=${encodeURIComponent(
                                   validTests.map((t) => t.labItem.name).join(', ')
                                 )}`}
-                                className="motion-btn inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--ink)] bg-[var(--field)] border border-[var(--line)] hover:bg-[var(--bg-alt)] transition-colors rounded-xl"
+                                className="motion-btn inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--ink)] surface-card hover:bg-[var(--bg-alt)] transition-colors rounded-2xl"
                               >
                                 <span>Book these tests</span>
                                 <span className="btn-arrow">→</span>
@@ -411,7 +411,7 @@ export const DietPage: React.FC = () => {
                         <div className="pt-4 border-t border-[var(--line)]">
                           <AppLink
                             to="/book?concern=Diet%20consultation"
-                            className="motion-btn inline-flex items-center gap-1.5 px-6 py-3 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors rounded-xl"
+                            className="motion-btn inline-flex items-center gap-1.5 px-6 py-3 text-xs uppercase tracking-wider font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] btn-sheen transition-colors rounded-xl"
                           >
                             <span>Book a diet consultation</span>
                             <span className="btn-arrow">→</span>

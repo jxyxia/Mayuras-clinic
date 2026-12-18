@@ -13,7 +13,7 @@ export const SkinCrossSectionDiagram: React.FC<SkinCrossSectionDiagramProps> = (
   const { ref: diagramRef, revealed } = useReveal<HTMLDivElement>({ threshold: 0.2 });
 
   return (
-    <div ref={diagramRef} className="py-8 px-6 bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl">
+    <div ref={diagramRef} className="py-8 px-6 bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6">
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl text-[var(--ink)] font-normal">
@@ -353,9 +353,9 @@ export const SkinCrossSectionDiagram: React.FC<SkinCrossSectionDiagramProps> = (
                   <span className={`font-semibold ${isSelected ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>
                     {item.label}
                   </span>
-                  {isSelected && <span className="text-[10px] text-[var(--accent)] font-medium">Selected</span>}
+                  {isSelected && <span className="text-[11px] text-[var(--accent)] font-medium">Selected</span>}
                 </div>
-                <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">{item.desc}</p>
+                <p className="text-xs text-[var(--ink-soft)] mt-0.5">{item.desc}</p>
               </button>
             );
           })}

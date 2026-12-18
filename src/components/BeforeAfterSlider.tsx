@@ -454,7 +454,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                   cursor: 'ew-resize',
                 } as React.CSSProperties
               }
-              className="relative w-full aspect-[4/3] bg-[var(--bg)] border border-[var(--line)] rounded-xl overflow-hidden select-none"
+              className="relative w-full aspect-[4/3] bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl overflow-hidden select-none shadow-[var(--shadow-sm)]"
             >
               {/* Placeholder hairline frame while both images decode (CLS 0) */}
               {!imagesReady && (
@@ -496,14 +496,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                   decoding="async"
                   referrerPolicy="no-referrer"
                   draggable={false}
-                  className="w-full h-full object-contain bg-[var(--bg)] pointer-events-none"
+                  className="w-full h-full object-contain bg-[var(--bg-alt)] pointer-events-none"
                 />
               </div>
 
               {/* Quiet Editorial Before / After Labels (fade out when covered) */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-3 left-3 px-2.5 py-1 text-[10px] uppercase tracking-widest font-semibold bg-[var(--field)]/90 text-[var(--ink)] border border-[var(--line)] rounded-md transition-opacity duration-200 ${
+                className={`pointer-events-none absolute top-3 left-3 px-2.5 py-1 text-[11px] uppercase tracking-widest font-semibold bg-[var(--field)]/90 text-[var(--ink)] border border-[var(--line)] rounded-md transition-opacity duration-200 ${
                   showBeforeLabel ? 'opacity-100' : 'opacity-0'
                 }`}
               >
@@ -511,7 +511,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               </span>
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-3 right-3 px-2.5 py-1 text-[10px] uppercase tracking-widest font-semibold bg-[var(--accent)]/90 text-[var(--accent-ink)] border border-[var(--accent)] rounded-md transition-opacity duration-200 ${
+                className={`pointer-events-none absolute top-3 right-3 px-2.5 py-1 text-[11px] uppercase tracking-widest font-semibold bg-[var(--accent)]/90 text-[var(--accent-ink)] border border-[var(--accent)] rounded-md transition-opacity duration-200 ${
                   showAfterLabel ? 'opacity-100' : 'opacity-0'
                 }`}
               >
@@ -558,7 +558,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 </button>
               </div>
             </div>
-            <p className="mt-2.5 text-[11px] text-[var(--ink-soft)] text-center">
+            <p className="mt-2.5 text-xs text-[var(--ink-soft)] text-center">
               Drag the divider or use arrow keys to compare before and after treatment.
             </p>
           </div>
@@ -604,7 +604,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                     }
                   }}
                   aria-label={`Inspect ${photo.stage} photograph in full size`}
-                  className="relative w-full aspect-[4/3] bg-[var(--bg)] border border-[var(--line)] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer transition-colors hover:border-[var(--accent)]"
+                  className="motion-lift relative w-full aspect-[4/3] bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl overflow-hidden flex items-center justify-center cursor-pointer shadow-[var(--shadow-sm)] hover:border-[var(--accent)]"
                 >
                   <img
                     src={photo.src}

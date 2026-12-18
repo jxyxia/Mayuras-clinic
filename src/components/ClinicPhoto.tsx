@@ -43,7 +43,7 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
   if (!src || hasError) {
     return (
       <div
-        className={`w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl flex flex-col items-center justify-center p-6 text-center select-none ${className}`}
+        className={`w-full ${aspectClass} relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl flex flex-col items-center justify-center p-6 text-center select-none ${className}`}
       >
         <div className="w-10 h-10 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink-soft)] mb-3 bg-[var(--field)]">
           <svg
@@ -71,7 +71,7 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
           {fallbackLabel}
         </span>
         {fallbackSublabel && (
-          <span className="text-[11px] text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
+          <span className="text-xs text-[var(--ink-soft)] max-w-[200px] mt-1 leading-snug">
             {fallbackSublabel}
           </span>
         )}
@@ -81,7 +81,7 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
 
   return (
     <div
-      className={`motion-img-frame relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line)] rounded-xl ${aspectClass} ${className}`}
+      className={`motion-img-frame relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl ${aspectClass} ${className}`}
     >
       <img
         src={src}

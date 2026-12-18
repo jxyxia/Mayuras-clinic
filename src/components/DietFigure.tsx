@@ -747,8 +747,8 @@ export const DietFigure: React.FC<DietFigureProps> = ({
 
       {/* Legend in compare mode */}
       {isCompareMode && (
-        <div className="mt-4 p-3 bg-[var(--field)] border border-[var(--line)] rounded-xl text-xs space-y-2 w-full max-w-xs">
-          <div className="font-semibold text-[var(--ink)] uppercase tracking-wider text-[10px] pb-1 border-b border-[var(--line)]">
+        <div className="mt-4 p-3 surface-card rounded-2xl text-xs space-y-2 w-full max-w-xs">
+          <div className="font-semibold text-[var(--ink)] uppercase tracking-wider text-[11px] pb-1 border-b border-[var(--line)]">
             Comparison Legend
           </div>
           <div className="flex items-center gap-2">

@@ -389,8 +389,8 @@ export const TREATMENTS_DATA: TreatmentItem[] = [
     imageAlt: "Multi-step hydrating infusion for Korean glass skin"
   },
   {
-    id: "microbleeding",
-    name: "Microbleeding",
+    id: "microblading",
+    name: "Microblading",
     category: "skin",
     layer: "epidermis",
     layerLabel: "Outer skin layer",

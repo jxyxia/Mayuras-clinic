@@ -17,7 +17,7 @@ export const DoctorPlaceholder: React.FC<DoctorPlaceholderProps> = ({
 
   return (
     <div
-      className={`relative w-full ${aspectClass} bg-[var(--bg-alt)] border border-[var(--line)] overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none rounded-xl ${className}`}
+      className={`relative w-full ${aspectClass} bg-[var(--bg-alt)] border border-[var(--line-soft)] overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none rounded-2xl ${className}`}
       role="img"
       aria-label={`${label} placeholder slot`}
     >
@@ -46,12 +46,12 @@ export const DoctorPlaceholder: React.FC<DoctorPlaceholderProps> = ({
           <span className="text-xs uppercase tracking-widest font-semibold text-[var(--ink)]">
             {label}
           </span>
-          <span className="text-[11px] text-[var(--ink-soft)] max-w-xs font-serif italic">
+          <span className="text-xs text-[var(--ink-soft)] max-w-xs font-serif italic">
             {sublabel}
           </span>
         </div>
 
-        <div className="mt-2 text-[10px] text-[var(--ink-soft)] font-mono border-t border-[var(--line)] pt-2 px-4">
+        <div className="mt-2 text-[11px] text-[var(--ink-soft)] font-mono border-t border-[var(--line)] pt-2 px-4">
           Replace with real portrait (4:5 ratio)
         </div>
       </div>
