@@ -161,7 +161,6 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
             <div className="flex items-center gap-1.5">
               <span>Google Rating:</span>
               <span className="font-bold text-[var(--ink)]">4.9 / 5</span>
-              <span className="text-xs">(16 reviews)</span>
             </div>
             <span className="text-[var(--ink)]/30 hidden sm:inline" aria-hidden="true">|</span>
             <a

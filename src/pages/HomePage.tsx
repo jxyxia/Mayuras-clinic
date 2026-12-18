@@ -606,7 +606,7 @@ export const HomePage: React.FC = () => {
               <>
                 <Reveal variant="fade" delay={0}>
                   <div className="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">
-                    4.9 on Google, 16 reviews
+                    4.9 on Google
                   </div>
                 </Reveal>
                 <Reveal variant="up" delay={70}>
