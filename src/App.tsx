@@ -2,20 +2,13 @@ import React, { useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { HomePage } from './pages/HomePage';
-import { TreatmentsPage } from './pages/TreatmentsPage';
-import { LabPage } from './pages/LabPage';
-import { BookPage } from './pages/BookPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { DietPage } from './pages/DietPage';
-import { PatientResultsPage } from './pages/PatientResultsPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { TreatmentDetailPage, findTreatment } from './pages/TreatmentDetailPage';
+import { HomePage, Pages, preloadAllRoutes, treatmentIdFromPath } from './pages/routes';
 import {
   CLINIC_HOURS,
   CLINIC_HOURS_SUMMARY_LINES,
   PHONES,
   SITE_URL,
+  TREATMENTS_DATA,
 } from './config/clinicData';
 import { getOpeningHoursSpecification } from './utils/clinicHours';
 import { RouterProvider, useRouter } from './utils/router';
@@ -73,16 +66,10 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
 };
 
-const TREATMENT_PATH_PREFIX = '/treatments/';
-
-function treatmentIdFromPath(pathname: string): string | null {
-  return pathname.startsWith(TREATMENT_PATH_PREFIX) ? pathname.slice(TREATMENT_PATH_PREFIX.length) : null;
-}
-
 function seoForPath(pathname: string): RouteSeoMeta | undefined {
   if (ROUTE_SEO[pathname]) return ROUTE_SEO[pathname];
   const id = treatmentIdFromPath(pathname);
-  const treatment = id ? findTreatment(id) : undefined;
+  const treatment = id ? TREATMENTS_DATA.find((t) => t.id === id) : undefined;
   if (!treatment) return undefined;
   return {
     title: `${treatment.name} in Kamthe Nagar, Pune – Mayura's Skin & Hair Clinic`,
@@ -150,6 +137,12 @@ const AppShell: React.FC = () => {
     }
   }, []);
 
+  // Once the first page is up, fetch the other pages' code in the background.
+  useEffect(() => {
+    if (document.readyState === 'complete') preloadAllRoutes();
+    else window.addEventListener('load', preloadAllRoutes, { once: true });
+  }, []);
+
   // Update document title, meta description, canonical link, Open Graph, Twitter Card, and robots on route changes
   useEffect(() => {
     const baseUrl = resolveBaseUrl();
@@ -184,22 +177,22 @@ const AppShell: React.FC = () => {
       case '/':
         return <HomePage />;
       case '/treatments':
-        return <TreatmentsPage />;
+        return <Pages.Treatments.Page />;
       case '/pathology-lab':
-        return <LabPage />;
+        return <Pages.Lab.Page />;
       case '/diet-plans':
-        return <DietPage />;
+        return <Pages.Diet.Page />;
       case '/gallery':
-        return <GalleryPage />;
+        return <Pages.Gallery.Page />;
       case '/patient-results':
       case '/results':
-        return <PatientResultsPage />;
+        return <Pages.PatientResults.Page />;
       case '/book':
-        return <BookPage />;
+        return <Pages.Book.Page />;
       default: {
         const treatmentId = treatmentIdFromPath(pathname);
-        if (treatmentId) return <TreatmentDetailPage id={treatmentId} />;
-        return <NotFoundPage />;
+        if (treatmentId) return <Pages.TreatmentDetail.Page id={treatmentId} />;
+        return <Pages.NotFound.Page />;
       }
     }
   };

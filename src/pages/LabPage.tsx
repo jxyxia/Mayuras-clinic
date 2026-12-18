@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LAB_TESTS_DATA, LAB_FAQS, LAB_NAME, LAB_COLLECTION_NOTE, WHATSAPP_NUMBER } from '../config/clinicData';
+import { SIZES } from '../utils/images';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { AppLink } from '../utils/router';
 import { Reveal, AccordionContent } from '../components/Reveal';
@@ -61,6 +62,7 @@ export const LabPage: React.FC = () => {
               aspect="3:2"
               loading="lazy"
               objectPosition="center"
+              sizes={SIZES.wide}
               className="photo-depth w-full max-h-[500px] rounded-2xl shadow-[var(--shadow-md)]"
               fallbackLabel="The Lab"
               fallbackSublabel="Pathology counter overview"
@@ -93,6 +95,7 @@ export const LabPage: React.FC = () => {
                     width={1200}
                     height={1600}
                     aspect="4:5"
+                    sizes={SIZES.third}
                     loading="lazy"
                     objectPosition="center bottom"
                     className="w-full border-0"
@@ -123,6 +126,7 @@ export const LabPage: React.FC = () => {
                     width={1600}
                     height={1200}
                     aspect="4:5"
+                    sizes={SIZES.third}
                     loading="lazy"
                     objectPosition="center bottom"
                     className="w-full border-0"
@@ -153,6 +157,7 @@ export const LabPage: React.FC = () => {
                     width={1600}
                     height={1200}
                     aspect="4:5"
+                    sizes={SIZES.third}
                     loading="lazy"
                     objectPosition="center"
                     className="w-full border-0"
@@ -183,6 +188,7 @@ export const LabPage: React.FC = () => {
                     width={1600}
                     height={1200}
                     aspect="4:5"
+                    sizes={SIZES.third}
                     loading="lazy"
                     objectPosition="center"
                     className="w-full border-0"

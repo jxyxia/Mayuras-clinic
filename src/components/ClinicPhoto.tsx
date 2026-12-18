@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { responsiveImage, SIZES } from '../utils/images';
 
 interface ClinicPhotoProps {
   src: string;
@@ -12,6 +13,8 @@ interface ClinicPhotoProps {
   loading?: 'lazy' | 'eager';
   fallbackLabel?: string;
   fallbackSublabel?: string;
+  /** How wide the photo is shown, for picking the right-sized copy */
+  sizes?: string;
 }
 
 export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
@@ -26,7 +29,9 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
   loading = 'lazy',
   fallbackLabel = 'Clinic Image',
   fallbackSublabel = 'Photo placeholder',
+  sizes = SIZES.half,
 }) => {
+  const picture = responsiveImage(src, sizes);
   const [hasError, setHasError] = useState(false);
 
   const aspectClass =
@@ -84,11 +89,14 @@ export const ClinicPhoto: React.FC<ClinicPhotoProps> = ({
       className={`motion-img-frame relative overflow-hidden bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl ${aspectClass} ${className}`}
     >
       <img
-        src={src}
+        src={picture.src}
+        srcSet={picture.srcSet}
+        sizes={picture.sizes}
         alt={alt}
         width={width}
         height={height}
         loading={loading}
+        decoding="async"
         onError={() => setHasError(true)}
         style={{ objectPosition }}
         className={`w-full h-full object-cover rounded-xl ${imgClassName}`}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { AppLink } from '../utils/router';
 import { Reveal } from '../components/Reveal';
+import { responsiveImage, SIZES } from '../utils/images';
 
 export interface GalleryItem {
   id: string;
@@ -459,7 +460,7 @@ export const GalleryPage: React.FC = () => {
               >
                 {currentItem.src ? (
                   <img
-                    src={currentItem.src}
+                    {...responsiveImage(currentItem.src, '90vw', 1280)}
                     alt={currentItem.alt}
                     width={currentItem.width}
                     height={currentItem.height}
@@ -564,11 +565,12 @@ const GalleryGridCard: React.FC<GalleryGridCardProps> = ({ item, index, openLigh
       >
         {!showPlaceholder ? (
           <img
-            src={item.src}
+            {...responsiveImage(item.src, SIZES.third)}
             alt={item.alt}
             width={item.width}
             height={item.height}
             loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
             onError={() => setHasError(true)}
             style={{ objectPosition: item.objectPosition || 'center' }}
             className="w-full h-full object-cover rounded-xl"
