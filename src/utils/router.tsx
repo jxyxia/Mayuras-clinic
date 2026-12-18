@@ -111,8 +111,37 @@ function scrollToHashElement(hash: string): boolean {
 
 type ViewTransitionLike = { finished: Promise<void> };
 type DocumentWithVT = Document & {
-  startViewTransition?: (update: () => void) => ViewTransitionLike;
+  startViewTransition?: (update: () => void | Promise<void>) => ViewTransitionLike;
 };
+
+/* Pages are split into separate files; the router asks for a page's code
+ * before switching to it (see pages/routes.tsx). */
+type RoutePreloader = (pathname: string) => Promise<unknown>;
+let routePreloader: RoutePreloader | null = null;
+const loadedRoutes = new Set<string>();
+
+export function setRoutePreloader(preloader: RoutePreloader): void {
+  routePreloader = preloader;
+}
+
+/** Starts fetching a page's code (e.g. on hover). Calls `then` once it is ready. */
+function whenRouteReady(pathname: string, then: () => void): void {
+  if (!routePreloader || loadedRoutes.has(pathname)) {
+    then();
+    return;
+  }
+  routePreloader(pathname).finally(() => {
+    loadedRoutes.add(pathname);
+    then();
+  });
+}
+
+export function prefetchRoute(to: string): void {
+  if (typeof window === 'undefined') return;
+  const path = normalizePathname(new URL(to, window.location.origin).pathname);
+  if (new URL(to, window.location.origin).origin !== window.location.origin) return;
+  whenRouteReady(path, () => {});
+}
 
 const PHOTO_VT_NAME = 'treatment-photo';
 const scrollPositions = new Map<string, number>();
@@ -198,12 +227,21 @@ function runPageChange(fromPath: string, toPath: string, update: () => void, aft
   if (oldPhoto && oldPhotoVisible) oldPhoto.style.viewTransitionName = PHOTO_VT_NAME;
   document.documentElement.dataset.vt = oldPhotoVisible ? 'photo' : 'page';
 
-  const transition = doc.startViewTransition(() => {
+  const transition = doc.startViewTransition(async () => {
     if (oldPhoto) oldPhoto.style.viewTransitionName = '';
     apply();
     if (photoId && oldPhotoVisible) {
       const newPhoto = findPhoto(photoId);
-      if (newPhoto) newPhoto.style.viewTransitionName = PHOTO_VT_NAME;
+      if (newPhoto) {
+        newPhoto.style.viewTransitionName = PHOTO_VT_NAME;
+        // Let the arriving photo finish decoding first (it is usually preloaded on
+        // hover or touch), so the glide never lands on a blank frame. Capped, so a
+        // slow connection only delays the start briefly.
+        const img = newPhoto.querySelector('img');
+        if (img && !img.complete) {
+          await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 250))]);
+        }
+      }
     }
   });
 
@@ -246,7 +284,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const fromPath = locationRef.current.pathname;
       const savedTop = scrollPositions.get(currentEntryKey);
 
-      runPageChange(
+      whenRouteReady(next.pathname, () => runPageChange(
         fromPath,
         next.pathname,
         () => setLocation(next),
@@ -257,7 +295,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             scrollInstantly(savedTop ?? 0);
           }
         },
-      );
+      ));
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -274,28 +312,30 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const currentFull = `${fromPath}${window.location.search}${window.location.hash}`;
     const samePage = fromPath === nextPathname;
 
-    if (options?.replace) {
-      window.history.replaceState({ key: currentEntryKey }, '', nextFull);
-    } else if (nextFull !== currentFull) {
-      scrollPositions.set(currentEntryKey, window.scrollY);
-      currentEntryKey = newEntryKey();
-      window.history.pushState({ key: currentEntryKey }, '', nextFull);
-    }
+    whenRouteReady(nextPathname, () => {
+      if (options?.replace) {
+        window.history.replaceState({ key: currentEntryKey }, '', nextFull);
+      } else if (nextFull !== currentFull) {
+        scrollPositions.set(currentEntryKey, window.scrollY);
+        currentEntryKey = newEntryKey();
+        window.history.pushState({ key: currentEntryKey }, '', nextFull);
+      }
 
-    runPageChange(
-      fromPath,
-      nextPathname,
-      () => setLocation({ pathname: nextPathname, search: nextSearch, hash: nextHash }),
-      () => {
-        if (nextHash && !nextHash.startsWith('#/')) {
-          scrollToHashElement(nextHash);
-        } else if (samePage) {
-          window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
-        } else {
-          scrollInstantly(0);
-        }
-      },
-    );
+      runPageChange(
+        fromPath,
+        nextPathname,
+        () => setLocation({ pathname: nextPathname, search: nextSearch, hash: nextHash }),
+        () => {
+          if (nextHash && !nextHash.startsWith('#/')) {
+            scrollToHashElement(nextHash);
+          } else if (samePage) {
+            window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+          } else {
+            scrollInstantly(0);
+          }
+        },
+      );
+    });
   }, []);
 
   return (
@@ -346,8 +386,31 @@ export const AppLink: React.FC<AppLinkProps> = ({
     navigate(to, { replace });
   };
 
+  // Fetch the page's code as soon as someone shows interest in the link.
+  const { onPointerEnter, onFocus, onTouchStart } = rest;
+  const warm = () => {
+    if (target !== '_blank') prefetchRoute(to);
+  };
+
   return (
-    <a href={to} target={target} onClick={handleClick} {...rest}>
+    <a
+      href={to}
+      target={target}
+      onClick={handleClick}
+      {...rest}
+      onPointerEnter={(e) => {
+        warm();
+        onPointerEnter?.(e);
+      }}
+      onFocus={(e) => {
+        warm();
+        onFocus?.(e);
+      }}
+      onTouchStart={(e) => {
+        warm();
+        onTouchStart?.(e);
+      }}
+    >
       {children}
     </a>
   );

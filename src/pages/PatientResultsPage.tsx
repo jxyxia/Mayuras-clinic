@@ -65,7 +65,7 @@ export const PATIENT_RESULT_CASES: PatientResultCase[] = [
     after: {
       id: 'case-01-after',
       stage: 'After Treatment',
-      src: '/assets/aistudio/Screenshot_2026-11-19_220224_12cf2678.png',
+      src: '/assets/aistudio/Screenshot_2026-11-19_220224_12cf2678.webp',
       alt: 'Patient Case 01 after treatment showing visibly clearer facial skin and calmer complexion',
       width: 933,
       height: 935,
@@ -84,7 +84,7 @@ export const PATIENT_RESULT_CASES: PatientResultCase[] = [
     before: {
       id: 'case-02-before',
       stage: 'Before Treatment',
-      src: '/assets/aistudio/Screenshot_2026-11-19_220054_64bf2468.png',
+      src: '/assets/aistudio/Screenshot_2026-11-19_220054_64bf2468.webp',
       alt: 'Patient Case 02 before treatment showing blemishes and uneven facial skin tone',
       width: 935,
       height: 936,
@@ -92,7 +92,7 @@ export const PATIENT_RESULT_CASES: PatientResultCase[] = [
     after: {
       id: 'case-02-after',
       stage: 'After Treatment',
-      src: '/assets/aistudio/Screenshot_2026-11-19_220103_855eebef.png',
+      src: '/assets/aistudio/Screenshot_2026-11-19_220103_855eebef.webp',
       alt: 'Patient Case 02 after treatment showing smoother texture and visibly clearer facial skin',
       width: 919,
       height: 935,

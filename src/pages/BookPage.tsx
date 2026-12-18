@@ -15,6 +15,7 @@ import {
 } from '../utils/clinicHours';
 import { useClinicStatus } from '../utils/useClinicStatus';
 import { useRouter } from '../utils/router';
+import { SIZES } from '../utils/images';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { Reveal } from '../components/Reveal';
@@ -806,6 +807,7 @@ export const BookPage: React.FC = () => {
                   <Reveal variant="image">
                     <ClinicPhoto
                       src="/images/clinic-storefront.webp"
+                      sizes={SIZES.third}
                       alt="Clinic entrance with signboards, Nirman Square"
                       width={1200}
                       height={1600}

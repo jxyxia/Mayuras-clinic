@@ -15,6 +15,7 @@ import {
   DOCTOR_PORTRAIT_POSITION,
   CLINIC_HOURS_SUMMARY_LINES,
 } from '../config/clinicData';
+import { SIZES } from '../utils/images';
 import { ClinicPhoto } from '../components/ClinicPhoto';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { AppLink } from '../utils/router';
@@ -243,6 +244,7 @@ export const HomePage: React.FC = () => {
               <Reveal variant="image" className="w-full rounded-2xl overflow-hidden shadow-[var(--shadow-md)]">
                 <ClinicPhoto
                   src={CLINIC_CONFIG.doctorPhoto}
+                  sizes="(min-width: 1024px) 420px, 92vw"
                   alt={`${DOCTOR_FULL_NAME} seated in her consultation room`}
                   width={720}
                   height={960}
@@ -555,6 +557,7 @@ export const HomePage: React.FC = () => {
               <Reveal variant="image">
                 <ClinicPhoto
                   src="/images/lab-haematology.webp"
+                  sizes={SIZES.third}
                   alt="Haematology analyzer and microscope station"
                   width={1600}
                   height={1200}

@@ -3,6 +3,7 @@ import { TREATMENTS_DATA, TreatmentItem } from '../config/clinicData';
 import { AppLink, useRouter } from '../utils/router';
 import { Reveal } from '../components/Reveal';
 import { runLayoutTransition } from '../utils/motion';
+import { preloadImage, responsiveImage, SIZES } from '../utils/images';
 
 export const TreatmentsPage: React.FC = () => {
   const { search } = useRouter();
@@ -203,10 +204,18 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, index }) => {
   // so a photo gliding back onto its card lands exactly in place.
   const [skipEnter] = useState(() => typeof document !== 'undefined' && 'vt' in document.documentElement.dataset);
   const askUrl = `/book?treatment=${encodeURIComponent(treatment.name)}&category=${encodeURIComponent(treatment.category)}`;
+  // Start fetching the treatment page's photo as soon as someone shows interest,
+  // so it is ready by the time the page opens.
+  const warmPhoto = () => {
+    if (treatment.image) void preloadImage(treatment.image, SIZES.treatmentHero);
+  };
 
   return (
     <div
       data-vt-card={treatment.id}
+      onPointerEnter={warmPhoto}
+      onTouchStart={warmPhoto}
+      onFocus={warmPhoto}
       className={`motion-row ${skipEnter ? '' : 'motion-row-enter '}surface-card relative p-4 sm:p-5 flex flex-col justify-between rounded-2xl group`}
       style={
         {
@@ -219,11 +228,12 @@ const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, index }) => {
         {treatment.image && !imageError && (
           <div data-vt-photo={treatment.id} className="motion-img-frame treatment-photo mb-5 overflow-hidden rounded-xl aspect-[16/10] bg-[var(--bg-alt)]">
             <img
-              src={treatment.image}
+              {...responsiveImage(treatment.image, SIZES.treatmentCard)}
               alt={treatment.imageAlt || treatment.name}
               width={600}
               height={375}
               loading="lazy"
+              decoding="async"
               onError={() => setImageError(true)}
               className="w-full h-full object-cover"
             />

@@ -32,8 +32,8 @@
 }
 
 @theme {
-  --font-serif: "Newsreader", Georgia, Cambria, serif;
-  --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, Cambria, serif;
+  --font-sans: "Figtree Variable", "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {

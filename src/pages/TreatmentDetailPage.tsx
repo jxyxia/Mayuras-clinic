@@ -13,6 +13,7 @@ import { TREATMENT_DETAILS } from '../config/treatmentDetails';
 import { AppLink } from '../utils/router';
 import { AccordionContent, Reveal, RevealLines } from '../components/Reveal';
 import { NotFoundPage } from './NotFoundPage';
+import { preloadImage, responsiveImage, SIZES } from '../utils/images';
 
 export function findTreatment(id: string): TreatmentItem | undefined {
   return TREATMENTS_DATA.find((t) => t.id === id);
@@ -125,11 +126,12 @@ export const TreatmentDetailPage: React.FC<TreatmentDetailPageProps> = ({ id }) 
               {treatment.image && !imageError ? (
                 <div data-vt-photo={treatment.id} className="treatment-photo overflow-hidden rounded-[28px] aspect-[16/10] bg-[var(--bg-alt)] shadow-[var(--shadow-md)]">
                   <img
-                    src={treatment.image}
+                    {...responsiveImage(treatment.image, SIZES.treatmentHero)}
                     alt={treatment.imageAlt || treatment.name}
                     width={1200}
                     height={750}
                     fetchPriority="high"
+                    decoding="async"
                     onError={() => setImageError(true)}
                     className="w-full h-full object-cover"
                   />
@@ -279,11 +281,14 @@ export const TreatmentDetailPage: React.FC<TreatmentDetailPageProps> = ({ id }) 
                 <Reveal key={t.id} variant="up" staggerIndex={idx}>
                   <AppLink
                     to={`/treatments/${t.id}`}
+                    onPointerEnter={() => t.image && void preloadImage(t.image, SIZES.treatmentHero)}
+                    onTouchStart={() => t.image && void preloadImage(t.image, SIZES.treatmentHero)}
+                    onFocus={() => t.image && void preloadImage(t.image, SIZES.treatmentHero)}
                     className="motion-row surface-card rounded-2xl p-4 flex flex-col h-full group"
                   >
                     {t.image && (
                       <div data-vt-photo={t.id} className="motion-img-frame treatment-photo overflow-hidden rounded-xl aspect-[16/10] bg-[var(--bg)] mb-4">
-                        <img src={t.image} alt="" loading="lazy" width={600} height={375} className="w-full h-full object-cover" />
+                        <img {...responsiveImage(t.image, SIZES.treatmentCard)} alt="" loading="lazy" decoding="async" width={600} height={375} className="w-full h-full object-cover" />
                       </div>
                     )}
                     <h3 className="row-title font-serif text-lg text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">{t.name}</h3>
