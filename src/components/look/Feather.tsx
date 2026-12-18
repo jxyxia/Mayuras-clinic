@@ -72,23 +72,6 @@ const Eye: React.FC<{ onDark?: boolean }> = ({ onDark }) => (
 );
 
 /* ------------------------------------------------------------------ *
- * Brand mark: the feather's eye with a few strands
- * ------------------------------------------------------------------ */
-export const FeatherMark: React.FC<{ className?: string; onDark?: boolean }> = ({ className = '', onDark }) => (
-  <svg viewBox="0 0 40 56" className={className} fill="none" aria-hidden="true">
-    <g stroke={onDark ? '#DCD0D4' : '#401A34'} strokeWidth="1.3" strokeLinecap="round">
-      <path d="M20 55C20.6 47 20.4 40 20 33" />
-      <path d="M20.4 47C13 45 7 39 3.5 30M20.4 47C27 45 33 39 36.5 30" />
-      <path d="M20.3 41C12 38 5 30 3 20M20.3 41C28 38 35 30 37 20" />
-      <path d="M8 13C10 8 14 4 20 1.5C26 4 30 8 32 13" />
-    </g>
-    <path d="M20 34.5C12.5 32 9 26 9.8 19C10.7 12.5 15 8 20 6C25 8 29.3 12.5 30.2 19C31 26 27.5 32 20 34.5Z" fill="#2C8A93" />
-    <path d="M20 30.5C15 28.5 13 24.5 13.5 20C14 16 17 13 20 11.8C23 13 26 16 26.5 20C27 24.5 25 28.5 20 30.5Z" fill="#1D4F7C" />
-    <path d="M20 26C18.8 28 15.8 27 15.8 23.5C15.8 20 18 17.6 20 16.8C22 17.6 24.2 20 24.2 23.5C24.2 27 21.2 28 20 26Z" fill="#2B1030" />
-  </svg>
-);
-
-/* ------------------------------------------------------------------ *
  * Dr. Mayura's training: the feather grows, one part per qualification
  * ------------------------------------------------------------------ */
 const GROW_MS = 2000;

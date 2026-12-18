@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { CLINIC_CONFIG } from '../config/clinicData';
 import { AppLink } from '../utils/router';
-import { FeatherMark } from './look/Feather';
+import { ClinicLogo } from './ClinicLogo';
 
 interface HeaderProps {
   currentPath: string;
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
       >
         {/* Logo Wordmark */}
         <AppLink to="/" className="group flex items-center gap-2.5 sm:gap-3">
-          <FeatherMark className="h-11 sm:h-12 w-auto shrink-0" />
+          <ClinicLogo className="h-11 sm:h-12 w-auto shrink-0" />
           <span className="flex flex-col justify-center">
           <span className="flex items-baseline gap-2">
             <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">

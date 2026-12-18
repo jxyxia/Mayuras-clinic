@@ -25,7 +25,8 @@ A close in-person examination, with lab tests run in the same clinic (Rudhira Pa
 ## Brand Commitments
 - Direction, "Look closer": the site is seen through a lens, going deeper (surface, deeper layer, hair root). Calm and clinical.
 - Cream, blush, plum and sage with Newsreader and Figtree are approved. Peacock blue is a small accent only, inside the lens and the feather.
-- "Mayura" means peacock: one finely drawn feather is the brand mark.
+- Official logo: the magenta cross with a woman's profile (`src/components/ClinicLogo.tsx`). Keep its shape and colours unchanged; it is the mark in the header.
+- "Mayura" means peacock: the drawn feather is a page motif (qualifications, closing section), not the logo.
 - Headline "Skin and hair, examined closely." and the line-art skin drawing were chosen by the owner.
 - Must stay distinct from Dr. Pallavi Shipte's site (no doors, courtyard, brass, shutters, lanterns).
 
