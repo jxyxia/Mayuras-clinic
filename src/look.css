@@ -299,7 +299,8 @@ html.js [data-reveal='focus'][data-revealed='false'] img {
   border: 2px solid var(--field);
   box-shadow: 0 2px 6px rgb(41 12 31 / 0.35);
 }
-.journey-step { min-height: 50svh; padding: 1.25rem 0 2.25rem; }
+.journey-step { padding-top: 1.25rem; }
+.journey-step + .journey-step { padding-top: 2.5rem; }
 .journey-title { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); }
 .journey-note { margin-top: 0.4rem; font-size: 1rem; color: var(--ink-mid); }
 .journey-list { margin-top: 0.5rem; }
@@ -330,13 +331,14 @@ html.js [data-reveal='focus'][data-revealed='false'] img {
   .journey-link:hover .journey-link-action { text-decoration-color: currentColor; }
 }
 @media (min-width: 1024px) {
-  /* The lens block is as tall as one step, so it lines up with the text at each depth */
-  .journey { --step: max(60svh, 470px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); max-width: 1120px; margin-inline: auto; }
-  .journey-view { top: max(76px, calc((100svh - var(--step)) / 2)); height: var(--step); align-self: start; gap: 28px; padding: 0; background: none; }
+  /* The texts follow each other closely; the lens waits mid-screen beside them */
+  .journey { --view: calc(min(46svh, 380px) + 24px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); max-width: 1120px; margin-inline: auto; }
+  .journey-view { top: max(76px, calc((100svh - var(--view)) / 2)); height: var(--view); align-self: start; gap: 28px; padding: 0; background: none; }
   .journey-view::after { content: none; }
   .journey-lens-wrap { width: min(100% - 48px, 46svh, 380px); box-shadow: 0 30px 50px -28px rgb(41 12 31 / 0.5); }
   .journey-gauge { height: min(34svh, 270px); }
-  .journey-step { min-height: var(--step); padding: 0; display: flex; flex-direction: column; justify-content: center; }
+  .journey-step { padding-top: 0; }
+  .journey-step + .journey-step { padding-top: 3.5rem; }
 }
 
 /* ---------- Doctor ---------- */
