@@ -73,9 +73,9 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
       targetNumber: EXPERIENCE_CONFIG.rating,
       isDecimal: true,
       displayValue: EXPERIENCE_CONFIG.rating.toFixed(1),
-      ariaLabel: `${EXPERIENCE_CONFIG.rating.toFixed(1)} rating on Google, from ${EXPERIENCE_CONFIG.reviewCount} patient reviews`,
+      ariaLabel: `${EXPERIENCE_CONFIG.rating.toFixed(1)} rating on Google, from patient reviews`,
       label: 'rating on Google',
-      context: `From ${EXPERIENCE_CONFIG.reviewCount} patient reviews.`,
+      context: 'From patient reviews.',
     },
     // 4. Conditions and treatments
     {

@@ -121,7 +121,6 @@ export interface ExperienceConfig {
   patientsSeen: number | string;
   patientsSeenIsMinimum: boolean;
   rating: number;
-  reviewCount: number;
   statements: ExperienceStatement[];
   pullQuote: {
     quote: string;
@@ -138,7 +137,6 @@ export const EXPERIENCE_CONFIG: ExperienceConfig = {
   patientsSeen: PATIENTS_SEEN,
   patientsSeenIsMinimum: PATIENTS_SEEN_IS_MINIMUM,
   rating: 4.9,
-  reviewCount: 16,
   statements: [
     {
       number: "01",
@@ -248,7 +246,6 @@ export const CLINIC_CONFIG = {
 
   // Ratings & Social proof
   rating: 4.9,
-  reviewCount: 16,
   ratingSource: "Google Reviews",
 
   // Working Hours (Derived from CLINIC_HOURS)

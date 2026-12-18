@@ -81,7 +81,7 @@ export const HeroCopy: React.FC = () => (
         </div>
         <div className="col-span-2 sm:col-span-1">
           <span className="text-[var(--ink-soft)] block">Google Rating</span>
-          <span className="font-medium text-[var(--ink)] text-sm mt-0.5 block">4.9 ★ (16 reviews)</span>
+          <span className="font-medium text-[var(--ink)] text-sm mt-0.5 block">4.9 ★</span>
           <span className="text-xs text-[var(--ink-soft)]">Verified patient care</span>
         </div>
       </div>
