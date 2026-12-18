@@ -280,13 +280,13 @@ html.js [data-reveal='focus'][data-revealed='false'] img {
 }
 .journey-lens-wrap {
   position: relative;
-  width: min(58vw, 27svh);
+  width: min(46vw, 21svh);
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow: 0 8px 12px -8px rgb(41 12 31 / 0.4);
 }
 .journey-lens { width: 100%; height: 100%; }
-.journey-gauge { position: relative; width: 2px; height: 70%; min-height: 120px; border-radius: 2px; background: var(--line); }
+.journey-gauge { position: relative; width: 2px; height: 70%; min-height: 96px; border-radius: 2px; background: var(--line); }
 .journey-gauge-travel { position: absolute; inset: 0; }
 .journey-gauge-dot {
   position: absolute;
@@ -299,24 +299,24 @@ html.js [data-reveal='focus'][data-revealed='false'] img {
   border: 2px solid var(--field);
   box-shadow: 0 2px 6px rgb(41 12 31 / 0.35);
 }
-.journey-step { min-height: 64svh; padding: 1.5rem 0 3rem; }
-.journey-title { font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--accent); }
+.journey-step { min-height: 50svh; padding: 1.25rem 0 2.25rem; }
+.journey-title { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); }
 .journey-note { margin-top: 0.4rem; font-size: 1rem; color: var(--ink-mid); }
-.journey-list { margin-top: 1.25rem; }
+.journey-list { margin-top: 0.5rem; }
 .journey-list li + li { border-top: 1px solid var(--line); }
-.journey-link { display: block; padding: 1.35rem 0; }
+.journey-link { display: block; padding: 1rem 0; }
 .journey-link-title {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.3125rem;
   line-height: 1.2;
   color: var(--ink);
   transition: color 200ms var(--ease-out);
 }
-.journey-link-text { display: block; margin-top: 0.4rem; max-width: 34rem; line-height: 1.6; color: var(--ink-mid); }
+.journey-link-text { display: block; margin-top: 0.25rem; max-width: 34rem; line-height: 1.5; color: var(--ink-mid); }
 .journey-link-action {
   display: inline-block;
-  margin-top: 0.7rem;
+  margin-top: 0.4rem;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);
@@ -330,12 +330,13 @@ html.js [data-reveal='focus'][data-revealed='false'] img {
   .journey-link:hover .journey-link-action { text-decoration-color: currentColor; }
 }
 @media (min-width: 1024px) {
-  .journey { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); }
-  .journey-view { top: 76px; height: calc(100svh - 76px); align-self: start; gap: 36px; padding: 0; background: none; }
+  /* The lens block is as tall as one step, so it lines up with the text at each depth */
+  .journey { --step: max(60svh, 470px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); max-width: 1120px; margin-inline: auto; }
+  .journey-view { top: max(76px, calc((100svh - var(--step)) / 2)); height: var(--step); align-self: start; gap: 28px; padding: 0; background: none; }
   .journey-view::after { content: none; }
-  .journey-lens-wrap { width: min(100% - 60px, 70svh, 600px); box-shadow: 0 30px 50px -28px rgb(41 12 31 / 0.5); }
-  .journey-gauge { height: min(48svh, 400px); }
-  .journey-step { min-height: 92svh; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+  .journey-lens-wrap { width: min(100% - 48px, 46svh, 380px); box-shadow: 0 30px 50px -28px rgb(41 12 31 / 0.5); }
+  .journey-gauge { height: min(34svh, 270px); }
+  .journey-step { min-height: var(--step); padding: 0; display: flex; flex-direction: column; justify-content: center; }
 }
 
 /* ---------- Doctor ---------- */
