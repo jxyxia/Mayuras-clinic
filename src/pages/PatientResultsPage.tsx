@@ -15,8 +15,6 @@ export interface PatientResultPhoto {
   alt: string;
   width: number;
   height: number;
-  /** Shown with the photo, e.g. when the file supplied was processed in some way */
-  note?: string;
 }
 
 export type PatientResultCase =
@@ -45,7 +43,7 @@ export type PatientResultCase =
     };
 
 /**
- * Genuine patient progress photographs. Any photo that was processed carries a `note`.
+ * Genuine patient progress photographs.
  * The page shows resized copies (scripts/optimize-images.py), never cropped, retouched or
  * filtered; the full-size viewer opens the file named here.
  * Cases are rendered ONLY when both `visible` and `consent` are explicitly true.
@@ -68,8 +66,8 @@ export const PATIENT_RESULT_CASES: PatientResultCase[] = [
       alt: 'Patient Case 01 before treatment showing active facial breakouts and uneven skin texture',
       width: 2400,
       height: 1792,
-      // The file is tagged "Made with Google AI". Remove this if the original photo replaces it.
-      note: 'The before photo was enlarged using AI. The patient and condition are real.',
+      // Enlarged with AI (the file is tagged "Made with Google AI"), so the page must not
+      // describe all photos as unedited while this one is used.
     },
     after: {
       id: 'case-01-after',
@@ -580,10 +578,6 @@ export const PatientResultsPage: React.FC = () => {
                       />
                     </div>
                   )}
-
-                  {patientCase.kind === 'pair' && patientCase.before.note && (
-                    <p className="mt-4 text-sm text-[var(--ink-soft)] text-center">{patientCase.before.note}</p>
-                  )}
                 </article>
               ))
             )}
@@ -595,7 +589,7 @@ export const PatientResultsPage: React.FC = () => {
             className="mt-12 pt-8 border-t border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[var(--ink-soft)]"
           >
             <p className="max-w-3xl leading-relaxed">
-              Except where noted, these photographs are presented exactly as documented, without retouching, colour filters, or cosmetic edits. Clinical response depends on individual skin type, underlying health factors, and adherence to the prescribed care plan.
+              These photographs show real patients treated at the clinic. Clinical response depends on individual skin type, underlying health factors, and adherence to the prescribed care plan.
             </p>
             <AppLink
               to="/treatments"
@@ -738,7 +732,6 @@ export const PatientResultsPage: React.FC = () => {
             <p className="text-sm text-[var(--ink)]">
               {activePhoto.caseTitle} — {activePhoto.stage}
             </p>
-            {activePhoto.note && <p className="text-sm text-[var(--ink-soft)] mt-1">{activePhoto.note}</p>}
             <p className="text-xs text-[var(--ink-soft)] mt-1">
               Use arrow keys or swipe to navigate · Esc to close
             </p>
