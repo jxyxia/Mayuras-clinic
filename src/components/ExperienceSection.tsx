@@ -274,7 +274,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
                 {/* Plain-language label */}
                 <div
-                  className="text-xs uppercase tracking-[0.06em] sm:tracking-wider text-[var(--accent)] font-semibold mt-3 leading-snug"
+                  className={`${isCompact ? 'text-xs uppercase tracking-[0.06em] sm:tracking-wider' : 'text-[15px]'} text-[var(--accent)] font-semibold mt-3 leading-snug`}
                   data-reveal="up"
                   data-revealed={hasAnimated ? 'true' : 'false'}
                   style={
@@ -316,7 +316,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                   >
                     {statContent}
                     <span className="inline-flex items-center min-h-[44px] sm:min-h-0 mt-1 sm:mt-2">
-                      <span className="motion-link inline-flex items-center gap-1 text-xs uppercase tracking-wider text-[var(--accent)] hover:text-[var(--accent-hover)] font-semibold underline decoration-[var(--accent)] decoration-1 underline-offset-4">
+                      <span className={`motion-link inline-flex items-center gap-1 ${isCompact ? 'text-xs uppercase tracking-wider' : 'text-sm'} text-[var(--accent)] hover:text-[var(--accent-hover)] font-semibold underline decoration-[var(--accent)] decoration-1 underline-offset-4`}>
                         <span>Explore treatments</span>
                         <span className="btn-arrow">→</span>
                       </span>
@@ -395,16 +395,15 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             <div className="pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-6 min-w-0">
               <AppLink
                 to="/book"
-                className="motion-btn w-full sm:w-auto min-h-[48px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-6 py-3 text-xs uppercase tracking-wider font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] transition-colors rounded-xl"
+                className="lens-btn w-full sm:w-auto"
               >
                 <span>Book a consultation</span>
-                <span className="btn-arrow">→</span>
               </AppLink>
               <a
                 href={`tel:${EXPERIENCE_CONFIG.contactPhone.tel}`}
                 className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center text-center"
               >
-                <span className="motion-link text-xs uppercase tracking-wider font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-colors underline underline-offset-4 decoration-[var(--accent)] decoration-1">
+                <span className="motion-link text-[15px] tabular-nums font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors underline underline-offset-4 decoration-[var(--accent)] decoration-1">
                   {EXPERIENCE_CONFIG.contactPhone.display}
                 </span>
               </a>
