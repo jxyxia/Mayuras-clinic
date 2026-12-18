@@ -20,6 +20,12 @@ export const SIZES = {
   third: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw',
 } as const;
 
+/** Sizes for a whole photo fitted (not cropped) inside a 4:3 frame up to 768px wide */
+export function fittedSizes(width: number, height: number): string {
+  const share = Math.min(1, width / height / (4 / 3));
+  return `(min-width: 832px) ${Math.round(768 * share)}px, ${Math.round(92 * share)}vw`;
+}
+
 export interface ResponsiveImage {
   src: string;
   srcSet?: string;

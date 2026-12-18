@@ -385,5 +385,72 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
       1920
     ],
     "ratio": 0.6665
+  },
+  "/assets/aistudio/Generate_again_in_4_3_15b00609_2K_4e5bee81.jpg": {
+    "base": "/assets/aistudio/Generate_again_in_4_3_15b00609_2K_4e5bee81",
+    "widths": [
+      480,
+      800,
+      1280,
+      1920
+    ],
+    "ratio": 0.7467
+  },
+  "/assets/aistudio/Screenshot_2026-11-19_220224_12cf2678.webp": {
+    "base": "/assets/aistudio/Screenshot_2026-11-19_220224_12cf2678",
+    "widths": [
+      480,
+      800,
+      933
+    ],
+    "ratio": 1.0021
+  },
+  "/assets/aistudio/Screenshot_2026-11-19_220054_64bf2468.webp": {
+    "base": "/assets/aistudio/Screenshot_2026-11-19_220054_64bf2468",
+    "widths": [
+      480,
+      800,
+      935
+    ],
+    "ratio": 1.0011
+  },
+  "/assets/aistudio/Screenshot_2026-11-19_220103_855eebef.webp": {
+    "base": "/assets/aistudio/Screenshot_2026-11-19_220103_855eebef",
+    "widths": [
+      480,
+      800,
+      919
+    ],
+    "ratio": 1.0174
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM_cef86da0.jpeg": {
+    "base": "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM_cef86da0",
+    "widths": [
+      480,
+      800,
+      1280,
+      1440
+    ],
+    "ratio": 1.0
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM__1__721a1c86.jpeg": {
+    "base": "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM__1__721a1c86",
+    "widths": [
+      480,
+      800,
+      1280,
+      1440
+    ],
+    "ratio": 1.0
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.02_PM_15559f50.jpeg": {
+    "base": "/assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.02_PM_15559f50",
+    "widths": [
+      480,
+      800,
+      1280,
+      1440
+    ],
+    "ratio": 1.0
   }
 };

@@ -3,6 +3,10 @@ import { CLINIC_CONFIG, CLINIC_HOURS_SUMMARY_LINES } from '../config/clinicData'
 import { AppLink } from '../utils/router';
 import { Reveal, RevealLines } from '../components/Reveal';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { responsiveImage } from '../utils/images';
+
+/** Single photo cards are at most 672px wide */
+const CARD_SIZES = '(min-width: 720px) 672px, 92vw';
 
 export interface PatientResultPhoto {
   id: string;
@@ -11,6 +15,8 @@ export interface PatientResultPhoto {
   alt: string;
   width: number;
   height: number;
+  /** Shown with the photo, e.g. when the file supplied was processed in some way */
+  note?: string;
 }
 
 export type PatientResultCase =
@@ -39,8 +45,9 @@ export type PatientResultCase =
     };
 
 /**
- * Genuine, unaltered patient progress photographs.
- * Original files are referenced directly without cropping, retouching, or filtering.
+ * Genuine patient progress photographs. Any photo that was processed carries a `note`.
+ * The page shows resized copies (scripts/optimize-images.py), never cropped, retouched or
+ * filtered; the full-size viewer opens the file named here.
  * Cases are rendered ONLY when both `visible` and `consent` are explicitly true.
  */
 export const PATIENT_RESULT_CASES: PatientResultCase[] = [
@@ -61,6 +68,8 @@ export const PATIENT_RESULT_CASES: PatientResultCase[] = [
       alt: 'Patient Case 01 before treatment showing active facial breakouts and uneven skin texture',
       width: 2400,
       height: 1792,
+      // The file is tagged "Made with Google AI". Remove this if the original photo replaces it.
+      note: 'The before photo was enlarged using AI. The patient and condition are real.',
     },
     after: {
       id: 'case-01-after',
@@ -246,7 +255,7 @@ const ResultPhotoCard: React.FC<ResultPhotoCardProps> = ({
         >
           {!hasError ? (
             <img
-              src={photo.src}
+              {...responsiveImage(photo.src, CARD_SIZES)}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
@@ -430,7 +439,7 @@ export const PatientResultsPage: React.FC = () => {
             {/* Quiet unboxed editorial metadata — fades in 150ms after heading */}
             <Reveal variant="fade" delay={260} immediate>
               <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--ink-soft)]">
-                <span>Unedited patient photographs</span>
+                <span>Real patient photographs</span>
                 <span aria-hidden="true">·</span>
                 <span>Shared with patient consent</span>
                 <span aria-hidden="true">·</span>
@@ -571,6 +580,10 @@ export const PatientResultsPage: React.FC = () => {
                       />
                     </div>
                   )}
+
+                  {patientCase.kind === 'pair' && patientCase.before.note && (
+                    <p className="mt-4 text-sm text-[var(--ink-soft)] text-center">{patientCase.before.note}</p>
+                  )}
                 </article>
               ))
             )}
@@ -582,7 +595,7 @@ export const PatientResultsPage: React.FC = () => {
             className="mt-12 pt-8 border-t border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[var(--ink-soft)]"
           >
             <p className="max-w-3xl leading-relaxed">
-              These photographs are presented exactly as documented, without retouching, colour filters, or cosmetic edits. Clinical response depends on individual skin type, underlying health factors, and adherence to the prescribed care plan.
+              Except where noted, these photographs are presented exactly as documented, without retouching, colour filters, or cosmetic edits. Clinical response depends on individual skin type, underlying health factors, and adherence to the prescribed care plan.
             </p>
             <AppLink
               to="/treatments"
@@ -695,6 +708,10 @@ export const PatientResultsPage: React.FC = () => {
               >
                 <img
                   src={activePhoto.src}
+                  // Show the small copy at once while the full-size file arrives
+                  style={{
+                    background: `center / 100% 100% no-repeat url("${responsiveImage(activePhoto.src, '').src}")`,
+                  }}
                   alt={activePhoto.alt}
                   width={activePhoto.width}
                   height={activePhoto.height}
@@ -721,6 +738,7 @@ export const PatientResultsPage: React.FC = () => {
             <p className="text-sm text-[var(--ink)]">
               {activePhoto.caseTitle} — {activePhoto.stage}
             </p>
+            {activePhoto.note && <p className="text-sm text-[var(--ink-soft)] mt-1">{activePhoto.note}</p>}
             <p className="text-xs text-[var(--ink-soft)] mt-1">
               Use arrow keys or swipe to navigate · Esc to close
             </p>

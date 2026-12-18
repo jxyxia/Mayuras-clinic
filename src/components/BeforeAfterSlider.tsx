@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion, useReveal } from '../utils/motion';
+import { fittedSizes, preloadImage, responsiveImage } from '../utils/images';
 
 export interface SliderPhoto {
   id: string;
@@ -62,35 +63,37 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     immediate: eager,
   });
 
-  // Preload & decode both images before running reveal/intro sweep (prevents layout shifts)
+  // Decode both photos before the reveal/intro sweep. The first case loads at once;
+  // later ones start when they are within about a screen and a half of view.
   useEffect(() => {
+    const track = trackRef.current;
     let cancelled = false;
-
-    const decodeImage = (src: string) =>
-      new Promise<void>((resolve) => {
-        const img = new Image();
-        img.src = src;
-        if (typeof img.decode === 'function') {
-          img
-            .decode()
-            .then(() => resolve())
-            .catch(() => resolve());
-        } else {
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
-        }
+    const load = () => {
+      Promise.all(
+        [before, after].map((p) => preloadImage(p.src, fittedSizes(p.width, p.height))),
+      ).then(() => {
+        if (!cancelled) setImagesReady(true);
       });
-
-    Promise.all([decodeImage(before.src), decodeImage(after.src)]).then(() => {
-      if (!cancelled) {
-        setImagesReady(true);
-      }
-    });
-
+    };
+    let observer: IntersectionObserver | null = null;
+    if (eager || !track || typeof IntersectionObserver === 'undefined') {
+      load();
+    } else {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer?.disconnect();
+          load();
+        },
+        { rootMargin: '1200px 0px' },
+      );
+      observer.observe(track);
+    }
     return () => {
       cancelled = true;
+      observer?.disconnect();
     };
-  }, [before.src, after.src]);
+  }, [before, after, eager]);
 
   // Apply `--pos` directly via CSS variable inside rAF for silky 60fps dragging
   const applyPos = useCallback((nextPos: number) => {
@@ -468,7 +471,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
               {/* Base Layer: Before photograph (left side 0..pos%) */}
               <img
-                src={before.src}
+                {...responsiveImage(before.src, fittedSizes(before.width, before.height))}
                 alt={before.alt}
                 width={before.width}
                 height={before.height}
@@ -488,7 +491,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                 }}
               >
                 <img
-                  src={after.src}
+                  {...responsiveImage(after.src, fittedSizes(after.width, after.height))}
                   alt={after.alt}
                   width={after.width}
                   height={after.height}
@@ -607,7 +610,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
                   className="motion-lift relative w-full aspect-[4/3] bg-[var(--bg-alt)] border border-[var(--line-soft)] rounded-2xl overflow-hidden flex items-center justify-center cursor-pointer shadow-[var(--shadow-sm)] hover:border-[var(--accent)]"
                 >
                   <img
-                    src={photo.src}
+                    {...responsiveImage(photo.src, fittedSizes(photo.width, photo.height))}
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}

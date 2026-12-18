@@ -7,8 +7,11 @@ what their screen needs. Run after adding or replacing a photo:
 - Photos in public/images (and public/images/treatments) get WebP copies at
   480, 800, 1280 and 1920px wide (never wider than the original), named like
   hifu-800.webp. Originals are left untouched.
-- Patient result screenshots (PNG) get a LOSSLESS WebP copy: every pixel stays
-  identical, so the photos remain genuinely unedited, just smaller files.
+- Patient result photos get the same kind of copies at a higher quality, resized
+  only. The page shows those; "View full size" still opens the full-size file.
+- Patient result screenshots (PNG) also get a LOSSLESS full-size WebP copy with
+  every pixel identical.
+- XMP metadata (such as an AI-generated tag) is carried over to the copies.
 - Writes src/config/imageVariants.ts, which the site reads to build srcset.
 """
 
@@ -24,6 +27,7 @@ PUBLIC = os.path.join(ROOT, "public")
 PHOTO_DIRS = ["images", "images/treatments"]
 WIDTHS = [480, 800, 1280, 1920]
 QUALITY = 80
+RESULT_QUALITY = 88  # patient photos: keep fine skin detail
 VARIANT_RE = re.compile(r"-\d+w?\.webp$")
 
 # Patient result screenshots: lossless only
@@ -33,16 +37,26 @@ LOSSLESS = [
     "assets/aistudio/Screenshot_2026-11-19_220103_855eebef.png",
 ]
 
+# Photos shown on the Patient Results page (see PatientResultsPage.tsx)
+RESULT_PHOTOS = [
+    "assets/aistudio/Generate_again_in_4_3_15b00609_2K_4e5bee81.jpg",
+    *(os.path.splitext(p)[0] + ".webp" for p in LOSSLESS),
+    "assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM_cef86da0.jpeg",
+    "assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.01_PM__1__721a1c86.jpeg",
+    "assets/aistudio/WhatsApp_Image_2026-11-01_at_4.27.02_PM_15559f50.jpeg",
+]
+
 
 def public_url(rel: str) -> str:
     return "/" + rel.replace(os.sep, "/")
 
 
-def make_variants(rel: str) -> list[int]:
+def make_variants(rel: str, quality: int = QUALITY) -> list[int]:
     src = os.path.join(PUBLIC, rel)
     base, _ = os.path.splitext(src)
     with Image.open(src) as im:
         im.load()
+        extra = {"xmp": im.info["xmp"]} if im.info.get("xmp") else {}
         if im.mode not in ("RGB", "RGBA"):
             im = im.convert("RGB")
         orig_w, orig_h = im.size
@@ -55,13 +69,24 @@ def make_variants(rel: str) -> list[int]:
             out = f"{base}-{w}.webp"
             if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
                 h = round(orig_h * w / orig_w)
-                im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=QUALITY, method=6)
+                im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=quality, method=6, **extra)
             made.append(w)
         return made
 
 
 def main() -> int:
     manifest: dict[str, dict] = {}
+
+    def add(rel: str, quality: int = QUALITY) -> None:
+        widths = make_variants(rel, quality)
+        with Image.open(os.path.join(PUBLIC, rel)) as im:
+            w, h = im.size
+        manifest[public_url(rel)] = {
+            "base": public_url(os.path.splitext(rel)[0]),
+            "widths": widths,
+            "ratio": round(h / w, 4),
+        }
+
     for d in PHOTO_DIRS:
         folder = os.path.join(PUBLIC, d)
         for name in sorted(os.listdir(folder)):
@@ -70,12 +95,7 @@ def main() -> int:
                 continue
             if not name.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
                 continue
-            rel = os.path.relpath(path, PUBLIC)
-            widths = make_variants(rel)
-            stem = public_url(os.path.splitext(rel)[0])
-            with Image.open(path) as im:
-                w, h = im.size
-            manifest[public_url(rel)] = {"base": stem, "widths": widths, "ratio": round(h / w, 4)}
+            add(os.path.relpath(path, PUBLIC))
 
     lossless = {}
     for rel in LOSSLESS:
@@ -85,6 +105,9 @@ def main() -> int:
             with Image.open(src) as im:
                 im.save(out, "WEBP", lossless=True, method=6)
         lossless[public_url(rel)] = public_url(os.path.relpath(out, PUBLIC))
+
+    for rel in RESULT_PHOTOS:
+        add(rel, RESULT_QUALITY)
 
     ts = os.path.join(ROOT, "src", "config", "imageVariants.ts")
     with open(ts, "w", encoding="utf-8", newline="\n") as f:

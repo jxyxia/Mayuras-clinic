@@ -53,12 +53,12 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/patient-results': {
     title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
+      "Genuine before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
   },
   '/results': {
     title: "Patient Results – Mayura's Skin & Hair Clinic",
     description:
-      "Genuine, unedited before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
+      "Genuine before-and-after patient skin treatment photographs from Mayura's Skin & Hair Clinic at Kamthe Nagar, Yewalewadi Road, Pune.",
   },
   '/book': {
     title: "Book Appointment – Mayura's Skin & Hair Clinic",
