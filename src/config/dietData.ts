@@ -3,9 +3,8 @@
  * Simple diet guidance from the clinic for everyday health, losing weight and gaining weight.
  */
 
-// Everyday balance and Obesity management are approved by Dr. Mayura.
-// The Healthy weight gain text (and the obesity tagline) was drafted on 2026-12-21: set to true once the doctor approves it.
-export const REVIEWED_BY_DOCTOR = false;
+// All text approved by Dr. Mayura. Set back to false if it is reworded without the doctor's review.
+export const REVIEWED_BY_DOCTOR = true;
 
 export type BodyZoneId =
   | 'scalp'

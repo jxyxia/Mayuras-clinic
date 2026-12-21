@@ -17,7 +17,7 @@ A close in-person examination, with lab tests run in the same clinic (Rudhira Pa
 
 ## Capabilities and Constraints
 - Vite, React 19, TypeScript, Tailwind 4, custom router. Evolve this site; do not restart it or change framework.
-- All clinic facts and wording in `src/config/` and the pages are approved by Dr. Mayura. Keep names, hours, phones, credentials, reviews, treatments and diet text unchanged. Exception: the Healthy weight gain plan (added 2026-12-21) is a draft waiting for Dr. Mayura's approval.
+- All clinic facts and wording in `src/config/` and the pages are approved by Dr. Mayura. Keep names, hours, phones, credentials, reviews, treatments and diet text unchanged.
 - Not real yet: the `[CLIENT_EMAIL: ...]` placeholder and the `example.com` site address.
 - Never state a count of Google reviews.
 - Nothing is pushed, merged or deployed without the owner's explicit go-ahead.
