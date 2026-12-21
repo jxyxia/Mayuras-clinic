@@ -830,6 +830,9 @@ export const BookPage: React.FC = () => {
                       className="w-full h-full"
                     />
                   </div>
+                  <p className="mt-2 text-sm text-[var(--ink-mid)] leading-snug">
+                    The map pin shows Rudhira Pathology Lab, our in-house lab in the same building.
+                  </p>
                 </Reveal>
               </div>
             </div>

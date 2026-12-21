@@ -240,9 +240,9 @@ export const CLINIC_CONFIG = {
     full: `Shop no 3, Nirman Square, ${LOCATION_FULL}, Pune, Maharashtra 411048`
   },
   
-  // Google Maps Integration
-  mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.6063510505193!2d73.89451157497175!3d18.448559082631502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eb9950a41d01%3A0xe9f54668ba5b00c3!2sNirman%20Square!5e0!3m2!1sen!2sin!4v1713000000000!5m2!1sen!2sin",
-  mapsDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Nirman+Square+Kamthe+Nagar+Yewalewadi+Road+Pune+411048",
+  // Google Maps: both use the Rudhira Pathology Lab pin (same building). The "Mayura" and "Nirman Square" pins on Google are in the wrong place.
+  mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d850!2d73.887036!3d18.4392039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2ebc179899f41%3A0x75c83eff9954abad!2sRUDHIRA%20PATHOLOGY%20LAB!5e0!3m2!1sen!2sin!4v1797834322588!5m2!1sen!2sin",
+  mapsDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Rudhira+Pathology+Lab+Nirman+Square+Yewalewadi+Pune+411048&query_place_id=ChIJQZ-JecHrwjsRratUmf8-yHU",
 
   // Ratings & Social proof
   rating: 4.9,
