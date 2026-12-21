@@ -1,6 +1,6 @@
 /**
  * Diet Plans Configuration for Mayura's Skin & Hair Clinic
- * Simple diet guidance from the clinic for skin, hair, sugar, heart, iron levels and weight.
+ * Simple diet guidance from the clinic for everyday health, losing weight and gaining weight.
  */
 
 // All text approved by Dr. Mayura. Set back to false if it is reworded without the doctor's review.
@@ -14,6 +14,7 @@ export type BodyZoneId =
   | 'liver'
   | 'gut'
   | 'bones'
+  | 'muscles'
   | 'blood';
 
 export interface SampleDay {
@@ -25,11 +26,12 @@ export interface SampleDay {
 
 export interface DietPlanItem {
   id: string;
-  number: string;
   name: string;
   tagline: string;
   who: string;
   zones: BodyZoneId[];
+  /** How the drawn figure changes when the plan is chosen */
+  body: 'steady' | 'slims' | 'fills';
   include: string[];
   goEasy: string[];
   sampleDay: SampleDay;
@@ -45,17 +47,18 @@ export const ZONE_LABELS: Record<BodyZoneId, string> = {
   liver: 'Liver metabolism',
   gut: 'Digestion and gut flora',
   bones: 'Bone density and joints',
+  muscles: 'Muscle strength',
   blood: 'Blood and iron transport',
 };
 
 export const DIET_PLANS: DietPlanItem[] = [
   {
     id: 'everyday-balance',
-    number: '01',
     name: 'Everyday balance',
     tagline: 'A steady plate for energy, digestion and skin.',
     who: 'For people who feel tired often, eat at irregular times, or want a simple reset.',
     zones: ['gut', 'blood', 'skin', 'scalp'],
+    body: 'steady',
     include: [
       'Dal, sprouts and other pulses',
       'Seasonal vegetables and leafy greens',
@@ -85,84 +88,12 @@ export const DIET_PLANS: DietPlanItem[] = [
     ],
   },
   {
-    id: 'sugar-and-heart',
-    number: '02',
-    name: 'Sugar and heart care',
-    tagline: 'Meals that help keep sugar and cholesterol steadier.',
-    who: 'For people with high blood sugar, prediabetes, high cholesterol, or a family history of either.',
-    zones: ['liver', 'heart', 'gut', 'blood'],
-    include: [
-      'Jowar, bajra, oats and other whole grains in measured portions',
-      'Dal, sprouts or rajma with every meal',
-      'Plenty of non-starchy vegetables',
-      'Methi and other bitter greens',
-      'A small handful of walnuts or almonds',
-      'Fish, eggs or paneer for protein',
-    ],
-    goEasy: [
-      'Sweets, jaggery and extra sugar in tea',
-      'Large portions of white rice and maida',
-      'Fried and bakery foods',
-      'Fruit juice (the whole fruit is a better choice)',
-      'Too much salt and pickle',
-    ],
-    sampleDay: {
-      morning: 'Vegetable upma or moong dal chilla.',
-      lunch: 'Jowar roti, dal, sabzi and salad.',
-      evening: 'Roasted chana or a small bowl of sprouts.',
-      dinner: 'Vegetable soup with one roti and paneer or egg bhurji.',
-    },
-    note: 'Do not stop or change your sugar or blood pressure medicines on your own. Speak to the doctor first.',
-    tests: [
-      'Fasting Blood Sugar',
-      'HbA1c',
-      'Lipid Profile',
-      'Liver Function Test',
-    ],
-  },
-  {
-    id: 'iron-protein-bones',
-    number: '03',
-    name: 'Iron, protein and bone strength',
-    tagline: 'For tiredness, hair fall and weak nails.',
-    who: 'For people whose reports show low iron, vitamin D or B12, or who eat very little protein.',
-    zones: ['blood', 'bones', 'scalp', 'skin'],
-    include: [
-      'Palak, methi and other leafy greens with a squeeze of lemon',
-      'Dal, rajma, chana and sprouts',
-      'Eggs, fish, chicken or paneer',
-      'Til (sesame), ragi and almonds for calcium',
-      'Amla, guava or lemon along with meals',
-      'Milk and curd',
-    ],
-    goEasy: [
-      'Tea or coffee right with meals, as they reduce iron absorption',
-      'Meals that are only rice and pickle',
-      'Crash diets',
-      'Soft drinks',
-    ],
-    sampleDay: {
-      morning: 'Besan chilla with mint chutney and a glass of milk.',
-      lunch: 'Roti, palak dal, one vegetable and lemon.',
-      evening: 'Roasted peanuts or a sprouts chaat with lemon.',
-      dinner: 'Roti or rice with fish curry or paneer sabzi, and a vegetable.',
-    },
-    note: "Do not start iron or vitamin supplements without a blood test and the doctor's advice. Food alone is often not enough for vitamin D.",
-    tests: [
-      'Hemoglobin',
-      'Ferritin',
-      'Serum Iron',
-      'Vitamin B12',
-      'Vitamin D (25-OH)',
-    ],
-  },
-  {
     id: 'obesity-management',
-    number: '04',
     name: 'Obesity management',
-    tagline: 'A steady, doctor-guided way to manage weight.',
+    tagline: 'A steady, doctor-guided way to lose weight.',
     who: 'For adults whose weight is affecting their health, and who want a plan that is guided by a doctor.',
     zones: ['heart', 'liver', 'gut', 'bones', 'blood'],
+    body: 'slims',
     include: [
       'Protein at every meal: dal, eggs, fish, paneer or curd',
       'Vegetables filling half the plate',
@@ -190,6 +121,42 @@ export const DIET_PLANS: DietPlanItem[] = [
       'Lipid Profile',
       'Liver Function Test',
       'Fasting Blood Sugar',
+    ],
+  },
+  {
+    id: 'healthy-weight-gain',
+    name: 'Healthy weight gain',
+    tagline: 'A steady, doctor-guided way to gain weight and strength.',
+    who: 'For adults who are underweight, or who find it hard to gain weight.',
+    zones: ['gut', 'muscles', 'bones', 'blood'],
+    body: 'fills',
+    include: [
+      'Protein at every meal: dal, eggs, paneer, fish or chicken',
+      'Milk and curd',
+      'Nuts, peanuts and til (sesame)',
+      'Banana and other fruit',
+      'Roti, rice and potato in good portions',
+      'Small meals more often through the day',
+    ],
+    goEasy: [
+      'Skipping meals',
+      'Filling up on tea or coffee before meals',
+      'Gaining weight with fried food and sweets',
+      "Weight gain powders without the doctor's advice",
+    ],
+    sampleDay: {
+      morning: 'Vegetable paratha with curd, and a banana.',
+      lunch: 'Roti, rice, dal, one vegetable, and paneer or egg.',
+      evening: 'Peanut chikki or a banana milkshake.',
+      dinner: 'Khichdi with a little ghee, and curd.',
+    },
+    note: 'If you are losing weight without trying, see a doctor first. The cause should be checked before starting a plan.',
+    tests: [
+      'Complete Blood Count (CBC)',
+      'Thyroid profile (TSH, T3, T4)',
+      'Fasting Blood Sugar',
+      'Vitamin B12',
+      'Vitamin D (25-OH)',
     ],
   },
 ];

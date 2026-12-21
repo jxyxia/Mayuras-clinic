@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { BodyZoneId } from '../config/dietData';
+import { BodyZoneId, DietPlanItem } from '../config/dietData';
 import { prefersReducedMotion, useReveal } from '../utils/motion';
 import { LensRing } from './hero/HeroLens';
 
@@ -9,11 +9,14 @@ import { LensRing } from './hero/HeroLens';
  * supports it, then moves gently (the heart beats, blood flows, and so on).
  * A lens travels over the supported areas one by one and shows each one larger;
  * it goes straight to an area when that area is chosen.
+ * Choosing a weight plan first changes the body's outline: it slims, or fills out.
  * Movement pauses whenever the figure is off screen, so it costs nothing
  * while the rest of the page scrolls. Styles are in pages/DietPage.css.
  */
 
 interface DietFigureProps {
+  planId: string;
+  body: DietPlanItem['body'];
   zones: BodyZoneId[];
   /** Area being pointed at in the list: the others step back */
   focusZone?: BodyZoneId | null;
@@ -23,15 +26,90 @@ interface DietFigureProps {
 const W = 520;
 const H = 480;
 
-const CONTOUR =
-  'M118 466 C120 432 124 402 128 372 C136 320 140 274 148 230 C154 198 172 184 204 176 C224 170 239 164 239 150 L239 128 C229 118 220 104 219 86 C217 56 232 34 260 34 C288 34 303 56 301 86 C300 104 291 118 281 128 L281 150 C281 164 296 170 316 176 C348 184 366 198 372 230 C380 274 384 320 392 372 C396 402 400 432 402 466';
-const INNER_LINES = [
-  'M239 128 C246 138 253 143 260 143 C267 143 274 138 281 128',
-  'M180 250 C183 300 194 325 194 356 C192 390 180 420 176 466',
-  'M340 250 C337 300 326 325 326 356 C328 390 340 420 344 466',
-  'M180 250 C176 310 166 390 158 466',
-  'M340 250 C344 310 354 390 362 466',
+/*
+ * The outline at three builds: thin (-1), steady (0) and full (1). Each row is the
+ * left half as points of one curved path; the right half mirrors it, and any build
+ * in between is a mix of two rows.
+ */
+type Build = [thin: number[], steady: number[], full: number[]];
+const CONTOUR_BUILD: Build = [
+  [134, 466, 135, 432, 138, 402, 141, 372, 147, 320, 150, 274, 158, 234, 164, 203, 180, 188, 208, 179, 228, 173, 243, 166, 243, 152, 243, 144, 243, 136, 243, 128, 233, 119, 223, 105, 221, 86, 219, 56, 233, 34, 260, 34],
+  [118, 466, 120, 432, 124, 402, 128, 372, 136, 320, 140, 274, 148, 230, 154, 198, 172, 184, 204, 176, 224, 170, 239, 164, 239, 150, 239, 143, 239, 135, 239, 128, 229, 118, 220, 104, 219, 86, 217, 56, 232, 34, 260, 34],
+  [92, 466, 92, 430, 97, 398, 102, 368, 110, 316, 118, 268, 130, 226, 140, 196, 164, 182, 198, 175, 220, 170, 234, 165, 234, 153, 234, 147, 234, 141, 234, 135, 221, 126, 211, 108, 212, 86, 212, 54, 231, 34, 260, 34],
 ];
+const CHIN_BUILD: Build = [
+  [243, 128, 248, 137, 254, 142, 260, 142],
+  [239, 128, 246, 138, 253, 143, 260, 143],
+  [234, 135, 242, 147, 251, 152, 260, 152],
+];
+const TORSO_BUILD: Build = [
+  [184, 252, 190, 300, 207, 325, 207, 356, 206, 390, 196, 420, 192, 466],
+  [180, 250, 183, 300, 194, 325, 194, 356, 192, 390, 180, 420, 176, 466],
+  [172, 252, 166, 300, 158, 330, 156, 360, 155, 394, 158, 428, 160, 466],
+];
+const ARM_BUILD: Build = [
+  [184, 252, 181, 310, 172, 390, 165, 466],
+  [180, 250, 176, 310, 166, 390, 158, 466],
+  [172, 252, 164, 306, 146, 384, 134, 466],
+];
+
+const at = ([thin, steady, full]: Build, build: number) =>
+  steady.map((n, i) => n + ((build < 0 ? thin : full)[i] - n) * Math.abs(build));
+const toPath = (n: number[]) => {
+  const p = n.map((v) => v.toFixed(1));
+  return `M${p[0]} ${p[1]} C${p.slice(2).join(' ')}`;
+};
+const mirror = (n: number[]) => n.map((v, i) => (i % 2 ? v : W - v));
+const whole = (left: number[]) => {
+  const right: number[] = [];
+  for (let i = left.length - 4; i >= 0; i -= 2) right.push(W - left[i], left[i + 1]);
+  return [...left, ...right];
+};
+
+const outlineAt = (build: number) => {
+  const contour = toPath(whole(at(CONTOUR_BUILD, build)));
+  const torso = at(TORSO_BUILD, build);
+  const arm = at(ARM_BUILD, build);
+  return {
+    body: `${contour} Z`,
+    contour,
+    chin: toPath(whole(at(CHIN_BUILD, build))),
+    torsoLeft: toPath(torso),
+    torsoRight: toPath(mirror(torso)),
+    armLeft: toPath(arm),
+    armRight: toPath(mirror(arm)),
+  };
+};
+type OutlinePart = keyof ReturnType<typeof outlineAt>;
+const STEADY = outlineAt(0);
+const INNER_PARTS: OutlinePart[] = ['chin', 'torsoLeft', 'torsoRight', 'armLeft', 'armRight'];
+
+/** The tape follows the waist, and its loose end grows as it is pulled in */
+const tapeAt = (build: number) => {
+  const half = W / 2 - at(TORSO_BUILD, build)[6];
+  const [l, r] = [W / 2 - half, W / 2 + half];
+  return {
+    band: `M${l.toFixed(1)} 350 C${(l + half * 0.45).toFixed(1)} 369 ${(r - half * 0.45).toFixed(1)} 369 ${r.toFixed(1)} 350`,
+    tail: `M281 361 L287 ${(376 + (1 - build) * 46).toFixed(1)}`,
+  };
+};
+
+const TAPE_START = tapeAt(0);
+
+/** Where each kind of plan starts and ends */
+const CHANGE: Record<DietPlanItem['body'], { from?: number; to: number }> = {
+  steady: { to: 0 },
+  slims: { from: 1, to: 0.12 },
+  fills: { from: -1, to: 0 },
+};
+const LEAD_MS = 550;
+const HOLD_MS = 200;
+const CHANGE_MS = 2300;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
+
+const DELTOID = 'M196 184 C172 187 158 201 153 232 C155 246 160 251 166 252 C171 233 182 212 201 199 C204 192 202 185 196 184 Z';
+const BICEPS = 'M161 260 C149 274 144 300 143 326 C145 341 154 345 161 336 C169 314 175 288 174 264 C171 255 165 254 161 260 Z';
+const FIBRES = ['M192 191 C176 199 166 214 160 240', 'M196 196 C182 205 171 220 165 244', 'M163 266 C155 284 151 306 150 332', 'M169 267 C165 288 160 310 155 333'];
 
 // Centre-parted hair: a soft shape with strands that sweep out from the roots
 const HAIR_SHAPE =
@@ -81,11 +159,12 @@ const CALLOUTS: Record<BodyZoneId, { label: string; side: 'left' | 'right'; y: n
   thyroid: { label: 'Thyroid', side: 'left', y: 78, to: [248, 160] },
   skin: { label: 'Skin', side: 'left', y: 128, to: [186, 181] },
   bones: { label: 'Bones', side: 'left', y: 216, to: [206, 236] },
+  muscles: { label: 'Muscles', side: 'left', y: 272, to: [154, 292] },
   liver: { label: 'Liver', side: 'left', y: 316, to: [224, 304] },
 };
 
 // Areas light up from head to hips
-const ORDER: BodyZoneId[] = ['scalp', 'skin', 'thyroid', 'bones', 'heart', 'blood', 'liver', 'gut'];
+const ORDER: BodyZoneId[] = ['scalp', 'skin', 'thyroid', 'bones', 'muscles', 'heart', 'blood', 'liver', 'gut'];
 
 /** Where the lens looks for each area */
 const LOOK_AT: Record<BodyZoneId, [number, number]> = {
@@ -93,6 +172,7 @@ const LOOK_AT: Record<BodyZoneId, [number, number]> = {
   skin: [196, 196],
   thyroid: [260, 158],
   bones: [246, 236],
+  muscles: [168, 250],
   heart: [272, 240],
   blood: [348, 262],
   liver: [248, 300],
@@ -101,7 +181,7 @@ const LOOK_AT: Record<BodyZoneId, [number, number]> = {
 const LENS_ZOOM = 1.75;
 const LENS_HOLD_MS = 2800;
 
-export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null, className = '' }) => {
+export const DietFigure: React.FC<DietFigureProps> = ({ planId, body, zones, focusZone = null, className = '' }) => {
   const { ref: revealRef, revealed } = useReveal<HTMLDivElement>({ threshold: 0.2 });
   const stageRef = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
@@ -114,20 +194,87 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
     return () => observer.disconnect();
   }, []);
 
+  // Which plan the areas are lit for, and which one the outline has settled into
+  const [firstPlan] = useState(planId);
+  const [litFor, setLitFor] = useState(planId);
+  const [settledFor, setSettledFor] = useState(planId);
+  const buildRef = useRef(0);
+  const lit = litFor === planId;
+  const settled = settledFor === planId;
+  const hurry = focusZone !== null;
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || settled || !live) return;
+    const main = stage.querySelectorAll<SVGPathElement>('.df-main [data-part]');
+    const copy = stage.querySelectorAll<SVGPathElement>('.df-lens-art [data-part]');
+    const band = stage.querySelectorAll<SVGPathElement>('[data-tape="band"]');
+    const tail = stage.querySelectorAll<SVGPathElement>('[data-tape="tail"]');
+    const ribs = stage.querySelector<SVGGElement>('.df-main .df-bones .df-off');
+
+    const shape = (paths: NodeListOf<SVGPathElement>, build: number) => {
+      const outline = outlineAt(build);
+      paths.forEach((p) => p.setAttribute('d', outline[p.dataset.part as OutlinePart]));
+    };
+    const draw = (build: number) => {
+      buildRef.current = build;
+      shape(main, build);
+      // Ribs show a little more on a thin body
+      if (ribs) ribs.style.strokeWidth = String(1 + Math.max(0, -build));
+      if (body !== 'slims') return;
+      const tape = tapeAt(build);
+      band.forEach((p) => p.setAttribute('d', tape.band));
+      tail.forEach((p) => p.setAttribute('d', tape.tail));
+    };
+
+    const { from, to } = CHANGE[body];
+    const finish = () => {
+      draw(to);
+      shape(copy, to);
+      setLitFor(planId);
+      setSettledFor(planId);
+    };
+    if (hurry || prefersReducedMotion()) {
+      finish();
+      return;
+    }
+
+    const start = buildRef.current;
+    const first = from ?? to;
+    if (from === undefined) setLitFor(planId);
+    let raf = 0;
+    let began = 0;
+    const tick = (now: number) => {
+      began ||= now;
+      const t = now - began;
+      const change = (t - LEAD_MS - HOLD_MS) / CHANGE_MS;
+      if (from === undefined ? t >= LEAD_MS : change >= 1) {
+        finish();
+        return;
+      }
+      if (t < LEAD_MS) draw(start + (first - start) * easeInOut(t / LEAD_MS));
+      else draw(first + (to - first) * easeInOut(Math.max(0, change)));
+      if (change > 0.8) setLitFor(planId);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [planId, body, settled, live, hurry]);
+
   const active = ORDER.filter((zone) => zones.includes(zone));
   const [tour, setTour] = useState(0);
   const zonesKey = zones.join();
   useEffect(() => setTour(0), [zonesKey]);
   useEffect(() => {
-    if (!live || !revealed || focusZone || active.length < 2 || prefersReducedMotion()) return;
+    if (!live || !revealed || !settled || focusZone || active.length < 2 || prefersReducedMotion()) return;
     const t = window.setInterval(() => setTour((n) => n + 1), LENS_HOLD_MS);
     return () => window.clearInterval(t);
-  }, [live, revealed, focusZone, zonesKey, active.length]);
+  }, [live, revealed, settled, focusZone, zonesKey, active.length]);
   const [lx, ly] = LOOK_AT[focusZone ?? active[tour % active.length] ?? 'heart'];
 
   const maskId = useId();
   const zoneState = (id: BodyZoneId) => {
-    const on = revealed && zones.includes(id);
+    const on = revealed && lit && zones.includes(id);
     return {
       'data-on': on,
       'data-dim': on && focusZone !== null && focusZone !== id,
@@ -149,19 +296,19 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
           </defs>
 
           <g mask={`url(#${maskId}m${copy})`}>
-            <path d={`${CONTOUR} Z`} className="df-body" />
+            <path data-part="body" d={STEADY.body} className="df-body" />
 
             <g {...zoneState('skin')}>
               <g className="df-on">
-                <path d={CONTOUR} stroke="var(--df-warm)" strokeWidth="13" opacity="0.38" />
-                <path d={CONTOUR} strokeWidth="2.2" />
-                <path d={CONTOUR} pathLength={100} className="df-skin-glint" stroke="var(--field)" strokeWidth="3" />
+                <path data-part="contour" d={STEADY.contour} stroke="var(--df-warm)" strokeWidth="13" opacity="0.38" />
+                <path data-part="contour" d={STEADY.contour} strokeWidth="2.2" />
+                <path data-part="contour" d={STEADY.contour} pathLength={100} className="df-skin-glint" stroke="var(--field)" strokeWidth="3" />
               </g>
             </g>
 
-            <path d={CONTOUR} pathLength={1} className="df-line" />
-            {INNER_LINES.map((d) => (
-              <path key={d} d={d} pathLength={1} className="df-line df-line-late" />
+            <path data-part="contour" d={STEADY.contour} pathLength={1} className="df-line" />
+            {INNER_PARTS.map((part) => (
+              <path key={part} data-part={part} d={STEADY[part]} pathLength={1} className="df-line df-line-late" />
             ))}
 
             <g {...zoneState('bones')} className="df-bones">
@@ -184,6 +331,20 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
                   ))}
                 </g>
               ))}
+            </g>
+
+            <g {...zoneState('muscles')}>
+              <g className="df-on">
+                {[undefined, `translate(${W} 0) scale(-1 1)`].map((flip) => (
+                  <g key={flip ?? 'left'} transform={flip}>
+                    <path d={DELTOID} className="df-muscle" />
+                    <path d={BICEPS} className="df-muscle df-breathe" />
+                    {FIBRES.map((d) => (
+                      <path key={d} d={d} className="df-fibre" />
+                    ))}
+                  </g>
+                ))}
+              </g>
             </g>
 
             <g {...zoneState('blood')}>
@@ -253,15 +414,24 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
 
   return (
     <div ref={revealRef} className={className}>
-      <div ref={stageRef} className="diet-figure" data-drawn={revealed} data-live={live} aria-hidden="true">
+      <div ref={stageRef} className="diet-figure" data-drawn={revealed} data-live={live} data-moving={!settled} aria-hidden="true">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="block w-full h-auto"
+          className="df-main block w-full h-auto"
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           {drawing('')}
+
+          <g className="df-tape" data-show={body === 'slims' && !settled}>
+            {(['edge', 'band', 'ticks'] as const).map((layer) => (
+              <React.Fragment key={layer}>
+                <path data-tape="tail" d={TAPE_START.tail} className={`df-tape-${layer}`} />
+                <path data-tape="band" d={TAPE_START.band} className={`df-tape-${layer}`} />
+              </React.Fragment>
+            ))}
+          </g>
 
           {ORDER.map((id) => {
             const { side, y, to } = CALLOUTS[id];
@@ -278,7 +448,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
 
         <div
           className="df-lens"
-          style={{ '--x': lx / W, '--y': ly / W, '--zoom': LENS_ZOOM } as React.CSSProperties}
+          style={{ '--x': lx / W, '--y': ly / W, '--zoom': LENS_ZOOM, '--lens-in': planId === firstPlan ? '1300ms' : '150ms' } as React.CSSProperties}
         >
           <div className="look-lens-glass df-lens-glass">
             <svg viewBox={`0 0 ${W} ${H}`} className="df-lens-art" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -305,7 +475,7 @@ export const DietFigure: React.FC<DietFigureProps> = ({ zones, focusZone = null,
       </div>
 
       <p className="text-xs text-[var(--ink-soft)] text-center max-w-xs mx-auto mt-2 leading-relaxed">
-        Highlighted areas show where a plan can support your health. It does not show results.
+        This drawing shows where a plan can support your health. It does not show results.
       </p>
     </div>
   );

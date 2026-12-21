@@ -43,7 +43,7 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/diet-plans': {
     title: "Diet Plans – Mayura's Skin & Hair Clinic",
     description:
-      "Clinical nutrition and diet guidance from Dr. Mayura's clinic for skin, hair, blood sugar, heart health, iron levels, and weight.",
+      "Clinical nutrition and diet guidance from Dr. Mayura's clinic for everyday balance, obesity management, and healthy weight gain.",
   },
   '/gallery': {
     title: "Clinic Gallery – Mayura's Skin & Hair Clinic",

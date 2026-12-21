@@ -81,7 +81,7 @@ export const DietPage: React.FC = () => {
             What you eat shows up everywhere.
           </h1>
           <p className="page-lead mx-auto">
-            Skin, hair, energy, sugar, weight. A lot of it starts on the plate. Pick a plan to see which parts of the body it supports.
+            Skin, hair, energy, weight. A lot of it starts on the plate. Pick a plan to see which parts of the body it supports.
           </p>
         </Reveal>
 
@@ -91,12 +91,12 @@ export const DietPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Diet plans"
-              className="relative grid grid-cols-2 lg:grid-cols-4 auto-rows-fr"
+              className="relative grid grid-cols-3"
             >
               <span
                 aria-hidden="true"
                 className="diet-pill"
-                style={{ '--i': index, '--col': index % 2, '--row': Math.floor(index / 2) } as React.CSSProperties}
+                style={{ '--i': index, '--n': DIET_PLANS.length } as React.CSSProperties}
               />
               {DIET_PLANS.map((p, i) => (
                 <button
@@ -112,7 +112,7 @@ export const DietPage: React.FC = () => {
                   tabIndex={i === index ? 0 : -1}
                   onClick={() => selectPlan(i)}
                   onKeyDown={handleTabKey}
-                  className={`relative min-h-14 px-3 py-3 rounded-full text-sm font-semibold leading-snug text-balance cursor-pointer transition-colors duration-300 ${
+                  className={`relative min-h-14 px-1.5 sm:px-3 py-3 rounded-full text-[13px] sm:text-[15px] font-semibold leading-snug text-balance cursor-pointer transition-colors duration-300 ${
                     i === index ? 'text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:text-[var(--accent)]'
                   }`}
                 >
@@ -126,7 +126,7 @@ export const DietPage: React.FC = () => {
         <div role="tabpanel" id="diet-plan" aria-labelledby={`tab-${plan.id}`}>
           {/* Figure and summary */}
           <section className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <DietFigure zones={plan.zones} focusZone={focusZone} />
+            <DietFigure planId={plan.id} body={plan.body} zones={plan.zones} focusZone={focusZone} />
 
             <div key={plan.id}>
               <h2 className="diet-swap font-serif text-3xl sm:text-4xl text-[var(--ink)] font-normal tracking-tight text-balance">
