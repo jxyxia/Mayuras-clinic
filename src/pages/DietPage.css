@@ -6,12 +6,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 50%;
-  height: 50%;
+  width: calc(100% / var(--n));
+  height: 100%;
   border-radius: 999px;
   background: var(--accent);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
-  transform: translate3d(calc(var(--col) * 100%), calc(var(--row) * 100%), 0);
+  transform: translate3d(calc(var(--i) * 100%), 0, 0);
   transition: transform 520ms var(--ease-out);
 }
 
@@ -30,11 +30,6 @@
 }
 
 @media (min-width: 1024px) {
-  .diet-pill {
-    width: 25%;
-    height: 100%;
-    transform: translate3d(calc(var(--i) * 100%), 0, 0);
-  }
   .diet-day-line { transform: scaleX(0); }
 }
 
@@ -66,9 +61,11 @@
   pointer-events: none;
   opacity: 0;
   transform: translate3d(calc(var(--x) * 100cqw - var(--size) / 2), calc(var(--y) * 100cqw - var(--size) / 2), 0);
-  transition: transform 1100ms var(--ease-lens), opacity 500ms var(--ease-out) 1300ms;
+  transition: transform 1100ms var(--ease-lens), opacity 500ms var(--ease-out) var(--lens-in);
 }
 [data-drawn="true"] .df-lens { opacity: 1; }
+/* Out of the way while the body changes shape */
+.diet-figure[data-moving="true"] .df-lens { opacity: 0; transition: transform 0ms 250ms, opacity 220ms ease-out; }
 .df-lens-glass { position: absolute; inset: 0; }
 .df-lens-art {
   position: absolute;
@@ -111,6 +108,16 @@
   transition: opacity 900ms var(--ease-out) 700ms;
 }
 [data-drawn="true"] .df-off { opacity: 1; }
+
+/* Measuring tape, drawn in around the waist while the figure slims */
+.df-tape { opacity: 0; transition: opacity 450ms ease-out; stroke-linecap: butt; }
+.df-tape[data-show="true"] { opacity: 1; }
+.df-tape-edge { stroke: var(--accent); stroke-width: 13.5; }
+.df-tape-band { stroke: var(--peacock); stroke-width: 11.5; }
+.df-tape-ticks { stroke: var(--field); stroke-width: 11.5; stroke-dasharray: 1.4 7.6; opacity: 0.9; }
+
+.df-muscle { fill: var(--df-warm); stroke: var(--df-red); stroke-width: 1.5; }
+.df-fibre { stroke: var(--df-red); stroke-width: 1; opacity: 0.55; }
 
 /* Supported state of each area */
 .df-on {
